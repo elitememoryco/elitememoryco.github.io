@@ -138,7 +138,7 @@ function finishOrder(d) {
   if (count < o.count) throw new Error('Missing photos');
   const sh = sheet_();
   const row = findRow_(sh, d.orderId) || o.row;
-  sh.getRange(row, 3).setValue('New - send e-Transfer request');
+  sh.getRange(row, 3).setValue('New - awaiting e-Transfer');
   sh.getRange(row, 12).setValue(count);
   try { notifyOwner_(d.orderId, o, folder.getUrl()); } catch (e) { Logger.log(e); }
   try { confirmCustomer_(d.orderId, o); } catch (e) { Logger.log(e); }
@@ -155,7 +155,7 @@ function notifyOwner_(id, o, folderUrl) {
     ['Ship to', i.address + (i.apt ? ', ' + i.apt : '') + '<br>' + i.city + ', ' + i.prov + ' ' + i.postal],
     ['Package', p.count + ' magnets' + (p.perk ? ' + clear acrylic magnet' : '')],
     ['Magnets', money_(p.price)], ['Discount', o.discount ? '−' + money_(o.discount) + ' (' + o.code + ')' : '—'],
-    ['Shipping', p.shipping ? money_(p.shipping) : 'Free'], ['<b>Total to request</b>', '<b>' + money_(o.total) + '</b>'],
+    ['Shipping', p.shipping ? money_(p.shipping) : 'Free'], ['<b>Total to receive</b>', '<b>' + money_(o.total) + '</b>'],
     ['Language', o.lang.toUpperCase()]
   ];
   const html = '<div style="font-family:Arial,sans-serif;color:#161616">' +
@@ -163,7 +163,7 @@ function notifyOwner_(id, o, folderUrl) {
     '<table cellpadding="6" style="border-collapse:collapse;font-size:14px">' +
     rows.map(r => '<tr><td style="color:#5f5a57;border-bottom:1px solid #eee">' + r[0] + '</td><td style="border-bottom:1px solid #eee">' + r[1] + '</td></tr>').join('') +
     '</table><p style="margin-top:18px"><a href="' + folderUrl + '" style="background:#710014;color:#fff;padding:12px 20px;text-decoration:none;display:inline-block">Open the photos</a></p>' +
-    '<p style="color:#5f5a57;font-size:13px">Next step: send an Interac e-Transfer request for ' + money_(o.total) + ' to ' + i.email + '.</p></div>';
+    '<p style="color:#5f5a57;font-size:13px">Next step: watch for an Interac e-Transfer of ' + money_(o.total) + ' from ' + i.email + ' with order number ' + id + ' in the message.</p></div>';
   MailApp.sendEmail({ to: OWNER_EMAIL, subject: 'New order ' + id + ' · ' + i.name + ' · ' + money_(o.total), htmlBody: html, replyTo: i.email, name: BUSINESS + ' Website' });
 }
 
@@ -174,14 +174,14 @@ function confirmCustomer_(id, o) {
     subj: 'Nous avons reçu votre commande ' + id + ' 🤍',
     hi: 'Bonjour ' + first + ',',
     body: 'Merci pour votre commande! Nous avons bien reçu vos photos.',
-    pay: 'Prochaine étape : nous vous enverrons sous peu une demande de virement Interac de <b>' + money_(o.total, true) + '</b> à cette adresse courriel. Nous commençons à presser vos aimants dès que le paiement est reçu.',
+    pay: 'Prochaine étape : envoyez <b>' + money_(o.total, true) + '</b> par virement Interac à <b>' + OWNER_EMAIL + '</b> et inscrivez votre numéro de commande <b>' + id + '</b> dans le message. Nous commençons à presser vos aimants dès que le paiement est reçu.',
     pkg: p.count + ' aimants photo pressés' + (p.perk ? ' + un aimant acrylique transparent offert' : ''),
     ship: 'Livraison à', sign: 'Au plaisir,'
   } : {
     subj: 'We received your order ' + id + ' 🤍',
     hi: 'Hi ' + first + ',',
     body: 'Thank you for your order! We received your photos.',
-    pay: 'Next step: we will send you an Interac e-Transfer request for <b>' + money_(o.total) + '</b> at this email address shortly. We start pressing your magnets as soon as it is paid.',
+    pay: 'Next step: send <b>' + money_(o.total) + '</b> by Interac e-Transfer to <b>' + OWNER_EMAIL + '</b> and write your order number <b>' + id + '</b> in the message. We start pressing your magnets as soon as your payment is received.',
     pkg: p.count + ' pressed photo magnets' + (p.perk ? ' + a complimentary clear acrylic magnet' : ''),
     ship: 'Shipping to', sign: 'Warmly,'
   };
