@@ -185,15 +185,15 @@ function confirmCustomer_(id, o) {
     subj: 'Nous avons reçu votre commande ' + id + ' 🤍',
     hi: 'Bonjour ' + first + ',',
     body: 'Merci pour votre commande! Nous avons bien reçu vos photos.',
-    pay: 'Prochaine étape : envoyez <b>' + money_(o.total, true) + '</b> par virement Interac à <b>' + OWNER_EMAIL + '</b> et inscrivez votre numéro de commande <b>' + id + '</b> dans le message. Nous commençons à presser vos aimants dès que le paiement est reçu.',
-    pkg: p.count + ' aimants photo pressés' + (p.perk ? ' + un aimant acrylique transparent offert' : ''),
+    pay: 'Prochaine étape : envoyez <b>' + money_(o.total, true) + '</b> par virement Interac à <b>' + OWNER_EMAIL + '</b> et inscrivez votre numéro de commande <b>' + id + '</b> dans le message. Nous commençons à fabriquer vos aimants dès que le paiement est reçu.',
+    pkg: p.count + ' aimants photo personnalisés' + (p.perk ? ' + un aimant acrylique transparent offert' : ''),
     ship: 'Livraison à', sign: 'Au plaisir,'
   } : {
     subj: 'We received your order ' + id + ' 🤍',
     hi: 'Hi ' + first + ',',
     body: 'Thank you for your order! We received your photos.',
-    pay: 'Next step: send <b>' + money_(o.total) + '</b> by Interac e-Transfer to <b>' + OWNER_EMAIL + '</b> and write your order number <b>' + id + '</b> in the message. We start pressing your magnets as soon as your payment is received.',
-    pkg: p.count + ' pressed photo magnets' + (p.perk ? ' + a complimentary clear acrylic magnet' : ''),
+    pay: 'Next step: send <b>' + money_(o.total) + '</b> by Interac e-Transfer to <b>' + OWNER_EMAIL + '</b> and write your order number <b>' + id + '</b> in the message. We start making your magnets as soon as your payment is received.',
+    pkg: p.count + ' custom photo magnets' + (p.perk ? ' + a complimentary clear acrylic magnet' : ''),
     ship: 'Shipping to', sign: 'Warmly,'
   };
   const html = '<div style="background:#f2f0ec;padding:24px 10px;font-family:Arial,sans-serif;color:#161616">' +
