@@ -160,21 +160,38 @@ function finishOrder(d) {
 
 function notifyOwner_(id, o, folderUrl) {
   const p = PACKAGES[o.pkg], i = o.info;
-  const rows = [
-    ['Order', id], ['Name', i.name], ['Email', i.email], ['Phone', i.phone || '—'],
-    ['Ship to', i.address + (i.apt ? ', ' + i.apt : '') + '<br>' + i.city + ', ' + i.prov + ' ' + i.postal],
-    ['Package', p.count + ' magnets' + (p.perk ? ' + clear acrylic magnet' : '')],
-    ['Magnets', money_(p.price)], ['Discount', o.discount ? '−' + money_(o.discount) + ' (' + o.code + ')' : '—'],
-    ['Shipping', p.shipping ? money_(p.shipping) : 'Free'], ['<b>Total to receive</b>', '<b>' + money_(o.total) + '</b>'],
-    ['Share on social media', i.consent === 'yes' ? '<b style="color:#2f6b46">Yes</b>' : '<b style="color:#a51d24">No, keep private</b>'],
-    ['Language', o.lang.toUpperCase()]
-  ];
-  const html = '<div style="font-family:Arial,sans-serif;color:#161616">' +
-    '<h2 style="color:#710014;margin:0 0 12px">New order ' + id + '</h2>' +
-    '<table cellpadding="6" style="border-collapse:collapse;font-size:14px">' +
-    rows.map(r => '<tr><td style="color:#5f5a57;border-bottom:1px solid #eee">' + r[0] + '</td><td style="border-bottom:1px solid #eee">' + r[1] + '</td></tr>').join('') +
-    '</table><p style="margin-top:18px"><a href="' + folderUrl + '" style="background:#710014;color:#fff;padding:12px 20px;text-decoration:none;display:inline-block">Open the photos</a></p>' +
-    '<p style="color:#5f5a57;font-size:13px">Next step: watch for an Interac e-Transfer of ' + money_(o.total) + ' from ' + i.email + ' with order number ' + id + ' in the message.</p></div>';
+  const row = (k, v) => '<tr><td style="padding:9px 0;color:#7a726e;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid #e4ded5;width:42%">' + k +
+    '</td><td style="padding:9px 0;font-size:14px;color:#161616;border-bottom:1px solid #e4ded5">' + v + '</td></tr>';
+  const section = t => '<div style="margin:26px 0 6px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#710014;font-weight:bold">' + t + '</div>';
+  const consent = i.consent === 'yes'
+    ? '<span style="background:#e4efe7;color:#2f6b46;padding:4px 10px;font-size:12px;font-weight:bold;letter-spacing:1px">YES, OK TO SHARE</span>'
+    : '<span style="background:#f6e3e3;color:#a51d24;padding:4px 10px;font-size:12px;font-weight:bold;letter-spacing:1px">NO, KEEP PRIVATE</span>';
+  const html =
+    '<div style="background:#f2f0ec;padding:24px 10px;font-family:Arial,Helvetica,sans-serif;color:#161616">' +
+    '<div style="max-width:560px;margin:0 auto;background:#f7f6f3;border:1px solid #d9d3ca">' +
+    '<div style="padding:22px 28px 18px;text-align:center;border-bottom:1px solid #d9d3ca">' +
+      '<div style="font-size:18px;letter-spacing:3px;font-weight:bold">ELITEMEMORY.CO</div>' +
+      '<div style="margin-top:8px;display:inline-block;background:#710014;color:#fff;font-size:10px;letter-spacing:3px;padding:5px 12px">NEW ORDER</div></div>' +
+    '<div style="padding:24px 28px 8px;text-align:center">' +
+      '<div style="font-size:12px;letter-spacing:2px;color:#7a726e">ORDER NUMBER</div>' +
+      '<div style="font-size:26px;letter-spacing:2px;font-weight:bold;margin-top:4px">' + id + '</div>' +
+      '<div style="margin:18px auto 0;background:#710014;color:#fff;padding:16px;max-width:320px">' +
+        '<div style="font-size:10px;letter-spacing:3px;opacity:.85">TOTAL TO RECEIVE</div>' +
+        '<div style="font-size:30px;font-weight:bold;margin-top:4px">' + money_(o.total) + '</div></div></div>' +
+    '<div style="padding:4px 28px 6px">' +
+      section('Customer') + '<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' +
+        row('Name', i.name) + row('Email', '<a href="mailto:' + i.email + '" style="color:#710014">' + i.email + '</a>') + row('Phone', i.phone || '—') +
+        row('Social media', consent) + row('Language', o.lang === 'fr' ? 'French' : 'English') + '</table>' +
+      section('Ship to') + '<div style="font-size:14px;line-height:1.6;padding:6px 0 4px">' + i.name + '<br>' + i.address + (i.apt ? ', ' + i.apt : '') + '<br>' + i.city + ', ' + i.prov + ' ' + i.postal + '</div>' +
+      section('Order') + '<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' +
+        row('Package', p.count + ' magnets' + (p.perk ? '<br><span style="color:#710014;font-size:12px">+ complimentary clear acrylic magnet</span>' : '')) +
+        row('Magnets', money_(p.price)) + row('Discount', o.discount ? '−' + money_(o.discount) + ' (' + o.code + ')' : '—') +
+        row('Shipping', p.shipping ? money_(p.shipping) : 'Free') + row('<b style="color:#161616">Total</b>', '<b>' + money_(o.total) + '</b>') + '</table></div>' +
+    '<div style="padding:26px 28px 8px;text-align:center"><a href="' + folderUrl + '" style="display:inline-block;background:#710014;color:#ffffff;text-decoration:none;font-size:12px;letter-spacing:3px;font-weight:bold;padding:15px 30px">OPEN THE PHOTOS</a></div>' +
+    '<div style="margin:18px 28px 28px;background:#d8d2c9;padding:14px 16px;font-size:13px;line-height:1.6">' +
+      '<b>Next step:</b> watch for an Interac e-Transfer of <b>' + money_(o.total) + '</b> from ' + i.email + ' with <b>' + id + '</b> in the message.</div>' +
+    '<div style="background:#710014;color:#fff;text-align:center;padding:12px;font-size:10px;letter-spacing:2px">ELITEMEMORY.CO · ORDER NOTIFICATION</div>' +
+    '</div></div>';
   MailApp.sendEmail({ to: OWNER_EMAIL, subject: 'New order ' + id + ' · ' + i.name + ' · ' + money_(o.total), htmlBody: html, replyTo: i.email, name: BUSINESS + ' Website' });
 }
 
