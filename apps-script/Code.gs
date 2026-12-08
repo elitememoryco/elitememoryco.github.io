@@ -1,0 +1,224 @@
+/**
+ * EliteMemory.Co order receiver (Google Apps Script)
+ * -------------------------------------------------
+ * What it does, for each order placed on the website:
+ *   - creates a folder in Google Drive ("EliteMemory.Co Orders/<order number> - <name>")
+ *     and saves every photo in it, numbered 01, 02, 03...
+ *   - adds a row to the "EliteMemory.Co Orders" Google Sheet
+ *   - emails you the order details with a link to the photos
+ *   - emails the customer a confirmation (in English or French)
+ *
+ * Setup (once):
+ *   1. Run the function "setup" (choose it at the top, press Run, allow access).
+ *   2. Deploy > New deployment > type "Web app"
+ *        Execute as: Me    Who has access: Anyone
+ *   3. Copy the web app URL into SCRIPT_URL at the top of index.html.
+ *
+ * Keep the prices below the same as the ones in index.html.
+ */
+
+const OWNER_EMAIL = 'hello.elitememory@gmail.com';
+const BUSINESS = 'EliteMemory.Co';
+const ROOT_FOLDER = 'EliteMemory.Co Orders';
+const SHEET_NAME = 'EliteMemory.Co Orders';
+
+// prices in cents
+const PACKAGES = {
+  p4:  { count: 4,  price: 2495, shipping: 500, perk: false },
+  p8:  { count: 8,  price: 4495, shipping: 0,   perk: true  },
+  p12: { count: 12, price: 6495, shipping: 0,   perk: true  },
+};
+const CODES = { THANKYOU10: 0.10 };   // one use per email address
+
+const HEADERS = ['Date', 'Order', 'Status', 'Name', 'Email', 'Phone', 'Address', 'City', 'Province', 'Postal code',
+  'Package', 'Photos', 'Magnets', 'Discount code', 'Discount', 'Shipping', 'Total', 'Photos folder', 'Language'];
+
+/* ------------------------------------------------------------------ */
+
+function setup() {
+  const props = PropertiesService.getScriptProperties();
+  let folderId = props.getProperty('FOLDER_ID');
+  if (!folderId) folderId = DriveApp.createFolder(ROOT_FOLDER).getId();
+  let sheetId = props.getProperty('SHEET_ID');
+  if (!sheetId) {
+    const ss = SpreadsheetApp.create(SHEET_NAME);
+    const sh = ss.getSheets()[0];
+    sh.setName('Orders');
+    sh.appendRow(HEADERS);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#710014').setFontColor('#ffffff');
+    DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(folderId));
+    sheetId = ss.getId();
+  }
+  props.setProperties({ FOLDER_ID: folderId, SHEET_ID: sheetId });
+  // touch the mail service so its permission is requested now
+  MailApp.getRemainingDailyQuota();
+  Logger.log('Ready. Orders folder: ' + DriveApp.getFolderById(folderId).getUrl());
+  Logger.log('Orders sheet: ' + SpreadsheetApp.openById(sheetId).getUrl());
+}
+
+function doGet() {
+  return out({ ok: true, service: BUSINESS + ' orders' });
+}
+
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    if (d.action === 'create') return out(createOrder(d));
+    if (d.action === 'photo') return out(addPhoto(d));
+    if (d.action === 'finish') return out(finishOrder(d));
+    throw new Error('Unknown action');
+  } catch (err) {
+    return out({ ok: false, error: String(err && err.message || err), code: err && err.code });
+  }
+}
+
+/* ------------------------------------------------------------------ */
+
+function createOrder(d) {
+  const p = PACKAGES[d.pkg];
+  if (!p) throw new Error('Unknown package');
+  const i = d.info || {};
+  ['name', 'email', 'address', 'city', 'prov', 'postal'].forEach(k => {
+    if (!String(i[k] || '').trim()) throw new Error('Missing ' + k);
+  });
+  const email = String(i.email).trim().toLowerCase();
+  const code = String(d.code || '').trim().toUpperCase();
+  let rate = 0;
+  if (code) {
+    if (!CODES[code]) throw err_('This code is not valid.', 'CODE_BAD');
+    if (codeUsed_(email, code)) throw err_('Code already used.', 'CODE_USED');
+    rate = CODES[code];
+  }
+  const discount = Math.round(p.price * rate);
+  const total = p.price - discount + p.shipping;
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const orderId = 'EM-' + Utilities.formatDate(new Date(), 'America/Toronto', 'yyMMdd') + '-' +
+      Math.random().toString(36).slice(2, 6).toUpperCase();
+    const folder = DriveApp.getFolderById(props.getProperty('FOLDER_ID')).createFolder(orderId + ' - ' + clean_(i.name));
+    const token = Utilities.getUuid();
+    const sh = sheet_();
+    sh.appendRow([new Date(), orderId, 'Uploading photos', clean_(i.name), email, clean_(i.phone),
+      clean_(i.address) + (i.apt ? ', ' + clean_(i.apt) : ''), clean_(i.city), clean_(i.prov), clean_(i.postal).toUpperCase(),
+      p.count + ' magnets', 0, p.price / 100, code, discount / 100, p.shipping / 100, total / 100, folder.getUrl(), d.lang === 'fr' ? 'FR' : 'EN']);
+    props.setProperty('ORDER_' + orderId, JSON.stringify({
+      token: token, folderId: folder.getId(), row: sh.getLastRow(), count: p.count, uploaded: 0,
+      lang: d.lang === 'fr' ? 'fr' : 'en', pkg: d.pkg, code: code, discount: discount, total: total,
+      info: { name: clean_(i.name), email: email, phone: clean_(i.phone), address: clean_(i.address), apt: clean_(i.apt),
+              city: clean_(i.city), prov: clean_(i.prov), postal: clean_(i.postal).toUpperCase() }
+    }));
+    return { ok: true, orderId: orderId, token: token };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function addPhoto(d) {
+  const o = order_(d);
+  const n = parseInt(d.n, 10);
+  if (!(n >= 1 && n <= o.count)) throw new Error('Bad photo number');
+  const name = d.orderId + '-' + ('0' + n).slice(-2) + (d.orient === 'l' ? '-landscape' : '') + '.jpg';
+  const folder = DriveApp.getFolderById(o.folderId);
+  const existing = folder.getFilesByName(name);
+  while (existing.hasNext()) existing.next().setTrashed(true);   // a retry replaces the earlier copy
+  folder.createFile(Utilities.newBlob(Utilities.base64Decode(d.data), 'image/jpeg', name));
+  return { ok: true };
+}
+
+function finishOrder(d) {
+  const o = order_(d);
+  const folder = DriveApp.getFolderById(o.folderId);
+  let count = 0;
+  const it = folder.getFiles();
+  while (it.hasNext()) { it.next(); count++; }
+  if (count < o.count) throw new Error('Missing photos');
+  const sh = sheet_();
+  const row = findRow_(sh, d.orderId) || o.row;
+  sh.getRange(row, 3).setValue('New - send e-Transfer request');
+  sh.getRange(row, 12).setValue(count);
+  try { notifyOwner_(d.orderId, o, folder.getUrl()); } catch (e) { Logger.log(e); }
+  try { confirmCustomer_(d.orderId, o); } catch (e) { Logger.log(e); }
+  PropertiesService.getScriptProperties().deleteProperty('ORDER_' + d.orderId);
+  return { ok: true };
+}
+
+/* ------------------------------------------------------------------ */
+
+function notifyOwner_(id, o, folderUrl) {
+  const p = PACKAGES[o.pkg], i = o.info;
+  const rows = [
+    ['Order', id], ['Name', i.name], ['Email', i.email], ['Phone', i.phone || '—'],
+    ['Ship to', i.address + (i.apt ? ', ' + i.apt : '') + '<br>' + i.city + ', ' + i.prov + ' ' + i.postal],
+    ['Package', p.count + ' magnets' + (p.perk ? ' + clear acrylic magnet' : '')],
+    ['Magnets', money_(p.price)], ['Discount', o.discount ? '−' + money_(o.discount) + ' (' + o.code + ')' : '—'],
+    ['Shipping', p.shipping ? money_(p.shipping) : 'Free'], ['<b>Total to request</b>', '<b>' + money_(o.total) + '</b>'],
+    ['Language', o.lang.toUpperCase()]
+  ];
+  const html = '<div style="font-family:Arial,sans-serif;color:#161616">' +
+    '<h2 style="color:#710014;margin:0 0 12px">New order ' + id + '</h2>' +
+    '<table cellpadding="6" style="border-collapse:collapse;font-size:14px">' +
+    rows.map(r => '<tr><td style="color:#5f5a57;border-bottom:1px solid #eee">' + r[0] + '</td><td style="border-bottom:1px solid #eee">' + r[1] + '</td></tr>').join('') +
+    '</table><p style="margin-top:18px"><a href="' + folderUrl + '" style="background:#710014;color:#fff;padding:12px 20px;text-decoration:none;display:inline-block">Open the photos</a></p>' +
+    '<p style="color:#5f5a57;font-size:13px">Next step: send an Interac e-Transfer request for ' + money_(o.total) + ' to ' + i.email + '.</p></div>';
+  MailApp.sendEmail({ to: OWNER_EMAIL, subject: 'New order ' + id + ' · ' + i.name + ' · ' + money_(o.total), htmlBody: html, replyTo: i.email, name: BUSINESS + ' Website' });
+}
+
+function confirmCustomer_(id, o) {
+  const p = PACKAGES[o.pkg], i = o.info, fr = o.lang === 'fr';
+  const first = i.name.split(' ')[0];
+  const L = fr ? {
+    subj: 'Nous avons reçu votre commande ' + id + ' 🤍',
+    hi: 'Bonjour ' + first + ',',
+    body: 'Merci pour votre commande! Nous avons bien reçu vos photos.',
+    pay: 'Prochaine étape : nous vous enverrons sous peu une demande de virement Interac de <b>' + money_(o.total, true) + '</b> à cette adresse courriel. Nous commençons à presser vos aimants dès que le paiement est reçu.',
+    pkg: p.count + ' aimants photo pressés' + (p.perk ? ' + un aimant acrylique transparent offert' : ''),
+    ship: 'Livraison à', sign: 'Au plaisir,'
+  } : {
+    subj: 'We received your order ' + id + ' 🤍',
+    hi: 'Hi ' + first + ',',
+    body: 'Thank you for your order! We received your photos.',
+    pay: 'Next step: we will send you an Interac e-Transfer request for <b>' + money_(o.total) + '</b> at this email address shortly. We start pressing your magnets as soon as it is paid.',
+    pkg: p.count + ' pressed photo magnets' + (p.perk ? ' + a complimentary clear acrylic magnet' : ''),
+    ship: 'Shipping to', sign: 'Warmly,'
+  };
+  const html = '<div style="background:#f2f0ec;padding:24px 10px;font-family:Arial,sans-serif;color:#161616">' +
+    '<div style="max-width:560px;margin:0 auto;background:#f7f6f3;border:1px solid #d9d3ca">' +
+    '<div style="padding:28px 30px 6px;text-align:center;font-size:20px;letter-spacing:2px;font-weight:bold">ELITEMEMORY.CO</div>' +
+    '<div style="padding:10px 30px 26px;font-size:15px;line-height:1.7">' +
+    '<p>' + L.hi + '</p><p>' + L.body + '</p>' +
+    '<p style="background:#d8d2c9;padding:12px 14px"><b>' + id + '</b><br>' + L.pkg + '</p>' +
+    '<p>' + L.pay + '</p>' +
+    '<p style="color:#5f5a57;font-size:13px">' + L.ship + ': ' + i.address + (i.apt ? ', ' + i.apt : '') + ', ' + i.city + ', ' + i.prov + ' ' + i.postal + '</p>' +
+    '<p>' + L.sign + '<br><b>Nirosha</b><br>Founder | EliteMemory.Co</p></div>' +
+    '<div style="background:#710014;color:#fff;text-align:center;padding:14px;font-size:12px;letter-spacing:1px">' +
+    '<a href="https://www.instagram.com/elitememory.co" style="color:#fff;text-decoration:none">INSTAGRAM @ELITEMEMORY.CO</a> &nbsp;·&nbsp; ' +
+    '<a href="mailto:' + OWNER_EMAIL + '" style="color:#fff;text-decoration:none">' + OWNER_EMAIL.toUpperCase() + '</a></div></div></div>';
+  MailApp.sendEmail({ to: i.email, subject: L.subj, htmlBody: html, replyTo: OWNER_EMAIL, name: BUSINESS });
+}
+
+/* ------------------------------------------------------------------ */
+
+function order_(d) {
+  const raw = PropertiesService.getScriptProperties().getProperty('ORDER_' + d.orderId);
+  if (!raw) throw new Error('Order not found');
+  const o = JSON.parse(raw);
+  if (o.token !== d.token) throw new Error('Not allowed');
+  return o;
+}
+function sheet_() { return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')).getSheets()[0]; }
+function findRow_(sh, id) { const f = sh.getRange('B:B').createTextFinder(id).matchEntireCell(true).findNext(); return f ? f.getRow() : 0; }
+function codeUsed_(email, code) {
+  const v = sheet_().getDataRange().getValues();
+  for (let r = 1; r < v.length; r++) {
+    if (String(v[r][4]).toLowerCase() === email && String(v[r][13]).toUpperCase() === code && !/cancel/i.test(v[r][2])) return true;
+  }
+  return false;
+}
+function money_(c, fr) { const s = (c / 100).toFixed(2); return fr ? s.replace('.', ',') + ' $' : '$' + s; }
+function clean_(s) { return String(s || '').replace(/[<>]/g, '').trim().slice(0, 200); }
+function err_(m, code) { const e = new Error(m); e.code = code; return e; }
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
