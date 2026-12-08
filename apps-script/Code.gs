@@ -220,31 +220,34 @@ function confirmCustomer_(id, o) {
     payT: 'ONE LAST<br>STEP', payD: 'YOUR TOTAL OF <b>' + amount + '</b> CAN BE SENT BY E-TRANSFER TO', msg: 'PLEASE INCLUDE YOUR ORDER NUMBER:',
     role: 'FOUNDER'
   };
+  const IMG = 'https://elitememoryco.github.io/email/';
+  const lg = fr ? 'fr' : 'en';
   const F = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;";
-  const body = 'font-size:13px;line-height:1.7;letter-spacing:2px;color:#161616;margin:0 0 18px';
+  const body = 'font-size:12.5px;line-height:1.8;letter-spacing:2.5px;color:#161616;margin:0 0 20px;text-transform:uppercase';
   const addr = (i.address + (i.apt ? ', ' + i.apt : '') + ', ' + i.city + ', ' + i.prov + ' ' + i.postal).toUpperCase();
+  const paper = 'background-color:#f2f0ec;background-image:url(' + IMG + 'paper.jpg)';
+  const beige = 'background-color:#d8d2c9;background-image:url(' + IMG + 'beige.jpg)';
   const html =
     '<div style="background:#e9e6e1;padding:20px 8px;' + F + '">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#f2f0ec;border-collapse:collapse;table-layout:fixed">' +
-    '<tr><td style="padding:12px 0;overflow:hidden;white-space:nowrap;font-size:15px;font-weight:bold;letter-spacing:-.3px;color:#161616;border-bottom:1px solid #d9d3ca;text-align:center">ELITEMEMORY.CO&nbsp; ELITEMEMORY.CO</td></tr>' +
-    '<tr><td style="padding:40px 36px 10px;text-align:center"><div style="font-size:38px;line-height:1.02;font-weight:bold;letter-spacing:-.5px;color:#161616">' + L.title + '</div></td></tr>' +
-    '<tr><td style="padding:26px 36px 6px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;border-collapse:collapse;table-layout:fixed">' +
+    '<tr><td style="padding:0;font-size:0;line-height:0"><img src="' + IMG + 'header-' + lg + '.png" width="600" alt="ELITEMEMORY.CO · ' + L.title.replace(/<br>/g, ' ') + '" style="display:block;width:100%;height:auto;border:0"></td></tr>' +
+    '<tr><td background="' + IMG + 'paper.jpg" style="' + paper + ';padding:22px 40px 14px">' +
       '<p style="' + body + '">' + L.hi + '</p>' +
       '<p style="' + body + '">' + L.thanks + '</p>' +
       '<p style="' + body + '"><b>' + L.order + ' ' + id + '</b><br>' + L.pkg + '<br>' + L.ship + ': ' + addr + '</p>' +
-      '<p style="font-size:13px;line-height:1.7;letter-spacing:2px;color:#161616;margin:28px 0 26px"><b>NIROSHA</b><br>' + L.role + ' | ELITEMEMORY.CO</p>' +
+      '<p style="font-size:12.5px;line-height:1.8;letter-spacing:2.5px;color:#161616;margin:30px 0 26px"><b style="letter-spacing:3px">NIROSHA</b><br>' + L.role + ' | ELITEMEMORY.CO</p>' +
     '</td></tr>' +
-    '<tr><td style="background:#d8d2c9;padding:26px 28px 22px;text-align:center">' +
-      '<div style="font-size:28px;line-height:1.05;font-weight:bold;color:#710014;letter-spacing:-.3px">' + L.payT + '</div>' +
-      '<div style="font-size:12px;letter-spacing:2px;color:#710014;margin-top:14px">' + L.payD + '</div>' +
-      '<div style="font-size:14px;letter-spacing:1px;color:#710014;font-weight:bold;margin-top:6px">' + OWNER_EMAIL.toUpperCase() + '</div></td></tr>' +
-    '<tr><td style="background:#710014;padding:0 28px 26px">' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f0ec;outline:1px solid #ffffff;outline-offset:5px"><tr><td style="padding:12px;text-align:center;color:#710014;font-size:11px;letter-spacing:3px">' +
-        L.msg + '<br><b style="font-size:15px;letter-spacing:2px;white-space:nowrap">' + id + '</b></td></tr></table>' +
-      '<div style="padding-top:26px;text-align:center;font-size:12px;letter-spacing:1px;line-height:2">' +
-        '<a href="https://www.instagram.com/elitememory.co" style="color:#ffffff;text-decoration:none">INSTAGRAM · ELITEMEMORY.CO</a>' +
-        '<br>' +
-        '<a href="mailto:' + OWNER_EMAIL + '" style="color:#ffffff;text-decoration:none">' + OWNER_EMAIL.toUpperCase() + '</a></div>' +
+    '<tr><td style="padding:0;font-size:0;line-height:0"><img src="' + IMG + 'step-' + lg + '.png" width="600" alt="' + L.payT.replace(/<br>/g, ' ') + '" style="display:block;width:100%;height:auto;border:0"></td></tr>' +
+    '<tr><td background="' + IMG + 'beige.jpg" style="' + beige + ';padding:4px 28px 26px;text-align:center">' +
+      '<div style="font-size:12px;letter-spacing:2.5px;color:#710014;line-height:1.7">' + L.payD + '</div>' +
+      '<div style="font-size:14px;letter-spacing:1.5px;color:#710014;font-weight:bold;margin-top:6px">' + OWNER_EMAIL.toUpperCase() + '</div></td></tr>' +
+    '<tr><td style="background:#710014;padding:0 26px 30px">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ffffff;border-collapse:separate"><tr><td style="padding:5px">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f0ec"><tr><td style="padding:13px;text-align:center;color:#710014;font-size:11px;letter-spacing:3px">' +
+        L.msg + '<br><b style="font-size:15px;letter-spacing:3px;white-space:nowrap">' + id + '</b></td></tr></table></td></tr></table>' +
+      '<div style="margin-top:26px;text-align:center;line-height:2.4">' +
+        '<a href="https://www.instagram.com/elitememory.co" style="color:#ffffff;text-decoration:none;font-size:12px;letter-spacing:1px"><img src="' + IMG + 'icon-ig.png" width="20" height="20" alt="" style="vertical-align:middle;border:0;margin-right:10px">ELITEMEMORY.CO</a><br>' +
+        '<a href="mailto:' + OWNER_EMAIL + '" style="color:#ffffff;text-decoration:none;font-size:12px;letter-spacing:1px"><img src="' + IMG + 'icon-mail.png" width="20" height="20" alt="" style="vertical-align:middle;border:0;margin-right:10px">' + OWNER_EMAIL.toUpperCase() + '</a></div>' +
     '</td></tr></table></div>';
   MailApp.sendEmail({ to: i.email, subject: L.subj, htmlBody: html, replyTo: OWNER_EMAIL, name: BUSINESS });
 }
