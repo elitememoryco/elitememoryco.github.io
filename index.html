@@ -161,6 +161,7 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 .hint{font-size:13px;color:var(--muted);margin-top:14px}
 .alert{background:#f6e3e3;color:var(--err);padding:12px 14px;font-size:14px;margin:14px 0 0}
 .alert.ok{background:#e4efe7;color:var(--ok)}
+.alert.info{background:var(--beige);color:var(--ink)}
 
 .f{margin-bottom:14px}
 .f label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
@@ -368,6 +369,7 @@ en: {
   f_apt: "Apartment / unit (optional)", f_city: "City", f_prov: "Province", f_postal: "Postal code",
   f_code: "Discount code (optional)", apply: "Apply",
   code_ok: "Code applied: 10% off your magnets.", code_bad: "This code isn't valid.",
+  code_email: "Enter your email above first so we can check your code.", code_checking: "Checking your code…",
   e_req: "Please fill in this field.", e_email: "Please enter a valid email.", e_postal: "Please enter a valid postal code, like H2X 1Y4.",
   s4_title: "Review your order", s4_sub: "Check everything, then place your order.",
   r_order: "Your order", r_ship: "Shipping to", r_magnets: "Magnets", r_disc: "Discount ({c})", r_shipping: "Shipping", r_free: "Free", r_total: "Total",
@@ -422,6 +424,7 @@ fr: {
   f_apt: "Appartement / unité (facultatif)", f_city: "Ville", f_prov: "Province", f_postal: "Code postal",
   f_code: "Code de réduction (facultatif)", apply: "Appliquer",
   code_ok: "Code appliqué : 10 % de rabais sur vos aimants.", code_bad: "Ce code n'est pas valide.",
+  code_email: "Entrez d'abord votre courriel ci-dessus pour que nous puissions vérifier votre code.", code_checking: "Vérification du code…",
   e_req: "Veuillez remplir ce champ.", e_email: "Veuillez entrer un courriel valide.", e_postal: "Veuillez entrer un code postal valide, comme H2X 1Y4.",
   s4_title: "Résumé de votre commande", s4_sub: "Vérifiez le tout, puis passez votre commande.",
   r_order: "Votre commande", r_ship: "Livraison à", r_magnets: "Aimants", r_disc: "Rabais ({c})", r_shipping: "Livraison", r_free: "Gratuite", r_total: "Total",
@@ -542,9 +545,9 @@ function renderStep() {
         ${f("postal", t("f_postal"), "text", "postal-code", 'style="text-transform:uppercase"')}
       </div>
       <div class="f"><label for="i_code">${t("f_code")}</label><div class="codebox"><input id="i_code" value="${esc(S.code)}" autocomplete="off"><button class="btn btn-ghost" id="applyCode">${t("apply")}</button></div></div>
-      <div id="codeMsg">${S.code ? `<div class="alert${S.codeOk ? " ok" : ""}">${S.codeOk ? t("code_ok") : t("code_bad")}</div>` : ""}</div>${msg}`;
+      <div id="codeMsg">${codeNoteHtml()}</div>${msg}`;
     body.querySelectorAll("input,select").forEach(el => el.oninput = () => { const k = el.id.slice(2); if (k !== "code") { v[k] = el.value; el.closest(".f").classList.remove("bad"); } });
-    $("#applyCode").onclick = applyCode;
+    $("#applyCode").onclick = () => applyCode();
     $("#i_code").onkeydown = e => { if (e.key === "Enter") applyCode(); };
     $("#wzNext").disabled = false;
   }
@@ -576,10 +579,26 @@ function renderStep() {
   body.scrollTop = 0;
 }
 
-function applyCode() {
-  S.code = $("#i_code").value.trim().toUpperCase();
-  S.codeOk = !!CODES[S.code];
-  $("#codeMsg").innerHTML = S.code ? `<div class="alert${S.codeOk ? " ok" : ""}">${S.codeOk ? t("code_ok") : t("code_bad")}</div>` : "";
+let codeNote = null; // { cls: "ok" | "" | "info", key }
+function codeNoteHtml() { return codeNote ? `<div class="alert ${codeNote.cls}">${t(codeNote.key)}</div>` : ""; }
+function showCode(cls, key) { codeNote = key ? { cls, key } : null; const b = $("#codeMsg"); if (b) b.innerHTML = codeNoteHtml(); }
+async function applyCode() {
+  const code = $("#i_code").value.trim().toUpperCase();
+  const email = ($("#i_email") ? $("#i_email").value : S.info.email || "").trim().toLowerCase();
+  S.code = code; S.codeOk = false; S.codeEmail = "";
+  if (!code) { showCode(); return true; }
+  if (!CODES[code]) { showCode("", "code_bad"); return false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showCode("", "code_email"); return false; }
+  showCode("info", "code_checking");
+  const btn = $("#applyCode"); if (btn) btn.disabled = true;
+  try {
+    if (CONFIG.SCRIPT_URL) {
+      const j = await post({ action: "checkCode", code, email }, 2);
+      if (!j.valid) { showCode("", j.reason === "used" ? "err_used" : "code_bad"); return false; }
+    }
+  } catch (e) { /* connection problem: allow it, the order step checks again */ }
+  finally { if (btn) btn.disabled = false; }
+  S.codeOk = true; S.codeEmail = email; showCode("ok", "code_ok"); return true;
 }
 const fmtPostal = s => { const x = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return x.length === 6 ? x.slice(0, 3) + " " + x.slice(3) : String(s || "").toUpperCase(); };
 
@@ -593,19 +612,24 @@ function validInfo() {
   return ok;
 }
 
-function next() {
+async function next() {
   S.msg = null;
   if (S.step === 3) {
-    const typed = $("#i_code").value.trim().toUpperCase();
-    if (typed !== S.code) applyCode();
     if (!validInfo()) return;
-    if (S.code && !S.codeOk) { S.code = ""; }
+    const typed = $("#i_code").value.trim().toUpperCase();
+    if (typed && (typed !== S.code || !S.codeOk || S.codeEmail !== S.info.email.toLowerCase())) {
+      $("#wzNext").disabled = true;
+      const ok = await applyCode();
+      $("#wzNext").disabled = false;
+      if (!ok) { $("#i_code").focus(); return; }
+    }
+    if (!typed) { S.code = ""; S.codeOk = false; codeNote = null; }
   }
   if (S.step === 4) return submitOrder();
   S.step++; renderStep();
 }
 
-function resetOrder() { S.photos.forEach(p => p.url && URL.revokeObjectURL(p.url)); Object.assign(S, { step: 1, photos: [], code: "", codeOk: false, msg: null, done: false, demo: false, orderId: "" }); }
+function resetOrder() { S.photos.forEach(p => p.url && URL.revokeObjectURL(p.url)); codeNote = null; Object.assign(S, { step: 1, photos: [], code: "", codeOk: false, msg: null, done: false, demo: false, orderId: "" }); }
 
 /* ======================== PHOTOS ======================== */
 $("#fileIn").onchange = async e => {

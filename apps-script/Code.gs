@@ -64,6 +64,7 @@ function doGet() {
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.action === 'checkCode') return out(checkCode(d));
     if (d.action === 'create') return out(createOrder(d));
     if (d.action === 'photo') return out(addPhoto(d));
     if (d.action === 'finish') return out(finishOrder(d));
@@ -74,6 +75,14 @@ function doPost(e) {
 }
 
 /* ------------------------------------------------------------------ */
+
+function checkCode(d) {
+  const code = String(d.code || '').trim().toUpperCase();
+  const email = String(d.email || '').trim().toLowerCase();
+  if (!CODES[code]) return { ok: true, valid: false, reason: 'bad' };
+  if (email && codeUsed_(email, code)) return { ok: true, valid: false, reason: 'used' };
+  return { ok: true, valid: true };
+}
 
 function createOrder(d) {
   const p = PACKAGES[d.pkg];
