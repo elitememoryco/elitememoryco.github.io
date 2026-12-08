@@ -197,34 +197,57 @@ function notifyOwner_(id, o, folderUrl) {
 
 function confirmCustomer_(id, o) {
   const p = PACKAGES[o.pkg], i = o.info, fr = o.lang === 'fr';
-  const first = i.name.split(' ')[0];
+  const first = i.name.split(' ')[0].toUpperCase();
+  const amount = money_(o.total, fr);
   const L = fr ? {
     subj: 'Nous avons reçu votre commande ' + id + ' 🤍',
-    hi: 'Bonjour ' + first + ',',
-    body: 'Merci pour votre commande! Nous avons bien reçu vos photos.',
-    pay: 'Prochaine étape : envoyez <b>' + money_(o.total, true) + '</b> par virement Interac à <b>' + OWNER_EMAIL + '</b> et inscrivez votre numéro de commande <b>' + id + '</b> dans le message. Nous commençons à fabriquer vos aimants dès que le paiement est reçu.',
-    pkg: p.count + ' aimants photo personnalisés' + (p.perk ? ' + un aimant acrylique transparent offert' : ''),
-    ship: 'Livraison à', sign: 'Au plaisir,'
+    title: 'NOUS AVONS<br>REÇU VOTRE<br>COMMANDE!',
+    hi: 'BONJOUR ' + first + '!',
+    thanks: 'MERCI POUR VOTRE COMMANDE, NOUS AVONS BIEN REÇU VOS PHOTOS 🤍',
+    order: 'COMMANDE', pkg: p.count + ' AIMANTS PHOTO PERSONNALISÉS' + (p.perk ? '<br>+ UN AIMANT ACRYLIQUE TRANSPARENT OFFERT' : ''),
+    ship: 'LIVRAISON À',
+    start: 'NOUS COMMENÇONS À FABRIQUER VOS AIMANTS DÈS QUE VOTRE PAIEMENT EST REÇU.',
+    payT: 'POUR CONFIRMER<br>VOTRE COMMANDE', payD: 'ENVOYEZ <b>' + amount + '</b> PAR VIREMENT INTERAC À', msg: 'MESSAGE DU VIREMENT :',
+    role: 'FONDATRICE'
   } : {
     subj: 'We received your order ' + id + ' 🤍',
-    hi: 'Hi ' + first + ',',
-    body: 'Thank you for your order! We received your photos.',
-    pay: 'Next step: send <b>' + money_(o.total) + '</b> by Interac e-Transfer to <b>' + OWNER_EMAIL + '</b> and write your order number <b>' + id + '</b> in the message. We start making your magnets as soon as your payment is received.',
-    pkg: p.count + ' custom photo magnets' + (p.perk ? ' + a complimentary clear acrylic magnet' : ''),
-    ship: 'Shipping to', sign: 'Warmly,'
+    title: 'WE RECEIVED<br>YOUR<br>ORDER!',
+    hi: 'HI ' + first + '!',
+    thanks: 'THANK YOU FOR YOUR ORDER, WE RECEIVED YOUR PHOTOS 🤍',
+    order: 'ORDER', pkg: p.count + ' CUSTOM PHOTO MAGNETS' + (p.perk ? '<br>+ A COMPLIMENTARY CLEAR ACRYLIC MAGNET' : ''),
+    ship: 'SHIPPING TO',
+    start: 'WE START MAKING YOUR MAGNETS AS SOON AS YOUR PAYMENT IS RECEIVED.',
+    payT: 'TO CONFIRM<br>YOUR ORDER', payD: 'SEND <b>' + amount + '</b> BY INTERAC E-TRANSFER TO', msg: 'E-TRANSFER MESSAGE:',
+    role: 'FOUNDER'
   };
-  const html = '<div style="background:#f2f0ec;padding:24px 10px;font-family:Arial,sans-serif;color:#161616">' +
-    '<div style="max-width:560px;margin:0 auto;background:#f7f6f3;border:1px solid #d9d3ca">' +
-    '<div style="padding:28px 30px 6px;text-align:center;font-size:20px;letter-spacing:2px;font-weight:bold">ELITEMEMORY.CO</div>' +
-    '<div style="padding:10px 30px 26px;font-size:15px;line-height:1.7">' +
-    '<p>' + L.hi + '</p><p>' + L.body + '</p>' +
-    '<p style="background:#d8d2c9;padding:12px 14px"><b>' + id + '</b><br>' + L.pkg + '</p>' +
-    '<p>' + L.pay + '</p>' +
-    '<p style="color:#5f5a57;font-size:13px">' + L.ship + ': ' + i.address + (i.apt ? ', ' + i.apt : '') + ', ' + i.city + ', ' + i.prov + ' ' + i.postal + '</p>' +
-    '<p>' + L.sign + '<br><b>Nirosha</b><br>Founder | EliteMemory.Co</p></div>' +
-    '<div style="background:#710014;color:#fff;text-align:center;padding:14px;font-size:12px;letter-spacing:1px">' +
-    '<a href="https://www.instagram.com/elitememory.co" style="color:#fff;text-decoration:none">INSTAGRAM @ELITEMEMORY.CO</a> &nbsp;·&nbsp; ' +
-    '<a href="mailto:' + OWNER_EMAIL + '" style="color:#fff;text-decoration:none">' + OWNER_EMAIL.toUpperCase() + '</a></div></div></div>';
+  const F = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;";
+  const body = 'font-size:13px;line-height:1.7;letter-spacing:2px;color:#161616;margin:0 0 18px';
+  const addr = (i.address + (i.apt ? ', ' + i.apt : '') + ', ' + i.city + ', ' + i.prov + ' ' + i.postal).toUpperCase();
+  const html =
+    '<div style="background:#e9e6e1;padding:20px 8px;' + F + '">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#f2f0ec;border-collapse:collapse;table-layout:fixed">' +
+    '<tr><td style="padding:12px 0;overflow:hidden;white-space:nowrap;font-size:15px;font-weight:bold;letter-spacing:-.3px;color:#161616;border-bottom:1px solid #d9d3ca;text-align:center">ELITEMEMORY.CO&nbsp; ELITEMEMORY.CO</td></tr>' +
+    '<tr><td style="padding:40px 36px 10px;text-align:center"><div style="font-size:38px;line-height:1.02;font-weight:bold;letter-spacing:-.5px;color:#161616">' + L.title + '</div></td></tr>' +
+    '<tr><td style="padding:26px 36px 6px">' +
+      '<p style="' + body + '">' + L.hi + '</p>' +
+      '<p style="' + body + '">' + L.thanks + '</p>' +
+      '<p style="' + body + '"><b>' + L.order + ' ' + id + '</b><br>' + L.pkg + '</p>' +
+      '<p style="' + body + '">' + L.ship + ':<br>' + addr + '</p>' +
+      '<p style="' + body + '">' + L.start + '</p>' +
+      '<p style="font-size:13px;line-height:1.7;letter-spacing:2px;color:#161616;margin:28px 0 26px"><b>NIROSHA</b><br>' + L.role + ' | ELITEMEMORY.CO</p>' +
+    '</td></tr>' +
+    '<tr><td style="background:#d8d2c9;padding:26px 28px 22px;text-align:center">' +
+      '<div style="font-size:28px;line-height:1.05;font-weight:bold;color:#710014;letter-spacing:-.3px">' + L.payT + '</div>' +
+      '<div style="font-size:12px;letter-spacing:2px;color:#710014;margin-top:14px">' + L.payD + '</div>' +
+      '<div style="font-size:14px;letter-spacing:1px;color:#710014;font-weight:bold;margin-top:6px">' + OWNER_EMAIL.toUpperCase() + '</div></td></tr>' +
+    '<tr><td style="background:#710014;padding:0 28px 26px">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f0ec;outline:1px solid #ffffff;outline-offset:5px"><tr><td style="padding:12px;text-align:center;color:#710014;font-size:11px;letter-spacing:3px">' +
+        L.msg + '<br><b style="font-size:15px;letter-spacing:2px;white-space:nowrap">' + id + '</b></td></tr></table>' +
+      '<div style="padding-top:26px;text-align:center;font-size:12px;letter-spacing:1px;line-height:2">' +
+        '<a href="https://www.instagram.com/elitememory.co" style="color:#ffffff;text-decoration:none">INSTAGRAM · ELITEMEMORY.CO</a>' +
+        '<br>' +
+        '<a href="mailto:' + OWNER_EMAIL + '" style="color:#ffffff;text-decoration:none">' + OWNER_EMAIL.toUpperCase() + '</a></div>' +
+    '</td></tr></table></div>';
   MailApp.sendEmail({ to: i.email, subject: L.subj, htmlBody: html, replyTo: OWNER_EMAIL, name: BUSINESS });
 }
 
