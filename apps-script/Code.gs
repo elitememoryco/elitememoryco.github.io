@@ -207,7 +207,7 @@ function confirmCustomer_(id, o) {
     order: 'COMMANDE', pkg: p.count + ' AIMANTS PHOTO PERSONNALISÉS' + (p.perk ? '<br>+ UN AIMANT ACRYLIQUE TRANSPARENT OFFERT' : ''),
     ship: 'LIVRAISON À',
     start: 'DÈS QUE VOTRE PAIEMENT SERA REÇU, NOUS COMMENCERONS À FABRIQUER VOS AIMANTS ET VOUS ÉCRIRONS LORS DE L\'EXPÉDITION.',
-    payT: 'POUR CONFIRMER<br>VOTRE COMMANDE', payD: 'VEUILLEZ ENVOYER VOTRE PAIEMENT DE <b>' + amount + '</b> PAR VIREMENT INTERAC À', msg: 'AJOUTEZ CE NUMÉRO AU MESSAGE DE VOTRE VIREMENT :',
+    payT: 'UNE DERNIÈRE<br>ÉTAPE', payD: 'POUR CONFIRMER VOTRE COMMANDE, VEUILLEZ ENVOYER VOTRE PAIEMENT DE <b>' + amount + '</b> PAR VIREMENT INTERAC À', msg: 'AJOUTEZ CE NUMÉRO AU MESSAGE DE VOTRE VIREMENT :',
     role: 'FONDATRICE'
   } : {
     subj: 'We\'ve received your order ' + id + ' 🤍',
@@ -217,7 +217,7 @@ function confirmCustomer_(id, o) {
     order: 'ORDER', pkg: p.count + ' CUSTOM PHOTO MAGNETS' + (p.perk ? '<br>+ A COMPLIMENTARY CLEAR ACRYLIC MAGNET' : ''),
     ship: 'SHIPPING TO',
     start: 'ONCE YOUR PAYMENT IS RECEIVED, WE\'LL START MAKING YOUR MAGNETS AND EMAIL YOU WHEN THEY SHIP.',
-    payT: 'TO CONFIRM<br>YOUR ORDER', payD: 'PLEASE SEND YOUR PAYMENT OF <b>' + amount + '</b> VIA INTERAC E-TRANSFER TO', msg: 'ADD THIS TO YOUR E-TRANSFER MESSAGE:',
+    payT: 'ONE LAST<br>STEP', payD: 'TO CONFIRM YOUR ORDER, PLEASE SEND YOUR PAYMENT OF <b>' + amount + '</b> VIA INTERAC E-TRANSFER TO', msg: 'ADD THIS TO YOUR E-TRANSFER MESSAGE:',
     role: 'FOUNDER'
   };
   const F = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;";
@@ -232,7 +232,6 @@ function confirmCustomer_(id, o) {
       '<p style="' + body + '">' + L.hi + '</p>' +
       '<p style="' + body + '">' + L.thanks + '</p>' +
       '<p style="' + body + '"><b>' + L.order + ' ' + id + '</b><br>' + L.pkg + '<br>' + L.ship + ': ' + addr + '</p>' +
-      '<p style="' + body + '">' + L.start + '</p>' +
       '<p style="font-size:13px;line-height:1.7;letter-spacing:2px;color:#161616;margin:28px 0 26px"><b>NIROSHA</b><br>' + L.role + ' | ELITEMEMORY.CO</p>' +
     '</td></tr>' +
     '<tr><td style="background:#d8d2c9;padding:26px 28px 22px;text-align:center">' +
