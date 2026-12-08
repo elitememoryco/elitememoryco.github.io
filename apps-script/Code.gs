@@ -238,13 +238,14 @@ function confirmCustomer_(id, o) {
       '<p style="font-size:12.5px;line-height:1.8;letter-spacing:2.5px;color:#161616;margin:30px 0 26px"><b style="letter-spacing:3px">NIROSHA</b><br>' + L.role + ' | ELITEMEMORY.CO</p>' +
     '</td></tr>' +
     '<tr><td style="padding:0;font-size:0;line-height:0"><img src="' + IMG + 'step-' + lg + '.png" width="600" alt="' + L.payT.replace(/<br>/g, ' ') + '" style="display:block;width:100%;height:auto;border:0"></td></tr>' +
-    '<tr><td background="' + IMG + 'beige.jpg" style="' + beige + ';padding:4px 28px 26px;text-align:center">' +
+    '<tr><td background="' + IMG + 'beige.jpg" style="' + beige + ';padding:4px 28px 22px;text-align:center">' +
       '<div style="font-size:12px;letter-spacing:2.5px;color:#710014;line-height:1.7">' + L.payD + '</div>' +
       '<div style="font-size:14px;letter-spacing:1.5px;color:#710014;font-weight:bold;margin-top:6px">' + OWNER_EMAIL.toUpperCase() + '</div></td></tr>' +
-    '<tr><td style="background:#710014;padding:0 26px 30px">' +
+    '<tr><td background="' + IMG + 'split.jpg" style="background-color:#710014;background-image:url(' + IMG + 'split.jpg);background-position:center center;background-repeat:repeat-x;padding:0 26px">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ffffff;border-collapse:separate"><tr><td style="padding:5px">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f0ec"><tr><td style="padding:13px;text-align:center;color:#710014;font-size:11px;letter-spacing:3px">' +
         L.msg + '<br><b style="font-size:15px;letter-spacing:3px;white-space:nowrap">' + id + '</b></td></tr></table></td></tr></table>' +
+    '</td></tr><tr><td style="background:#710014;padding:0 26px 30px">' +
       '<div style="margin-top:26px;text-align:center;line-height:2.4">' +
         '<a href="https://www.instagram.com/elitememory.co" style="color:#ffffff;text-decoration:none;font-size:12px;letter-spacing:1px"><img src="' + IMG + 'icon-ig.png" width="20" height="20" alt="" style="vertical-align:middle;border:0;margin-right:10px">ELITEMEMORY.CO</a><br>' +
         '<a href="mailto:' + OWNER_EMAIL + '" style="color:#ffffff;text-decoration:none;font-size:12px;letter-spacing:1px"><img src="' + IMG + 'icon-mail.png" width="20" height="20" alt="" style="vertical-align:middle;border:0;margin-right:10px">' + OWNER_EMAIL.toUpperCase() + '</a></div>' +
