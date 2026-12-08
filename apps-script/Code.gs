@@ -31,7 +31,7 @@ const PACKAGES = {
 const CODES = { THANKYOU10: 0.10 };   // one use per email address
 
 const HEADERS = ['Date', 'Order', 'Status', 'Name', 'Email', 'Phone', 'Address', 'City', 'Province', 'Postal code',
-  'Package', 'Photos', 'Magnets', 'Discount code', 'Discount', 'Shipping', 'Total', 'Photos folder', 'Language'];
+  'Package', 'Photos', 'Magnets', 'Discount code', 'Discount', 'Shipping', 'Total', 'Photos folder', 'Language', 'Share on social'];
 
 /* ------------------------------------------------------------------ */
 
@@ -113,12 +113,13 @@ function createOrder(d) {
     const sh = sheet_();
     sh.appendRow([new Date(), orderId, 'Uploading photos', clean_(i.name), email, clean_(i.phone),
       clean_(i.address) + (i.apt ? ', ' + clean_(i.apt) : ''), clean_(i.city), clean_(i.prov), clean_(i.postal).toUpperCase(),
-      p.count + ' magnets', 0, p.price / 100, code, discount / 100, p.shipping / 100, total / 100, folder.getUrl(), d.lang === 'fr' ? 'FR' : 'EN']);
+      p.count + ' magnets', 0, p.price / 100, code, discount / 100, p.shipping / 100, total / 100, folder.getUrl(), d.lang === 'fr' ? 'FR' : 'EN', i.consent === 'yes' ? 'Yes' : 'No']);
+    if (!sh.getRange(1, 20).getValue()) sh.getRange(1, 20).setValue('Share on social').setFontWeight('bold').setBackground('#710014').setFontColor('#ffffff');
     props.setProperty('ORDER_' + orderId, JSON.stringify({
       token: token, folderId: folder.getId(), row: sh.getLastRow(), count: p.count, uploaded: 0,
       lang: d.lang === 'fr' ? 'fr' : 'en', pkg: d.pkg, code: code, discount: discount, total: total,
       info: { name: clean_(i.name), email: email, phone: clean_(i.phone), address: clean_(i.address), apt: clean_(i.apt),
-              city: clean_(i.city), prov: clean_(i.prov), postal: clean_(i.postal).toUpperCase() }
+              city: clean_(i.city), prov: clean_(i.prov), postal: clean_(i.postal).toUpperCase(), consent: i.consent === 'yes' ? 'yes' : 'no' }
     }));
     return { ok: true, orderId: orderId, token: token };
   } finally {
@@ -165,6 +166,7 @@ function notifyOwner_(id, o, folderUrl) {
     ['Package', p.count + ' magnets' + (p.perk ? ' + clear acrylic magnet' : '')],
     ['Magnets', money_(p.price)], ['Discount', o.discount ? '−' + money_(o.discount) + ' (' + o.code + ')' : '—'],
     ['Shipping', p.shipping ? money_(p.shipping) : 'Free'], ['<b>Total to receive</b>', '<b>' + money_(o.total) + '</b>'],
+    ['Share on social media', i.consent === 'yes' ? '<b style="color:#2f6b46">Yes</b>' : '<b style="color:#a51d24">No, keep private</b>'],
     ['Language', o.lang.toUpperCase()]
   ];
   const html = '<div style="font-family:Arial,sans-serif;color:#161616">' +

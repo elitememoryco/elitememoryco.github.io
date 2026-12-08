@@ -68,6 +68,12 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(242,240,236,.94);bac
 .mag.m3{right:4%;top:50px;transform:rotate(9deg)}
 .mag.m3 i{background:linear-gradient(170deg,#efe5cf,#cdb07c 55%,#83643a)}
 .mag i::after{content:"";display:block;width:100%;height:100%;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.55) 0 18%,transparent 19%),radial-gradient(ellipse at 50% 92%,rgba(255,255,255,.45) 0 34%,transparent 35%)}
+.shots{height:430px;max-width:680px}
+.shot{position:absolute;margin:0;width:54%;background:#fff;padding:10px;box-shadow:0 18px 40px rgba(20,10,10,.16),0 2px 6px rgba(0,0,0,.08)}
+.shot img{width:100%;aspect-ratio:1/.9;object-fit:cover}
+.shot.s1{left:2%;top:40px;transform:rotate(-5deg)}
+.shot.s2{right:2%;top:0;transform:rotate(4deg);z-index:2}
+@media(max-width:640px){.shots{height:300px}.shot{width:60%;padding:6px}.shot.s1{left:0}.shot.s2{right:0}}
 @media(max-width:640px){.hero{padding:46px 0 40px}.stack{height:250px;margin-top:40px}.mag{width:120px;height:180px;padding:6px}.mag.m2{margin-left:-60px}.hero p{font-size:12px}}
 
 /* sections */
@@ -235,8 +241,10 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
       <button class="btn btn-primary js-order" data-i18n="hero_cta"></button>
       <a href="#packages" class="btn btn-ghost" data-i18n="hero_cta2"></a>
     </div>
-    <div class="stack" aria-hidden="true">
-      <div class="mag m1"><i></i></div><div class="mag m2"><i></i></div><div class="mag m3"><i></i></div>
+    <div class="stack shots">
+      <figure class="shot s1"><img src="images/magnet-scallop.jpg" alt="Pressed photo magnet with a burgundy scalloped frame" loading="eager"></figure>
+      <figure class="shot s2"><img src="images/magnet-denim.jpg" alt="Pressed photo magnet with a denim and stars frame" loading="eager"></figure>
+    </div>
     </div>
   </div>
 </section>
@@ -370,6 +378,7 @@ en: {
   f_code: "Discount code (optional)", apply: "Apply",
   code_ok: "Code applied: 10% off your magnets.", code_bad: "This code isn't valid.",
   code_email: "Enter your email above first so we can check your code.", code_checking: "Checking your code…",
+  f_consent: "May we share photos of your magnets on our social media?", c_yes: "Yes, you can share them", c_no: "No, please keep them private", e_consent: "Please choose one.", r_consent: "Social media", yes: "Yes", no: "No",
   e_req: "Please fill in this field.", e_email: "Please enter a valid email.", e_postal: "Please enter a valid postal code, like H2X 1Y4.",
   s4_title: "Review your order", s4_sub: "Check everything, then place your order.",
   r_order: "Your order", r_ship: "Shipping to", r_magnets: "Magnets", r_disc: "Discount ({c})", r_shipping: "Shipping", r_free: "Free", r_total: "Total",
@@ -425,6 +434,7 @@ fr: {
   f_code: "Code de réduction (facultatif)", apply: "Appliquer",
   code_ok: "Code appliqué : 10 % de rabais sur vos aimants.", code_bad: "Ce code n'est pas valide.",
   code_email: "Entrez d'abord votre courriel ci-dessus pour que nous puissions vérifier votre code.", code_checking: "Vérification du code…",
+  f_consent: "Pouvons-nous partager des photos de vos aimants sur nos réseaux sociaux?", c_yes: "Oui, vous pouvez les partager", c_no: "Non, gardez-les privées", e_consent: "Veuillez faire un choix.", r_consent: "Réseaux sociaux", yes: "Oui", no: "Non",
   e_req: "Veuillez remplir ce champ.", e_email: "Veuillez entrer un courriel valide.", e_postal: "Veuillez entrer un code postal valide, comme H2X 1Y4.",
   s4_title: "Résumé de votre commande", s4_sub: "Vérifiez le tout, puis passez votre commande.",
   r_order: "Votre commande", r_ship: "Livraison à", r_magnets: "Aimants", r_disc: "Rabais ({c})", r_shipping: "Livraison", r_free: "Gratuite", r_total: "Total",
@@ -545,7 +555,12 @@ function renderStep() {
         ${f("postal", t("f_postal"), "text", "postal-code", 'style="text-transform:uppercase"')}
       </div>
       <div class="f"><label for="i_code">${t("f_code")}</label><div class="codebox"><input id="i_code" value="${esc(S.code)}" autocomplete="off"><button class="btn btn-ghost" id="applyCode">${t("apply")}</button></div></div>
-      <div id="codeMsg">${codeNoteHtml()}</div>${msg}`;
+      <div id="codeMsg">${codeNoteHtml()}</div>
+      <div class="f" data-f="consent" style="margin-top:22px"><label>${t("f_consent")}</label>
+        <div class="opt${v.consent === "yes" ? " on" : ""}" data-consent="yes"><span class="dot"></span><span class="t">${t("c_yes")}</span></div>
+        <div class="opt${v.consent === "no" ? " on" : ""}" data-consent="no" style="margin-bottom:0"><span class="dot"></span><span class="t">${t("c_no")}</span></div>
+        <div class="e"></div></div>${msg}`;
+    body.querySelectorAll("[data-consent]").forEach(o => o.onclick = () => { v.consent = o.dataset.consent; body.querySelectorAll("[data-consent]").forEach(x => x.classList.toggle("on", x === o)); o.closest(".f").classList.remove("bad"); });
     body.querySelectorAll("input,select").forEach(el => el.oninput = () => { const k = el.id.slice(2); if (k !== "code") { v[k] = el.value; el.closest(".f").classList.remove("bad"); } });
     $("#applyCode").onclick = () => applyCode();
     $("#i_code").onkeydown = e => { if (e.key === "Enter") applyCode(); };
@@ -556,7 +571,7 @@ function renderStep() {
     const tt = totals(), v = S.info;
     body.innerHTML = `<h2>${t("s4_title")}</h2><p class="sub">${t("s4_sub")}</p>
       <div class="sum"><h4>${t("r_order")}</h4><b>${t("magnets", { n: p.count })}</b><div class="thumbs" id="thumbs" style="margin-top:10px"></div>${p.perk ? `<div class="perk">+ ${t("perk")}</div>` : ""}</div>
-      <div class="sum"><h4>${t("r_ship")}</h4>${esc(v.name)}<br>${esc(v.address)}${v.apt ? ", " + esc(v.apt) : ""}<br>${esc(v.city)}, ${esc(v.prov)} ${esc(fmtPostal(v.postal))}<br><span style="color:var(--muted)">${esc(v.email)}${v.phone ? " · " + esc(v.phone) : ""}</span></div>
+      <div class="sum"><h4>${t("r_ship")}</h4>${esc(v.name)}<br>${esc(v.address)}${v.apt ? ", " + esc(v.apt) : ""}<br>${esc(v.city)}, ${esc(v.prov)} ${esc(fmtPostal(v.postal))}<br><span style="color:var(--muted)">${esc(v.email)}${v.phone ? " · " + esc(v.phone) : ""}</span><br><span style="color:var(--muted)">${t("r_consent")}: ${t(v.consent === "yes" ? "yes" : "no")}</span></div>
       <div class="sum lines">
         <div><span>${t("r_magnets")}</span><span>${money(tt.sub)}</span></div>
         ${tt.disc ? `<div class="disc"><span>${t("r_disc", { c: S.code })}</span><span>−${money(tt.disc)}</span></div>` : ""}
@@ -608,6 +623,7 @@ function validInfo() {
   ["name", "email", "address", "city", "postal"].forEach(k => { v[k] = (v[k] || "").trim(); if (!v[k]) bad(k, t("e_req")); });
   if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) bad("email", t("e_email"));
   if (v.postal && !/^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] ?-?\d[ABCEGHJ-NPRSTV-Z]\d$/i.test(v.postal.trim())) bad("postal", t("e_postal"));
+  if (v.consent !== "yes" && v.consent !== "no") { const el = document.querySelector('[data-f="consent"]'); el.classList.add("bad"); el.querySelector(".e").textContent = t("e_consent"); if (ok) el.scrollIntoView({ block: "center" }); ok = false; }
   if (ok) v.postal = fmtPostal(v.postal);
   return ok;
 }
