@@ -18,7 +18,7 @@
  */
 
 const OWNER_EMAIL = 'hello.elitememory@gmail.com';
-const BUSINESS = 'EliteMemory.Co';
+const BUSINESS = 'ELITEMEMORY.CO';
 const ROOT_FOLDER = 'EliteMemory.Co Orders';
 const SHEET_NAME = 'EliteMemory.Co Orders';
 
@@ -200,7 +200,7 @@ function notifyOwner_(id, o, folderUrl) {
       '<a href="' + folderUrl + '" style="display:inline-block;border:1px solid #ffffff;color:#ffffff;text-decoration:none;font-size:12px;letter-spacing:3px;font-weight:bold;padding:14px 28px">OPEN THE PHOTOS</a>' +
       '<div style="margin-top:22px;font-size:10px;letter-spacing:3px;color:#ffffff;opacity:.75">ELITEMEMORY.CO · ORDER NOTIFICATION</div>' +
     '</td></tr></table></div>';
-  MailApp.sendEmail({ to: OWNER_EMAIL, subject: 'New order ' + id + ' · ' + i.name + ' · ' + money_(o.total), htmlBody: html, replyTo: i.email, name: BUSINESS + ' Website' });
+  MailApp.sendEmail({ to: OWNER_EMAIL, subject: 'New order ' + id + ' · ' + i.name + ' · ' + money_(o.total), htmlBody: html, replyTo: i.email, name: BUSINESS + ' WEBSITE' });
 }
 
 function confirmCustomer_(id, o) {
