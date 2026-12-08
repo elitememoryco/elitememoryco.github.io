@@ -387,7 +387,7 @@ en: {
   ok_title: "Thank you!", ok_sub: "Your order <b>{id}</b> is in! To confirm it, send <b>{t}</b> by Interac e-Transfer to <b>hello.elitememory@gmail.com</b> and write <b>{id}</b> in the message. We've also emailed these details to <b>{e}</b>.",
   ok_close: "Back to the site", demo: "Preview mode: this order was not sent.",
   err_send: "Something went wrong while sending your order. Please check your connection and try again.",
-  err_used: "This code has already been used with this email.",
+  err_used: "This code has already been used with this email or address.",
   ed_title: "Crop your photo", ed_hint: "Drag to move · Pinch or slide to zoom", ed_zoom: "Zoom",
   to_land: "Switch to landscape", to_port: "Switch to portrait",
   leave: "Close your order? Your photos won't be saved."
@@ -443,7 +443,7 @@ fr: {
   ok_title: "Merci!", ok_sub: "Votre commande <b>{id}</b> est reçue! Pour la confirmer, envoyez <b>{t}</b> par virement Interac à <b>hello.elitememory@gmail.com</b> et inscrivez <b>{id}</b> dans le message. Nous vous avons aussi envoyé ces détails à <b>{e}</b>.",
   ok_close: "Retour au site", demo: "Mode aperçu : cette commande n'a pas été envoyée.",
   err_send: "Un problème est survenu lors de l'envoi. Vérifiez votre connexion et réessayez.",
-  err_used: "Ce code a déjà été utilisé avec ce courriel.",
+  err_used: "Ce code a déjà été utilisé avec ce courriel ou cette adresse.",
   ed_title: "Recadrez votre photo", ed_hint: "Glissez pour déplacer · Pincez ou glissez pour zoomer", ed_zoom: "Zoom",
   to_land: "Passer en paysage", to_port: "Passer en portrait",
   leave: "Fermer votre commande? Vos photos ne seront pas enregistrées."
@@ -608,7 +608,8 @@ async function applyCode() {
   const btn = $("#applyCode"); if (btn) btn.disabled = true;
   try {
     if (CONFIG.SCRIPT_URL) {
-      const j = await post({ action: "checkCode", code, email }, 2);
+      const val = id => ($("#i_" + id) ? $("#i_" + id).value : S.info[id] || "");
+      const j = await post({ action: "checkCode", code, email, address: val("address"), postal: val("postal") }, 2);
       if (!j.valid) { showCode("", j.reason === "used" ? "err_used" : "code_bad"); return false; }
     }
   } catch (e) { /* connection problem: allow it, the order step checks again */ }

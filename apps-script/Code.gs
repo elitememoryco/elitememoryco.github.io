@@ -80,7 +80,7 @@ function checkCode(d) {
   const code = String(d.code || '').trim().toUpperCase();
   const email = String(d.email || '').trim().toLowerCase();
   if (!CODES[code]) return { ok: true, valid: false, reason: 'bad' };
-  if (email && codeUsed_(email, code)) return { ok: true, valid: false, reason: 'used' };
+  if (codeUsed_(email, code, addrKey_(d.address, d.postal))) return { ok: true, valid: false, reason: 'used' };
   return { ok: true, valid: true };
 }
 
@@ -96,7 +96,7 @@ function createOrder(d) {
   let rate = 0;
   if (code) {
     if (!CODES[code]) throw err_('This code is not valid.', 'CODE_BAD');
-    if (codeUsed_(email, code)) throw err_('Code already used.', 'CODE_USED');
+    if (codeUsed_(email, code, addrKey_(i.address, i.postal))) throw err_('Code already used.', 'CODE_USED');
     rate = CODES[code];
   }
   const discount = Math.round(p.price * rate);
@@ -222,10 +222,19 @@ function order_(d) {
 }
 function sheet_() { return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')).getSheets()[0]; }
 function findRow_(sh, id) { const f = sh.getRange('B:B').createTextFinder(id).matchEntireCell(true).findNext(); return f ? f.getRow() : 0; }
-function codeUsed_(email, code) {
+// street address + postal code, ignoring spaces, dashes, accents and case
+function addrKey_(address, postal) {
+  const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const a = norm(String(address || '').split(',')[0]), p = norm(postal);
+  return a && p ? a + '|' + p : '';
+}
+// one use per customer: blocked if the same email OR the same shipping address already used the code
+function codeUsed_(email, code, addrKey) {
   const v = sheet_().getDataRange().getValues();
   for (let r = 1; r < v.length; r++) {
-    if (String(v[r][4]).toLowerCase() === email && String(v[r][13]).toUpperCase() === code && !/cancel/i.test(v[r][2])) return true;
+    if (String(v[r][13]).toUpperCase() !== code || /cancel/i.test(v[r][2])) continue;
+    if (email && String(v[r][4]).toLowerCase() === email) return true;
+    if (addrKey && addrKey_(v[r][6], v[r][9]) === addrKey) return true;
   }
   return false;
 }
