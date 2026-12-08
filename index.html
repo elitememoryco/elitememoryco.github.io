@@ -51,6 +51,20 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
 .promo{background:var(--burgundy);color:#fff;text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px}
 
+.nyc{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 12px}
+.nyc[hidden]{display:none}
+.nyc-cap{font-size:9px;letter-spacing:2.5px;font-stretch:125%;color:#4a4542;line-height:1.7;text-align:right;text-transform:uppercase}
+.nyc-units{display:flex;gap:7px}
+.nyc-unit{display:flex;flex-direction:column;align-items:center;gap:5px}
+.nyc-flip{position:relative;width:46px;height:46px;perspective:180px;border-radius:10px;box-shadow:0 2px 8px rgba(113,0,20,.10),0 0 0 .5px rgba(113,0,20,.14)}
+.nyc-h{position:absolute;left:0;width:100%;height:50%;overflow:hidden;background:rgba(255,255,255,.78);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.nyc-t{top:0;border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 #fff;border-bottom:.5px solid rgba(113,0,20,.12)}
+.nyc-b{bottom:0;border-radius:0 0 10px 10px;background:rgba(255,255,255,.68)}
+.nyc-h span{position:absolute;left:0;width:100%;height:46px;line-height:46px;text-align:center;font-size:19px;font-weight:600;color:#710014;font-variant-numeric:tabular-nums;font-stretch:110%}
+.nyc-t span{top:0}.nyc-b span{bottom:0}
+.nyc-fb{transform-origin:50% 0;z-index:2}
+.nyc-ft{transform-origin:50% 100%;z-index:2;transform:rotateX(-90deg)}
+.nyc-l{font-size:7.5px;letter-spacing:1.5px;color:#4a4542;font-stretch:125%;text-transform:uppercase}
 header.top{position:sticky;top:0;z-index:20;background:rgba(242,240,236,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
 .logo{font-stretch:118%;font-weight:600;font-size:17px;letter-spacing:.02em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
@@ -245,6 +259,44 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
   </div>
 </header>
 
+<div class="nyc" id="nyc" hidden>
+  <span class="nyc-cap" data-i18n-html="nyc_cap"></span>
+  <div class="nyc-units">
+    <div class="nyc-unit"><div class="nyc-flip" data-u="d"></div><span class="nyc-l" data-i18n="nyc_d"></span></div>
+    <div class="nyc-unit"><div class="nyc-flip" data-u="h"></div><span class="nyc-l" data-i18n="nyc_h"></span></div>
+    <div class="nyc-unit"><div class="nyc-flip" data-u="m"></div><span class="nyc-l" data-i18n="nyc_m"></span></div>
+    <div class="nyc-unit"><div class="nyc-flip" data-u="s"></div><span class="nyc-l" data-i18n="nyc_s"></span></div>
+  </div>
+</div>
+<script>
+(function(){
+  const END=new Date('2027-01-01T00:00:00-05:00').getTime();
+  const box=document.getElementById('nyc');
+  if(Date.now()>=END)return;
+  box.hidden=false;
+  const pad=n=>String(n).padStart(2,'0'),C={};
+  box.querySelectorAll('.nyc-flip').forEach(el=>{
+    el.innerHTML='<div class="nyc-h nyc-t"><span></span></div><div class="nyc-h nyc-b"><span></span></div><div class="nyc-h nyc-b nyc-fb"><span></span></div><div class="nyc-h nyc-t nyc-ft"><span></span></div>';
+    const sp=el.querySelectorAll('span'),hv=el.querySelectorAll('.nyc-h');
+    C[el.dataset.u]={top:sp[0],bot:sp[1],fb:sp[2],ft:sp[3],fbEl:hv[2],ftEl:hv[3],v:null,busy:null};
+  });
+  function set(id,v){const c=C[id];if(c.v===v)return;const old=c.v;c.v=v;
+    if(old===null||!c.fbEl.animate){c.top.textContent=c.bot.textContent=c.fb.textContent=c.ft.textContent=v;return}
+    if(c.busy)c.busy.forEach(a=>a.cancel());
+    c.top.textContent=old;c.bot.textContent=v;c.fb.textContent=old;c.ft.textContent=v;
+    const a1=c.fbEl.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(90deg)'}],{duration:260,easing:'ease-in',fill:'forwards'});
+    const a2=c.ftEl.animate([{transform:'rotateX(-90deg)'},{transform:'rotateX(0deg)'}],{duration:260,delay:260,easing:'ease-out',fill:'forwards'});
+    c.busy=[a1,a2];
+    a2.onfinish=()=>{c.top.textContent=v;c.fb.textContent=v;a1.cancel();a2.cancel();c.busy=null};
+  }
+  function tick(){let s=Math.floor((END-Date.now())/1000);
+    if(s<=0){box.hidden=true;clearInterval(t);return}
+    set('d',pad(Math.floor(s/86400)));s%=86400;set('h',pad(Math.floor(s/3600)));s%=3600;
+    set('m',pad(Math.floor(s/60)));set('s',pad(s%60));}
+  tick();const t=setInterval(tick,1000);
+})();
+</script>
+
 <section class="hero">
   <div class="wrap">
     <div class="kicker" data-i18n="hero_kicker"></div>
@@ -352,6 +404,7 @@ const CODES = { THANKYOU10: 0.10 };   // discount codes (applies to magnets, not
 const T = {
 en: {
   promo: "Holiday promo · 4 magnets for $24.95 · Free shipping on 8 & 12 packs",
+  nyc_cap: "New<br>year in", nyc_d: "Days", nyc_h: "Hrs", nyc_m: "Min", nyc_s: "Sec",
   validbox: "Holiday prices valid until December 31, 2026",
   nav_how: "How it works", nav_packages: "Packages", nav_faq: "FAQ", nav_order: "Order now",
   hero_kicker: "Custom photo magnets",
@@ -408,6 +461,7 @@ en: {
 },
 fr: {
   promo: "Promo des Fêtes · 4 aimants pour 24,95 $ · Livraison gratuite sur les ensembles de 8 et 12",
+  nyc_cap: "Nouvel an<br>dans", nyc_d: "Jours", nyc_h: "H", nyc_m: "Min", nyc_s: "Sec",
   validbox: "Prix des Fêtes valides jusqu'au 31 décembre 2026",
   nav_how: "Comment ça marche", nav_packages: "Ensembles", nav_faq: "FAQ", nav_order: "Commander",
   hero_kicker: "Aimants photo personnalisés",
