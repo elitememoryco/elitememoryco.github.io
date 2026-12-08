@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elitememoryco.github.io/sitemap.xml
