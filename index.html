@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EliteMemory.Co · Pressed Photo Magnets</title>
+<meta name="description" content="Upload your favourite photos and we'll press them into keepsake magnets, shipped to your door with Canada Post.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<style>
+:root{
+  --burgundy:#710014; --burgundy-dk:#560010; --beige:#d8d2c9; --paper:#f2f0ec; --card:#f7f6f3;
+  --line:#d9d3ca; --ink:#161616; --muted:#5f5a57; --ok:#2f6b46; --err:#a51d24;
+  --font:"Archivo Variable","Archivo","Helvetica Neue",Arial,sans-serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.33 0 0 0 0 0.3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper) var(--noise);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.up{text-transform:uppercase;letter-spacing:.14em}
+.wide{font-stretch:118%;letter-spacing:-.01em;font-weight:500;text-transform:uppercase;line-height:.98}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--burgundy);border-radius:2px;padding:15px 28px;font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:transform .15s,background .15s,color .15s,opacity .15s;background:transparent;color:var(--burgundy)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--burgundy);color:#fff}
+.btn-primary:hover{background:var(--burgundy-dk)}
+.btn-ghost:hover{background:rgba(113,0,20,.06)}
+.btn-light{background:#fff;color:var(--burgundy);border-color:#fff}
+.btn[disabled]{opacity:.4;pointer-events:none}
+
+/* marquee + promo */
+.marquee{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:9px 0;font-stretch:112%;font-weight:500;font-size:17px;letter-spacing:-.01em}
+.marquee div{display:inline-block;animation:mq 38s linear infinite}
+.marquee span{padding-right:.45em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
+.promo{background:var(--burgundy);color:#fff;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px}
+
+header.top{position:sticky;top:0;z-index:20;background:rgba(242,240,236,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{font-stretch:118%;font-weight:600;font-size:19px;letter-spacing:.02em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:26px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--burgundy)}
+.lang{display:flex;border:1px solid var(--ink)}
+.lang button{background:none;border:0;color:var(--ink);font-size:11px;font-weight:600;padding:6px 9px;letter-spacing:.1em}
+.lang button.on{background:var(--ink);color:#fff}
+.nav .btn{padding:11px 18px;font-size:11px}
+@media(max-width:760px){.nav .hide-sm{display:none}.logo{font-size:15px}.nav{gap:8px}.top .wrap{padding:0 14px;height:60px}.nav .btn{padding:10px 12px;font-size:10.5px;letter-spacing:.12em;white-space:nowrap}.lang button{padding:5px 7px;font-size:10.5px}}
+@media(max-width:360px){.logo{font-size:13px}}
+
+/* hero */
+.hero{padding:70px 0 80px;text-align:center;overflow:hidden}
+.kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--burgundy);font-weight:600}
+.hero h1{font-size:clamp(44px,8.2vw,92px);margin:22px auto 26px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--burgundy)}
+.hero p{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;line-height:1.9;max-width:560px;margin:0 auto 34px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stack{position:relative;height:330px;max-width:560px;margin:56px auto 0}
+.mag{position:absolute;width:170px;height:255px;background:#fff;padding:9px;box-shadow:0 18px 40px rgba(20,10,10,.16),0 2px 6px rgba(0,0,0,.08)}
+.mag i{display:block;width:100%;height:100%}
+.mag.m1{left:4%;top:40px;transform:rotate(-8deg)}
+.mag.m1 i{background:linear-gradient(160deg,#ead6c8,#c99a8b 55%,#7b3a45)}
+.mag.m2{left:50%;margin-left:-85px;top:0;transform:rotate(2deg);z-index:2}
+.mag.m2 i{background:linear-gradient(200deg,#cfdadb,#93a9b0 50%,#4e6670)}
+.mag.m3{right:4%;top:50px;transform:rotate(9deg)}
+.mag.m3 i{background:linear-gradient(170deg,#efe5cf,#cdb07c 55%,#83643a)}
+.mag i::after{content:"";display:block;width:100%;height:100%;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.55) 0 18%,transparent 19%),radial-gradient(ellipse at 50% 92%,rgba(255,255,255,.45) 0 34%,transparent 35%)}
+@media(max-width:640px){.hero{padding:46px 0 40px}.stack{height:250px;margin-top:40px}.mag{width:120px;height:180px;padding:6px}.mag.m2{margin-left:-60px}.hero p{font-size:12px}}
+
+/* sections */
+section.block{padding:84px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
+.sec-head h2{font-size:clamp(32px,5vw,52px);margin:14px 0 14px}
+.sec-head p{color:var(--muted);margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.step{padding:30px 26px 10px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font-stretch:118%;font-size:44px;font-weight:500;color:var(--burgundy);line-height:1;margin-bottom:18px}
+.step h3{margin:0 0 10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line);padding:26px 4px}section.block{padding:62px 0}}
+
+.pk-sec{background:var(--beige) var(--noise)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.pack{position:relative;background:var(--card) var(--noise);padding:40px 26px 26px;display:flex;flex-direction:column;outline:1px solid rgba(255,255,255,.9);outline-offset:-8px;border:1px solid var(--line)}
+.pack.feature{border:1.5px solid var(--burgundy)}
+.tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--burgundy);color:#fff;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:6px 14px;white-space:nowrap}
+.tag.alt{background:var(--ink)}
+.pack h3{margin:0;text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.price{font-stretch:118%;font-size:50px;font-weight:500;text-align:center;margin:10px 0 2px;line-height:1.1;color:var(--burgundy)}
+.per{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.pack ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.pack li{padding:10px 0 10px 24px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:uppercase;position:relative}
+.pack li::before{content:"";position:absolute;left:3px;top:15px;width:10px;height:6px;border-left:1.5px solid var(--burgundy);border-bottom:1.5px solid var(--burgundy);transform:rotate(-45deg)}
+.pack .btn{width:100%}
+.validbox{max-width:620px;margin:46px auto 0;background:#fff;border:1px solid #fff;outline:1px solid #fff;outline-offset:6px;box-shadow:0 0 0 7px var(--beige),0 0 0 8px #fff;text-align:center;padding:14px 18px;color:var(--burgundy);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase}
+@media(max-width:860px){.packs{grid-template-columns:1fr;max-width:420px;margin:0 auto;gap:30px}}
+
+.faq{max-width:760px;margin:0 auto;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line);padding:0 4px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:.8;font-weight:400;color:var(--burgundy);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--muted)}
+
+footer{background:var(--burgundy);color:#fff;padding:56px 0 34px;text-align:center}
+footer .logo{font-size:24px}
+footer .tagline{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin:10px 0 30px}
+.links{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-bottom:30px}
+.links a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+.links svg{width:26px;height:26px}
+footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
+
+/* wizard */
+.overlay{position:fixed;inset:0;background:rgba(22,8,10,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.overlay[hidden]{display:none}
+.wz{background:var(--paper) var(--noise);width:100%;max-width:640px;max-height:min(860px,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+@media(max-width:640px){.overlay{padding:0}.wz{max-height:100%;height:100%}}
+.wz-head{padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+.wz-top{display:flex;justify-content:space-between;align-items:center}
+.wz-top b{font-stretch:118%;font-size:20px;font-weight:600;text-transform:uppercase}
+.x{background:none;border:1px solid var(--ink);width:34px;height:34px;font-size:18px;line-height:1;color:var(--ink)}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.bar span{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.16em;padding-top:8px;border-top:2px solid var(--line)}
+.bar span.on{color:var(--burgundy);border-color:var(--burgundy)}
+.wz-body{flex:1;overflow-y:auto;padding:26px 22px 28px;-webkit-overflow-scrolling:touch}
+.wz-body h2{font-stretch:118%;font-weight:500;text-transform:uppercase;font-size:28px;margin:0 0 8px;line-height:1.05}
+.wz-body .sub{color:var(--muted);margin:0 0 22px;font-size:14px}
+.wz-foot{display:flex;gap:10px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+.wz-foot .btn{flex:1;padding:16px}
+.wz-foot .btn-ghost{flex:0 0 auto;padding:16px 20px}
+
+.opt{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);padding:18px;margin-bottom:12px;cursor:pointer;transition:border-color .15s}
+.opt.on{border:1.5px solid var(--burgundy)}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);flex:0 0 auto;position:relative}
+.opt.on .dot{border-color:var(--burgundy)}
+.opt.on .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--burgundy)}
+.opt .t{flex:1}
+.opt .t b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.opt .t small{color:var(--muted);font-size:12.5px}
+.opt .p{font-stretch:118%;font-size:24px;font-weight:500;color:var(--burgundy)}
+
+.counter{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.counter .meter{flex:1;height:3px;background:var(--line);margin-left:14px;overflow:hidden}
+.counter .meter i{display:block;height:100%;background:var(--burgundy);width:0;transition:width .25s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;aspect-ratio:2/3;background:var(--card);border:1px dashed #c7bfb4;overflow:hidden}
+.tile canvas{width:100%;height:100%;display:block;cursor:pointer}
+.tile.filled{border:0;box-shadow:0 3px 10px rgba(0,0,0,.14);background:#fff;padding:4px}
+.tile .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1}
+.tile .crop{position:absolute;left:6px;bottom:6px;border:0;background:#fff;color:var(--burgundy);font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.tile.add{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--burgundy);cursor:pointer;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-align:center;gap:6px;border:1.5px solid var(--burgundy);background:#fff;padding:6px}
+.tile.add span.plus{font-size:30px;line-height:1;font-weight:300}
+.tile.loading::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#efebe5,#fff,#efebe5);background-size:200% 100%;animation:sh 1s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.hint{font-size:13px;color:var(--muted);margin-top:14px}
+.alert{background:#f6e3e3;color:var(--err);padding:12px 14px;font-size:14px;margin:14px 0 0}
+.alert.ok{background:#e4efe7;color:var(--ok)}
+
+.f{margin-bottom:14px}
+.f label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+.f input,.f select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #cfc7bc;border-radius:0;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23710014' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.f input:focus,.f select:focus{outline:0;border-color:var(--burgundy);box-shadow:0 0 0 1px var(--burgundy)}
+.f.bad input,.f.bad select{border-color:var(--err)}
+.f .e{color:var(--err);font-size:12.5px;margin-top:4px;display:none}
+.f.bad .e{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.codebox{display:flex;gap:8px}
+.codebox input{text-transform:uppercase}
+.codebox .btn{padding:0 18px;flex:0 0 auto}
+
+.sum{background:var(--card);border:1px solid var(--line);padding:18px 20px;margin-bottom:14px}
+.sum h4{margin:0 0 10px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lines div{display:flex;justify-content:space-between;padding:5px 0;font-size:14.5px}
+.lines .tot{border-top:1px solid var(--ink);margin-top:8px;padding-top:12px;font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.08em}
+.lines .disc{color:var(--ok)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs canvas{width:44px;height:66px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.perk{font-size:12.5px;color:var(--burgundy);margin-top:10px;letter-spacing:.08em;text-transform:uppercase}
+.pay{background:var(--beige);padding:14px 16px;font-size:14px}
+
+.center{text-align:center;padding:30px 0}
+.spin{width:50px;height:50px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--burgundy);margin:10px auto 22px;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.check{width:66px;height:66px;border-radius:50%;background:var(--burgundy);margin:10px auto 22px;position:relative}
+.check::after{content:"";position:absolute;left:23px;top:18px;width:17px;height:29px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(45deg)}
+.demo{font-size:12px;background:#fff4d6;color:#6e5212;padding:8px 12px;margin-top:18px;display:inline-block}
+
+/* editor */
+.ed{background:#141011;color:#fff;width:100%;max-width:520px;padding:22px 20px;display:flex;flex-direction:column;align-items:center}
+@media(max-width:640px){.ed{height:100%;justify-content:center;max-width:none}}
+.ed b{font-stretch:118%;font-size:20px;font-weight:500;text-transform:uppercase}
+.ed .hint{color:rgba(255,255,255,.6);margin:4px 0 16px}
+.stage{position:relative;touch-action:none;cursor:grab;background:#000;box-shadow:0 0 0 6px #fff}
+.stage:active{cursor:grabbing}
+.stage canvas{display:block}
+.ctrl{width:100%;max-width:360px;margin-top:24px;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.ctrl input{flex:1;accent-color:#fff}
+.ed-btns{display:flex;gap:10px;margin-top:18px;width:100%;max-width:360px}
+.ed-btns .btn{flex:1;padding:14px 10px}
+.ed .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+
+<div class="marquee" aria-hidden="true"><div><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span><span>ELITEMEMORY.CO</span></div></div>
+<div class="promo" data-i18n="promo"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="logo">EliteMemory.Co</a>
+    <nav class="nav">
+      <a href="#how" class="hide-sm" data-i18n="nav_how"></a>
+      <a href="#packages" class="hide-sm" data-i18n="nav_packages"></a>
+      <a href="#faq" class="hide-sm" data-i18n="nav_faq"></a>
+      <div class="lang"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
+      <button class="btn btn-light js-order" data-i18n="nav_order"></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker" data-i18n="hero_kicker"></div>
+    <h1 class="wide" data-i18n-html="hero_title"></h1>
+    <p data-i18n="hero_sub"></p>
+    <div class="cta">
+      <button class="btn btn-primary js-order" data-i18n="hero_cta"></button>
+      <a href="#packages" class="btn btn-ghost" data-i18n="hero_cta2"></a>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="mag m1"><i></i></div><div class="mag m2"><i></i></div><div class="mag m3"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker" data-i18n="how_kicker"></div><h2 class="wide" data-i18n="how_title"></h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3 data-i18n="how1_t"></h3><p data-i18n="how1_d"></p></div>
+      <div class="step"><div class="n">2</div><h3 data-i18n="how2_t"></h3><p data-i18n="how2_d"></p></div>
+      <div class="step"><div class="n">3</div><h3 data-i18n="how3_t"></h3><p data-i18n="how3_d"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block pk-sec" id="packages">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker" data-i18n="pk_kicker"></div><h2 class="wide" data-i18n="pk_title"></h2><p data-i18n="pk_sub"></p></div>
+    <div class="packs" id="packs"></div>
+    <div class="validbox" data-i18n="validbox"></div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker" data-i18n="faq_kicker"></div><h2 class="wide" data-i18n="faq_title"></h2></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">EliteMemory.Co</div>
+    <div class="tagline" data-i18n="tagline"></div>
+    <div class="links">
+      <a href="https://www.instagram.com/elitememory.co" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>elitememory.co</a>
+      <a href="https://www.facebook.com/elitememory.co" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.3-3.8 3.8v2.4H8v3h2.5V21h3z"/></svg>Facebook</a>
+      <a href="mailto:hello.elitememory@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>hello.elitememory@gmail.com</a>
+    </div>
+    <small>© 2026 EliteMemory.Co</small>
+  </div>
+</footer>
+
+<!-- Order wizard -->
+<div class="overlay" id="wizard" hidden>
+  <div class="wz" role="dialog" aria-modal="true">
+    <div class="wz-head">
+      <div class="wz-top"><b data-i18n="wz_title"></b><button class="x" id="wzClose" aria-label="Close">×</button></div>
+      <div class="bar" id="bar"><span data-i18n="st1"></span><span data-i18n="st2"></span><span data-i18n="st3"></span><span data-i18n="st4"></span></div>
+    </div>
+    <div class="wz-body" id="wzBody"></div>
+    <div class="wz-foot" id="wzFoot">
+      <button class="btn btn-ghost" id="wzBack" data-i18n="back"></button>
+      <button class="btn btn-primary" id="wzNext"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Crop editor -->
+<div class="overlay" id="editor" hidden>
+  <div class="ed">
+    <b data-i18n="ed_title"></b>
+    <div class="hint" data-i18n="ed_hint"></div>
+    <div class="stage" id="stage"><canvas id="edCanvas"></canvas></div>
+    <div class="ctrl"><span data-i18n="ed_zoom"></span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></div>
+    <div class="ed-btns">
+      <button class="btn btn-ghost" id="edRotate"></button>
+      <button class="btn btn-light" id="edDone" data-i18n="done"></button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileIn" accept="image/*" multiple hidden>
+
+<script>
+/* ======================= SETTINGS (edit here) ======================= */
+const CONFIG = {
+  // Paste the Google Apps Script web app URL here when it's set up.
+  // Leave empty for preview mode (orders are not sent).
+  SCRIPT_URL: "",
+  OUTPUT_LONG_SIDE: 1800,   // pixels for the long side of each saved photo
+};
+const PACKAGES = [
+  { id: "p4",  count: 4,  price: 2495, shipping: 500, perk: false, tag: "tag_promo",   feature: false },
+  { id: "p8",  count: 8,  price: 4495, shipping: 0,   perk: true,  tag: "tag_popular", feature: true  },
+  { id: "p12", count: 12, price: 6495, shipping: 0,   perk: true,  tag: "tag_value",   feature: false },
+];
+const CODES = { THANKYOU10: 0.10 };   // discount codes (applies to magnets, not shipping)
+
+/* ============================ TEXT ============================ */
+const T = {
+en: {
+  promo: "Holiday promo · 4 magnets for $24.95 · Free shipping on 8 & 12 packs",
+  validbox: "Holiday prices valid until December 31, 2026",
+  nav_how: "How it works", nav_packages: "Packages", nav_faq: "FAQ", nav_order: "Order now",
+  hero_kicker: "Pressed photo magnets · Handmade by our family",
+  hero_title: "Your favourite memories, <em>made to stay.</em>",
+  hero_sub: "Upload your photos and we'll press them into keepsake magnets, packed with care and shipped to your door.",
+  hero_cta: "Start your order", hero_cta2: "See packages",
+  how_kicker: "Simple as 1, 2, 3", how_title: "How it works",
+  how1_t: "Choose your package", how1_d: "4, 8 or 12 magnets. The more you order, the more you save.",
+  how2_t: "Upload your photos", how2_d: "Add your photos right here. You can crop each one exactly how you like it.",
+  how3_t: "Pay by e-Transfer", how3_d: "We email you an Interac e-Transfer request, then press, pack and ship your magnets.",
+  pk_kicker: "Packages", pk_title: "Pick your set", pk_sub: "Every magnet is pressed by hand. Prices in Canadian dollars.",
+  magnets: "{n} magnets", per: "{x} per magnet",
+  ship_flat: "+ {x} flat shipping", free_ship: "Free shipping", perk: "Complimentary clear acrylic magnet",
+  pressed: "{n} pressed photo magnets", choose: "Choose",
+  tag_promo: "Holiday promo", tag_popular: "Most popular", tag_value: "Best value",
+  faq_kicker: "Good to know", faq_title: "Questions",
+  faq: [
+    ["What size are the magnets?", "Each magnet is 2 × 3 inches, a classic photo shape that looks great on any fridge."],
+    ["How do I pay?", "We accept Interac e-Transfer only. After you place your order, we email you a payment request, and we start pressing your magnets as soon as it's paid."],
+    ["How long does shipping take?", "Orders ship with Canada Post and usually arrive within 2–4 business days after they're shipped. It can take a little longer during the holidays."],
+    ["Which photos work best?", "Clear, well-lit photos look best. Original photos from your phone look sharper than screenshots or photos saved from social media."],
+    ["Do you have a discount code?", "If you have a code, like THANKYOU10 from a previous order, enter it at checkout. One use per customer."],
+    ["Can I order for an event?", "Yes! Email us or send us a message on Instagram and we'll put together a package for your event."]
+  ],
+  tagline: "Your memories, preserved",
+  wz_title: "Your order", st1: "Package", st2: "Photos", st3: "Details", st4: "Review",
+  back: "Back", next: "Continue", submit: "Place order", done: "Done",
+  s1_title: "Choose your package", s1_sub: "You can change it later.",
+  s2_title: "Add your photos", s2_sub: "Add {n} photos. Tap a photo to adjust how it's cropped.",
+  s2_count: "{a} of {n} photos", s2_add: "Add photos", crop: "Crop",
+  need_one: "Add 1 more photo to continue.", need_many: "Add {k} more photos to continue.",
+  too_many: "Your package holds {n} photos, so we only added the first ones.",
+  s2_tip: "Tip: original photos from your camera roll look sharper than screenshots.",
+  img_err: "We couldn't open one of your photos. Please choose a JPG or PNG photo.",
+  s3_title: "Your details", s3_sub: "Where should we send your magnets?",
+  f_name: "Full name", f_email: "Email", f_phone: "Phone (optional)", f_address: "Street address",
+  f_apt: "Apartment / unit (optional)", f_city: "City", f_prov: "Province", f_postal: "Postal code",
+  f_code: "Discount code (optional)", apply: "Apply",
+  code_ok: "Code applied: 10% off your magnets.", code_bad: "This code isn't valid.",
+  e_req: "Please fill in this field.", e_email: "Please enter a valid email.", e_postal: "Please enter a valid postal code, like H2X 1Y4.",
+  s4_title: "Review your order", s4_sub: "Check everything, then place your order.",
+  r_order: "Your order", r_ship: "Shipping to", r_magnets: "Magnets", r_disc: "Discount ({c})", r_shipping: "Shipping", r_free: "Free", r_total: "Total",
+  r_pay: "<b>Payment:</b> after you place your order, we'll email an Interac e-Transfer request to <b>{e}</b>. We start pressing as soon as it's paid.",
+  up_title: "Sending your order…", up_prog: "Uploading photo {a} of {n}", up_keep: "Please keep this page open.",
+  ok_title: "Thank you!", ok_sub: "Your order <b>{id}</b> is in. We've sent a confirmation to <b>{e}</b> and will email your e-Transfer request shortly.",
+  ok_close: "Back to the site", demo: "Preview mode: this order was not sent.",
+  err_send: "Something went wrong while sending your order. Please check your connection and try again.",
+  err_used: "This code has already been used with this email.",
+  ed_title: "Crop your photo", ed_hint: "Drag to move · Pinch or slide to zoom", ed_zoom: "Zoom",
+  to_land: "Switch to landscape", to_port: "Switch to portrait",
+  leave: "Close your order? Your photos won't be saved."
+},
+fr: {
+  promo: "Promo des Fêtes · 4 aimants pour 24,95 $ · Livraison gratuite sur les ensembles de 8 et 12",
+  validbox: "Prix des Fêtes valides jusqu'au 31 décembre 2026",
+  nav_how: "Comment ça marche", nav_packages: "Ensembles", nav_faq: "FAQ", nav_order: "Commander",
+  hero_kicker: "Aimants photo pressés · Faits à la main en famille",
+  hero_title: "Vos plus beaux souvenirs, <em>faits pour durer.</em>",
+  hero_sub: "Téléversez vos photos et nous les transformons en aimants souvenirs, emballés avec soin et livrés chez vous.",
+  hero_cta: "Commencer ma commande", hero_cta2: "Voir les ensembles",
+  how_kicker: "Simple comme 1, 2, 3", how_title: "Comment ça marche",
+  how1_t: "Choisissez votre ensemble", how1_d: "4, 8 ou 12 aimants. Plus vous en commandez, plus vous économisez.",
+  how2_t: "Téléversez vos photos", how2_d: "Ajoutez vos photos directement ici. Vous pouvez recadrer chacune exactement comme vous l'aimez.",
+  how3_t: "Payez par virement Interac", how3_d: "Nous vous envoyons une demande de virement Interac par courriel, puis nous pressons, emballons et expédions vos aimants.",
+  pk_kicker: "Ensembles", pk_title: "Choisissez votre ensemble", pk_sub: "Chaque aimant est pressé à la main. Prix en dollars canadiens.",
+  magnets: "{n} aimants", per: "{x} par aimant",
+  ship_flat: "+ {x} de livraison", free_ship: "Livraison gratuite", perk: "Aimant acrylique transparent offert",
+  pressed: "{n} aimants photo pressés", choose: "Choisir",
+  tag_promo: "Promo des Fêtes", tag_popular: "Le plus populaire", tag_value: "Meilleur prix",
+  faq_kicker: "Bon à savoir", faq_title: "Questions",
+  faq: [
+    ["Quelle est la taille des aimants?", "Chaque aimant mesure 2 × 3 pouces, un format photo classique qui s'agence à tous les frigos."],
+    ["Comment puis-je payer?", "Nous acceptons uniquement le virement Interac. Après votre commande, nous vous envoyons une demande de paiement par courriel et nous commençons dès que le paiement est reçu."],
+    ["Combien de temps prend la livraison?", "Les commandes sont expédiées par Postes Canada et arrivent habituellement de 2 à 4 jours ouvrables après l'envoi. Les délais peuvent être un peu plus longs pendant les Fêtes."],
+    ["Quelles photos donnent les meilleurs résultats?", "Les photos claires et bien éclairées sont idéales. Les photos originales de votre téléphone sont plus nettes que les captures d'écran ou les photos enregistrées des réseaux sociaux."],
+    ["Avez-vous un code de réduction?", "Si vous avez un code, comme THANKYOU10 reçu lors d'une commande précédente, entrez-le au moment de commander. Une utilisation par client."],
+    ["Puis-je commander pour un événement?", "Oui! Écrivez-nous par courriel ou sur Instagram et nous préparerons un ensemble pour votre événement."]
+  ],
+  tagline: "Vos souvenirs, préservés",
+  wz_title: "Votre commande", st1: "Ensemble", st2: "Photos", st3: "Coordonnées", st4: "Résumé",
+  back: "Retour", next: "Continuer", submit: "Passer la commande", done: "Terminé",
+  s1_title: "Choisissez votre ensemble", s1_sub: "Vous pourrez le changer plus tard.",
+  s2_title: "Ajoutez vos photos", s2_sub: "Ajoutez {n} photos. Touchez une photo pour ajuster le cadrage.",
+  s2_count: "{a} sur {n} photos", s2_add: "Ajouter des photos", crop: "Recadrer",
+  need_one: "Ajoutez encore 1 photo pour continuer.", need_many: "Ajoutez encore {k} photos pour continuer.",
+  too_many: "Votre ensemble contient {n} photos, nous avons donc ajouté seulement les premières.",
+  s2_tip: "Astuce : les photos originales de votre pellicule sont plus nettes que les captures d'écran.",
+  img_err: "Nous n'avons pas pu ouvrir une de vos photos. Veuillez choisir une photo JPG ou PNG.",
+  s3_title: "Vos coordonnées", s3_sub: "Où devons-nous envoyer vos aimants?",
+  f_name: "Nom complet", f_email: "Courriel", f_phone: "Téléphone (facultatif)", f_address: "Adresse",
+  f_apt: "Appartement / unité (facultatif)", f_city: "Ville", f_prov: "Province", f_postal: "Code postal",
+  f_code: "Code de réduction (facultatif)", apply: "Appliquer",
+  code_ok: "Code appliqué : 10 % de rabais sur vos aimants.", code_bad: "Ce code n'est pas valide.",
+  e_req: "Veuillez remplir ce champ.", e_email: "Veuillez entrer un courriel valide.", e_postal: "Veuillez entrer un code postal valide, comme H2X 1Y4.",
+  s4_title: "Résumé de votre commande", s4_sub: "Vérifiez le tout, puis passez votre commande.",
+  r_order: "Votre commande", r_ship: "Livraison à", r_magnets: "Aimants", r_disc: "Rabais ({c})", r_shipping: "Livraison", r_free: "Gratuite", r_total: "Total",
+  r_pay: "<b>Paiement :</b> après votre commande, nous enverrons une demande de virement Interac à <b>{e}</b>. Nous commençons dès que le paiement est reçu.",
+  up_title: "Envoi de votre commande…", up_prog: "Téléversement de la photo {a} sur {n}", up_keep: "Veuillez garder cette page ouverte.",
+  ok_title: "Merci!", ok_sub: "Votre commande <b>{id}</b> est reçue. Nous avons envoyé une confirmation à <b>{e}</b> et vous enverrons votre demande de virement sous peu.",
+  ok_close: "Retour au site", demo: "Mode aperçu : cette commande n'a pas été envoyée.",
+  err_send: "Un problème est survenu lors de l'envoi. Vérifiez votre connexion et réessayez.",
+  err_used: "Ce code a déjà été utilisé avec ce courriel.",
+  ed_title: "Recadrez votre photo", ed_hint: "Glissez pour déplacer · Pincez ou glissez pour zoomer", ed_zoom: "Zoom",
+  to_land: "Passer en paysage", to_port: "Passer en portrait",
+  leave: "Fermer votre commande? Vos photos ne seront pas enregistrées."
+}};
+const PROVINCES = ["AB","BC","MB","NB","NL","NS","NT","NU","ON","PE","QC","SK","YT"];
+
+/* ============================ STATE ============================ */
+let lang = "en";
+try { lang = localStorage.getItem("em_lang") || (navigator.language || "").toLowerCase().startsWith("fr") && "fr" || "en"; } catch (e) {}
+const S = { step: 1, pkg: "p8", photos: [], info: { prov: "QC" }, code: "", codeOk: false, msg: null, busy: false };
+let uid = 0;
+
+const $ = (s, el = document) => el.querySelector(s);
+const t = (k, v = {}) => String(T[lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
+const money = c => new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD" }).format(c / 100);
+const pkg = () => PACKAGES.find(p => p.id === S.pkg);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function totals() {
+  const p = pkg();
+  const rate = S.codeOk ? (CODES[S.code] || 0) : 0;
+  const disc = Math.round(p.price * rate);
+  return { sub: p.price, disc, ship: p.shipping, total: p.price - disc + p.shipping };
+}
+
+/* ======================== STATIC PAGE ======================== */
+function renderStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  $("#packs").innerHTML = PACKAGES.map(p => `
+    <div class="pack${p.feature ? " feature" : ""}">
+      <span class="tag${p.id === "p12" ? " alt" : ""}">${t(p.tag)}</span>
+      <h3>${t("magnets", { n: p.count })}</h3>
+      <div class="price">${money(p.price)}</div>
+      <div class="per">${t("per", { x: money(Math.round(p.price / p.count)) })}</div>
+      <ul>
+        <li>${t("pressed", { n: p.count })}</li>
+        <li>${p.shipping ? t("ship_flat", { x: money(p.shipping) }) : t("free_ship")}</li>
+        ${p.perk ? `<li>${t("perk")}</li>` : ""}
+      </ul>
+      <button class="btn ${p.feature ? "btn-primary" : "btn-ghost"}" data-pick="${p.id}">${t("choose")}</button>
+    </div>`).join("");
+  $("#faqList").innerHTML = T[lang].faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+  if (!$("#wizard").hidden) renderStep();
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("em_lang", lang); } catch (e) {} renderStatic(); });
+document.addEventListener("click", e => {
+  const o = e.target.closest(".js-order"); const p = e.target.closest("[data-pick]");
+  if (o) openWizard(S.pkg, 1);
+  if (p) openWizard(p.dataset.pick, 2);
+});
+
+/* =========================== WIZARD =========================== */
+function openWizard(pk, step) { S.pkg = pk; S.step = step; S.msg = null; trimPhotos(); $("#wizard").hidden = false; document.body.style.overflow = "hidden"; renderStep(); }
+function closeWizard() { $("#wizard").hidden = true; document.body.style.overflow = ""; }
+$("#wzClose").onclick = () => { if (S.step === 5 || S.done || !S.photos.length || confirm(t("leave"))) { closeWizard(); if (S.done) resetOrder(); } };
+$("#wzBack").onclick = () => { if (S.step > 1) { S.step--; S.msg = null; renderStep(); } };
+$("#wzNext").onclick = () => next();
+
+function trimPhotos() { const n = pkg().count; if (S.photos.length > n) S.photos.length = n; }
+
+function renderStep() {
+  const body = $("#wzBody"), p = pkg();
+  [...$("#bar").children].forEach((s, i) => s.classList.toggle("on", i < Math.min(S.step, 4)));
+  $("#wzFoot").style.display = S.step >= 5 ? "none" : "flex";
+  $("#wzBack").style.visibility = S.step === 1 ? "hidden" : "visible";
+  $("#wzNext").textContent = S.step === 4 ? t("submit") : t("next");
+  const msg = S.msg ? `<div class="alert${S.msg.ok ? " ok" : ""}">${S.msg.text}</div>` : "";
+
+  if (S.step === 1) {
+    body.innerHTML = `<h2>${t("s1_title")}</h2><p class="sub">${t("s1_sub")}</p>` + PACKAGES.map(x => `
+      <div class="opt${x.id === S.pkg ? " on" : ""}" data-opt="${x.id}">
+        <span class="dot"></span>
+        <span class="t"><b>${t("magnets", { n: x.count })}</b><small>${x.shipping ? t("ship_flat", { x: money(x.shipping) }) : t("free_ship")}${x.perk ? " · " + t("perk") : ""}</small></span>
+        <span class="p">${money(x.price)}</span>
+      </div>`).join("");
+    body.querySelectorAll("[data-opt]").forEach(o => o.onclick = () => { S.pkg = o.dataset.opt; trimPhotos(); renderStep(); });
+    $("#wzNext").disabled = false;
+  }
+
+  if (S.step === 2) {
+    const n = p.count, a = S.photos.length, left = n - a;
+    let tiles = S.photos.map((ph, i) => `<div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="160" height="240"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img ? `<button class="crop" data-crop="${i}">${t("crop")}</button>` : ""}</div>`).join("");
+    if (left > 0) tiles += `<div class="tile add" id="addTile"><span class="plus">+</span>${t("s2_add")}</div>`;
+    for (let k = 1; k < left; k++) tiles += `<div class="tile"></div>`;
+    body.innerHTML = `<h2>${t("s2_title")}</h2><p class="sub">${t("s2_sub", { n })}</p>
+      <div class="counter"><span>${t("s2_count", { a, n })}</span><span class="meter"><i style="width:${a / n * 100}%"></i></span></div>
+      <div class="grid">${tiles}</div>${msg}<p class="hint">${t("s2_tip")}</p>`;
+    body.querySelectorAll(".tile.filled").forEach(el => { const ph = S.photos[+el.dataset.i]; if (ph.img) drawCrop(ph, el.querySelector("canvas")); });
+    const add = $("#addTile"); if (add) add.onclick = () => $("#fileIn").click();
+    body.querySelectorAll("[data-rm]").forEach(b => b.onclick = e => { e.stopPropagation(); const ph = S.photos.splice(+b.dataset.rm, 1)[0]; if (ph && ph.url) URL.revokeObjectURL(ph.url); S.msg = null; renderStep(); });
+    body.querySelectorAll(".tile.filled canvas, [data-crop]").forEach(c => c.onclick = () => { const i = +(c.dataset.crop ?? c.closest(".tile").dataset.i); if (S.photos[i].img) openEditor(i); });
+    $("#wzNext").disabled = a !== n || S.photos.some(x => !x.img);
+  }
+
+  if (S.step === 3) {
+    const v = S.info, f = (k, label, type = "text", ac = "", extra = "") => `<div class="f" data-f="${k}"><label for="i_${k}">${label}</label><input id="i_${k}" type="${type}" autocomplete="${ac}" value="${esc(v[k])}" ${extra}><div class="e"></div></div>`;
+    body.innerHTML = `<h2>${t("s3_title")}</h2><p class="sub">${t("s3_sub")}</p>
+      ${f("name", t("f_name"), "text", "name")}
+      ${f("email", t("f_email"), "email", "email", 'inputmode="email"')}
+      ${f("phone", t("f_phone"), "tel", "tel")}
+      ${f("address", t("f_address"), "text", "address-line1")}
+      ${f("apt", t("f_apt"), "text", "address-line2")}
+      ${f("city", t("f_city"), "text", "address-level2")}
+      <div class="row2">
+        <div class="f" data-f="prov"><label for="i_prov">${t("f_prov")}</label><select id="i_prov" autocomplete="address-level1">${PROVINCES.map(x => `<option${x === v.prov ? " selected" : ""}>${x}</option>`).join("")}</select></div>
+        ${f("postal", t("f_postal"), "text", "postal-code", 'style="text-transform:uppercase"')}
+      </div>
+      <div class="f"><label for="i_code">${t("f_code")}</label><div class="codebox"><input id="i_code" value="${esc(S.code)}" autocomplete="off"><button class="btn btn-ghost" id="applyCode">${t("apply")}</button></div></div>
+      <div id="codeMsg">${S.code ? `<div class="alert${S.codeOk ? " ok" : ""}">${S.codeOk ? t("code_ok") : t("code_bad")}</div>` : ""}</div>${msg}`;
+    body.querySelectorAll("input,select").forEach(el => el.oninput = () => { const k = el.id.slice(2); if (k !== "code") { v[k] = el.value; el.closest(".f").classList.remove("bad"); } });
+    $("#applyCode").onclick = applyCode;
+    $("#i_code").onkeydown = e => { if (e.key === "Enter") applyCode(); };
+    $("#wzNext").disabled = false;
+  }
+
+  if (S.step === 4) {
+    const tt = totals(), v = S.info;
+    body.innerHTML = `<h2>${t("s4_title")}</h2><p class="sub">${t("s4_sub")}</p>
+      <div class="sum"><h4>${t("r_order")}</h4><b>${t("magnets", { n: p.count })}</b><div class="thumbs" id="thumbs" style="margin-top:10px"></div>${p.perk ? `<div class="perk">+ ${t("perk")}</div>` : ""}</div>
+      <div class="sum"><h4>${t("r_ship")}</h4>${esc(v.name)}<br>${esc(v.address)}${v.apt ? ", " + esc(v.apt) : ""}<br>${esc(v.city)}, ${esc(v.prov)} ${esc(fmtPostal(v.postal))}<br><span style="color:var(--muted)">${esc(v.email)}${v.phone ? " · " + esc(v.phone) : ""}</span></div>
+      <div class="sum lines">
+        <div><span>${t("r_magnets")}</span><span>${money(tt.sub)}</span></div>
+        ${tt.disc ? `<div class="disc"><span>${t("r_disc", { c: S.code })}</span><span>−${money(tt.disc)}</span></div>` : ""}
+        <div><span>${t("r_shipping")}</span><span>${tt.ship ? money(tt.ship) : t("r_free")}</span></div>
+        <div class="tot"><span>${t("r_total")}</span><span>${money(tt.total)}</span></div>
+      </div>
+      <div class="pay">${t("r_pay", { e: esc(v.email) })}</div>${msg}`;
+    S.photos.forEach(ph => { const c = document.createElement("canvas"); c.width = 88; c.height = 132; drawCrop(ph, c); $("#thumbs").appendChild(c); });
+    $("#wzNext").disabled = false;
+  }
+
+  if (S.step === 5) {
+    body.innerHTML = `<div class="center"><div class="spin"></div><h2>${t("up_title")}</h2><p class="sub" id="upProg">${t("up_prog", { a: 0, n: p.count })}</p><p class="hint">${t("up_keep")}</p></div>`;
+  }
+  if (S.step === 6) {
+    body.innerHTML = `<div class="center"><div class="check"></div><h2>${t("ok_title")}</h2><p class="sub">${t("ok_sub", { id: esc(S.orderId), e: esc(S.info.email) })}</p>
+      <button class="btn btn-primary" id="okClose">${t("ok_close")}</button>${S.demo ? `<div><span class="demo">${t("demo")}</span></div>` : ""}</div>`;
+    $("#okClose").onclick = () => { closeWizard(); resetOrder(); };
+  }
+  body.scrollTop = 0;
+}
+
+function applyCode() {
+  S.code = $("#i_code").value.trim().toUpperCase();
+  S.codeOk = !!CODES[S.code];
+  $("#codeMsg").innerHTML = S.code ? `<div class="alert${S.codeOk ? " ok" : ""}">${S.codeOk ? t("code_ok") : t("code_bad")}</div>` : "";
+}
+const fmtPostal = s => { const x = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return x.length === 6 ? x.slice(0, 3) + " " + x.slice(3) : String(s || "").toUpperCase(); };
+
+function validInfo() {
+  const v = S.info; let ok = true;
+  const bad = (k, m) => { const el = document.querySelector(`[data-f="${k}"]`); el.classList.add("bad"); el.querySelector(".e").textContent = m; if (ok) el.querySelector("input,select").focus(); ok = false; };
+  ["name", "email", "address", "city", "postal"].forEach(k => { v[k] = (v[k] || "").trim(); if (!v[k]) bad(k, t("e_req")); });
+  if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) bad("email", t("e_email"));
+  if (v.postal && !/^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] ?-?\d[ABCEGHJ-NPRSTV-Z]\d$/i.test(v.postal.trim())) bad("postal", t("e_postal"));
+  if (ok) v.postal = fmtPostal(v.postal);
+  return ok;
+}
+
+function next() {
+  S.msg = null;
+  if (S.step === 3) {
+    const typed = $("#i_code").value.trim().toUpperCase();
+    if (typed !== S.code) applyCode();
+    if (!validInfo()) return;
+    if (S.code && !S.codeOk) { S.code = ""; }
+  }
+  if (S.step === 4) return submitOrder();
+  S.step++; renderStep();
+}
+
+function resetOrder() { S.photos.forEach(p => p.url && URL.revokeObjectURL(p.url)); Object.assign(S, { step: 1, photos: [], code: "", codeOk: false, msg: null, done: false, demo: false, orderId: "" }); }
+
+/* ======================== PHOTOS ======================== */
+$("#fileIn").onchange = async e => {
+  const files = [...e.target.files]; e.target.value = "";
+  const room = pkg().count - S.photos.length;
+  S.msg = files.length > room ? { text: t("too_many", { n: pkg().count }) } : null;
+  const take = files.slice(0, room).map(file => ({ id: ++uid, file, url: URL.createObjectURL(file), img: null, orient: "p", zoom: 1, cx: .5, cy: .5 }));
+  S.photos.push(...take); renderStep();
+  for (const ph of take) {
+    try {
+      ph.img = await loadImg(ph.url);
+      ph.orient = ph.img.naturalWidth > ph.img.naturalHeight * 1.15 ? "l" : "p";
+    } catch (err) {
+      S.photos = S.photos.filter(x => x !== ph); S.msg = { text: t("img_err") };
+    }
+    if (S.step === 2 && !$("#wizard").hidden) renderStep();
+  }
+};
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => i.decode ? i.decode().then(() => res(i), () => res(i)) : res(i); i.onerror = rej; i.src = src; });
+
+// crop geometry (frame is 2:3 portrait or 3:2 landscape)
+function cropRect(ph) {
+  const W = ph.img.naturalWidth, H = ph.img.naturalHeight, A = ph.orient === "p" ? 2 / 3 : 3 / 2;
+  let w, h; if (W / H > A) { h = H; w = h * A; } else { w = W; h = w / A; }
+  w /= ph.zoom; h /= ph.zoom;
+  let x = ph.cx * W - w / 2, y = ph.cy * H - h / 2;
+  x = Math.max(0, Math.min(W - w, x)); y = Math.max(0, Math.min(H - h, y));
+  ph.cx = (x + w / 2) / W; ph.cy = (y + h / 2) / H;
+  return { x, y, w, h };
+}
+function drawCrop(ph, c) {
+  const r = cropRect(ph), ctx = c.getContext("2d");
+  if (ph.orient === "l") { // show landscape inside the portrait tile, centered on white
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    const h = c.width * 2 / 3; ctx.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, (c.height - h) / 2, c.width, h);
+  } else ctx.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
+}
+function exportPhoto(ph) {
+  const L = CONFIG.OUTPUT_LONG_SIDE, S2 = Math.round(L * 2 / 3);
+  const c = document.createElement("canvas");
+  c.width = ph.orient === "p" ? S2 : L; c.height = ph.orient === "p" ? L : S2;
+  const r = cropRect(ph), ctx = c.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.92).split(",")[1];
+}
+
+/* ======================== CROP EDITOR ======================== */
+let ED = null;
+function openEditor(i) {
+  const ph = S.photos[i]; ED = { ph, saved: { zoom: ph.zoom, cx: ph.cx, cy: ph.cy, orient: ph.orient }, pts: new Map() };
+  $("#editor").hidden = false; $("#zoom").value = ph.zoom; sizeStage(); paintEd();
+}
+function sizeStage() {
+  const ph = ED.ph, maxW = Math.min(window.innerWidth - 60, 380), maxH = Math.min(window.innerHeight - 290, 520);
+  let w, h; if (ph.orient === "p") { h = Math.min(maxH, maxW * 1.5); w = h / 1.5; } else { w = maxW; h = w / 1.5; }
+  const c = $("#edCanvas"), d = window.devicePixelRatio || 1;
+  c.style.width = w + "px"; c.style.height = h + "px"; c.width = Math.round(w * d); c.height = Math.round(h * d);
+  $("#edRotate").textContent = ph.orient === "p" ? t("to_land") : t("to_port");
+}
+function paintEd() { const c = $("#edCanvas"), r = cropRect(ED.ph); c.getContext("2d").drawImage(ED.ph.img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height); }
+$("#zoom").oninput = e => { ED.ph.zoom = +e.target.value; paintEd(); };
+$("#edRotate").onclick = () => { ED.ph.orient = ED.ph.orient === "p" ? "l" : "p"; sizeStage(); paintEd(); };
+$("#edDone").onclick = () => { $("#editor").hidden = true; ED = null; renderStep(); };
+const stage = $("#stage");
+stage.addEventListener("pointerdown", e => { if (!ED) return; stage.setPointerCapture(e.pointerId); ED.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ED.pts.size === 2) ED.pinch = { d: pdist(), z: ED.ph.zoom }; });
+stage.addEventListener("pointermove", e => {
+  if (!ED || !ED.pts.has(e.pointerId)) return;
+  const prev = ED.pts.get(e.pointerId); ED.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ED.pts.size === 2 && ED.pinch) { ED.ph.zoom = Math.max(1, Math.min(4, ED.pinch.z * pdist() / ED.pinch.d)); $("#zoom").value = ED.ph.zoom; }
+  else if (ED.pts.size === 1) {
+    const r = cropRect(ED.ph), cw = parseFloat($("#edCanvas").style.width), k = r.w / cw;
+    ED.ph.cx -= (e.clientX - prev.x) * k / ED.ph.img.naturalWidth; ED.ph.cy -= (e.clientY - prev.y) * k / ED.ph.img.naturalHeight;
+  }
+  paintEd();
+});
+const endPt = e => { if (!ED) return; ED.pts.delete(e.pointerId); if (ED.pts.size < 2) ED.pinch = null; };
+stage.addEventListener("pointerup", endPt); stage.addEventListener("pointercancel", endPt);
+stage.addEventListener("wheel", e => { if (!ED) return; e.preventDefault(); ED.ph.zoom = Math.max(1, Math.min(4, ED.ph.zoom * (e.deltaY < 0 ? 1.06 : 0.94))); $("#zoom").value = ED.ph.zoom; paintEd(); }, { passive: false });
+function pdist() { const [a, b] = [...ED.pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; }
+window.addEventListener("resize", () => { if (ED) { sizeStage(); paintEd(); } });
+
+/* ======================== SUBMIT ======================== */
+async function post(data, tries = 3) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify(data) });
+      const j = await r.json(); if (!j.ok) throw Object.assign(new Error(j.error || "error"), { code: j.code, fatal: !!j.code });
+      return j;
+    } catch (e) { if (e.fatal || i === tries - 1) throw e; await new Promise(r => setTimeout(r, 1200 * (i + 1))); }
+  }
+}
+async function submitOrder() {
+  const p = pkg(); S.step = 5; renderStep();
+  const prog = a => { const el = $("#upProg"); if (el) el.textContent = t("up_prog", { a, n: p.count }); };
+  try {
+    if (!CONFIG.SCRIPT_URL) { // preview mode
+      for (let i = 1; i <= p.count; i++) { exportPhoto(S.photos[i - 1]); prog(i); await new Promise(r => setTimeout(r, 180)); }
+      S.orderId = "EM-PREVIEW"; S.demo = true;
+    } else {
+      const order = await post({ action: "create", lang, pkg: S.pkg, code: S.codeOk ? S.code : "", info: S.info, count: p.count });
+      for (let i = 0; i < p.count; i++) {
+        const ph = S.photos[i];
+        await post({ action: "photo", orderId: order.orderId, token: order.token, n: i + 1, orient: ph.orient, data: exportPhoto(ph) });
+        prog(i + 1);
+      }
+      await post({ action: "finish", orderId: order.orderId, token: order.token });
+      S.orderId = order.orderId;
+    }
+    S.done = true; S.step = 6; renderStep();
+  } catch (e) {
+    S.step = 4; S.msg = { text: e.code === "CODE_USED" ? t("err_used") : t("err_send") }; renderStep();
+  }
+}
+
+renderStatic();
+</script>
+</body>
+</html>
