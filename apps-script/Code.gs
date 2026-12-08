@@ -207,7 +207,7 @@ function confirmCustomer_(id, o) {
     order: 'COMMANDE', pkg: p.count + ' AIMANTS PHOTO PERSONNALISÉS' + (p.perk ? '<br>+ UN AIMANT ACRYLIQUE TRANSPARENT OFFERT' : ''),
     ship: 'LIVRAISON À',
     start: 'DÈS QUE VOTRE PAIEMENT SERA REÇU, NOUS COMMENCERONS À FABRIQUER VOS AIMANTS ET VOUS ÉCRIRONS LORS DE L\'EXPÉDITION.',
-    payT: 'UNE DERNIÈRE<br>ÉTAPE', payD: 'ENVOYEZ <b>' + amount + '</b> PAR VIREMENT À', msg: 'INDIQUEZ VOTRE NUMÉRO DE COMMANDE :',
+    payT: 'UNE DERNIÈRE<br>ÉTAPE', payD: 'VOTRE TOTAL DE <b>' + amount + '</b> PEUT ÊTRE ENVOYÉ PAR VIREMENT À', msg: 'VEUILLEZ INDIQUER VOTRE NUMÉRO DE COMMANDE :',
     role: 'FONDATRICE'
   } : {
     subj: 'We\'ve received your order ' + id + ' 🤍',
@@ -217,7 +217,7 @@ function confirmCustomer_(id, o) {
     order: 'ORDER', pkg: p.count + ' CUSTOM PHOTO MAGNETS' + (p.perk ? '<br>+ A COMPLIMENTARY CLEAR ACRYLIC MAGNET' : ''),
     ship: 'SHIPPING TO',
     start: 'ONCE YOUR PAYMENT IS RECEIVED, WE\'LL START MAKING YOUR MAGNETS AND EMAIL YOU WHEN THEY SHIP.',
-    payT: 'ONE LAST<br>STEP', payD: 'SEND <b>' + amount + '</b> VIA E-TRANSFER TO', msg: 'INCLUDE YOUR ORDER NUMBER:',
+    payT: 'ONE LAST<br>STEP', payD: 'YOUR TOTAL OF <b>' + amount + '</b> CAN BE SENT BY E-TRANSFER TO', msg: 'PLEASE INCLUDE YOUR ORDER NUMBER:',
     role: 'FOUNDER'
   };
   const F = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;";
