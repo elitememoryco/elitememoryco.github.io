@@ -201,23 +201,23 @@ function confirmCustomer_(id, o) {
   const amount = money_(o.total, fr);
   const L = fr ? {
     subj: 'Nous avons reçu votre commande ' + id + ' 🤍',
-    title: 'NOUS AVONS<br>REÇU VOTRE<br>COMMANDE!',
+    title: 'NOUS AVONS<br>BIEN REÇU VOTRE<br>COMMANDE!',
     hi: 'BONJOUR ' + first + '!',
-    thanks: 'MERCI POUR VOTRE COMMANDE, NOUS AVONS BIEN REÇU VOS PHOTOS 🤍',
+    thanks: 'MERCI POUR VOTRE COMMANDE! NOUS AVONS HÂTE DE DONNER VIE À VOS SOUVENIRS 🤍',
     order: 'COMMANDE', pkg: p.count + ' AIMANTS PHOTO PERSONNALISÉS' + (p.perk ? '<br>+ UN AIMANT ACRYLIQUE TRANSPARENT OFFERT' : ''),
     ship: 'LIVRAISON À',
-    start: 'NOUS COMMENÇONS À FABRIQUER VOS AIMANTS DÈS QUE VOTRE PAIEMENT EST REÇU.',
-    payT: 'POUR CONFIRMER<br>VOTRE COMMANDE', payD: 'ENVOYEZ <b>' + amount + '</b> PAR VIREMENT INTERAC À', msg: 'MESSAGE DU VIREMENT :',
+    start: 'DÈS QUE VOTRE PAIEMENT SERA REÇU, NOUS COMMENCERONS À FABRIQUER VOS AIMANTS ET VOUS ÉCRIRONS LORS DE L\'EXPÉDITION.',
+    payT: 'UNE DERNIÈRE<br>ÉTAPE', payD: 'ENVOYEZ <b>' + amount + '</b> PAR VIREMENT INTERAC À', msg: 'AJOUTEZ CE NUMÉRO AU MESSAGE DE VOTRE VIREMENT :',
     role: 'FONDATRICE'
   } : {
-    subj: 'We received your order ' + id + ' 🤍',
-    title: 'WE RECEIVED<br>YOUR<br>ORDER!',
+    subj: 'We\'ve received your order ' + id + ' 🤍',
+    title: 'WE\'VE RECEIVED<br>YOUR ORDER!',
     hi: 'HI ' + first + '!',
-    thanks: 'THANK YOU FOR YOUR ORDER, WE RECEIVED YOUR PHOTOS 🤍',
+    thanks: 'THANK YOU FOR YOUR ORDER! WE CAN\'T WAIT TO BRING YOUR MEMORIES TO LIFE 🤍',
     order: 'ORDER', pkg: p.count + ' CUSTOM PHOTO MAGNETS' + (p.perk ? '<br>+ A COMPLIMENTARY CLEAR ACRYLIC MAGNET' : ''),
     ship: 'SHIPPING TO',
-    start: 'WE START MAKING YOUR MAGNETS AS SOON AS YOUR PAYMENT IS RECEIVED.',
-    payT: 'TO CONFIRM<br>YOUR ORDER', payD: 'SEND <b>' + amount + '</b> BY INTERAC E-TRANSFER TO', msg: 'E-TRANSFER MESSAGE:',
+    start: 'ONCE YOUR PAYMENT IS RECEIVED, WE\'LL START MAKING YOUR MAGNETS AND EMAIL YOU WHEN THEY SHIP.',
+    payT: 'ONE LAST<br>STEP', payD: 'SEND <b>' + amount + '</b> BY INTERAC E-TRANSFER TO', msg: 'ADD THIS TO YOUR E-TRANSFER MESSAGE:',
     role: 'FOUNDER'
   };
   const F = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;";
@@ -231,8 +231,7 @@ function confirmCustomer_(id, o) {
     '<tr><td style="padding:26px 36px 6px">' +
       '<p style="' + body + '">' + L.hi + '</p>' +
       '<p style="' + body + '">' + L.thanks + '</p>' +
-      '<p style="' + body + '"><b>' + L.order + ' ' + id + '</b><br>' + L.pkg + '</p>' +
-      '<p style="' + body + '">' + L.ship + ':<br>' + addr + '</p>' +
+      '<p style="' + body + '"><b>' + L.order + ' ' + id + '</b><br>' + L.pkg + '<br>' + L.ship + ': ' + addr + '</p>' +
       '<p style="' + body + '">' + L.start + '</p>' +
       '<p style="font-size:13px;line-height:1.7;letter-spacing:2px;color:#161616;margin:28px 0 26px"><b>NIROSHA</b><br>' + L.role + ' | ELITEMEMORY.CO</p>' +
     '</td></tr>' +
