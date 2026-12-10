@@ -243,6 +243,16 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 .ed-btns{display:flex;gap:10px;margin-top:18px;width:100%;max-width:360px}
 .ed-btns .btn{flex:1;padding:14px 10px}
 .ed .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.ed{background:var(--paper) var(--noise);color:var(--ink)}
+.ed .hint{color:var(--muted)}
+.stage{background:#fff;box-shadow:0 0 0 8px #fff,0 14px 36px rgba(0,0,0,.18)}
+.ctrl input{accent-color:var(--burgundy)}
+.ed .btn-ghost{color:var(--burgundy);border-color:var(--burgundy)}
+.tpv{background:#fff;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);margin:4px 0 16px}
+.tpv canvas{width:100%;display:block;touch-action:none;cursor:grab;aspect-ratio:2/3}
+.tpv .ctrl{max-width:none;margin-top:14px}
+.tpv .btn{width:100%;margin-top:12px}
+.tpv .hint{text-align:center;margin:10px 0 0;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -383,12 +393,13 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
     <div class="ctrl"><span data-i18n="ed_zoom"></span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></div>
     <div class="ed-btns">
       <button class="btn btn-ghost" id="edRotate"></button>
-      <button class="btn btn-light" id="edDone" data-i18n="done"></button>
+      <button class="btn btn-primary" id="edDone" data-i18n="done"></button>
     </div>
   </div>
 </div>
 
 <input type="file" id="fileIn" accept="image/*" multiple hidden>
+<input type="file" id="tryIn" accept="image/*" hidden>
 
 <script>
 /* ======================= SETTINGS (edit here) ======================= */
@@ -470,7 +481,7 @@ en: {
   leave: "Close your order? Your photos won't be saved.",
   s1_style: "Choose your style", s1_style_sub: "Templates are designed by us and printed around your photo.",
   st_classic: "Classic", st_classic_d: "Your photo, edge to edge", st_tpl_d: "Designer template", included: "Included",
-  per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Move your photo so the best part shows inside the frame."
+  tpv_try: "Try it with your photo", tpv_again: "Try a different photo", tpv_hint: "Drag to move your photo · Slide to zoom", per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Move your photo so the best part shows inside the frame."
 },
 fr: {
   promo: "Promo des Fêtes · 4 aimants pour 24,95 $ · Livraison gratuite sur les ensembles de 8 et 12",
@@ -530,7 +541,7 @@ fr: {
   leave: "Fermer votre commande? Vos photos ne seront pas enregistrées.",
   s1_style: "Choisissez votre style", s1_style_sub: "Nos modèles sont conçus par nous et imprimés autour de votre photo.",
   st_classic: "Classique", st_classic_d: "Votre photo, d'un bord à l'autre", st_tpl_d: "Modèle design", included: "Inclus",
-  per_order: "+{x} par commande", r_style: "Style", r_tpl: "Modèle", tpl_hint: "Déplacez votre photo pour que la plus belle partie paraisse dans le cadre."
+  tpv_try: "Essayez avec votre photo", tpv_again: "Essayer une autre photo", tpv_hint: "Glissez pour déplacer · Glissez le curseur pour zoomer", per_order: "+{x} par commande", r_style: "Style", r_tpl: "Modèle", tpl_hint: "Déplacez votre photo pour que la plus belle partie paraisse dans le cadre."
 }};
 const PROVINCES = ["AB","BC","MB","NB","NL","NS","NT","NU","ON","PE","QC","SK","YT"];
 
@@ -546,6 +557,11 @@ const money = c => new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", { st
 const pkg = () => PACKAGES.find(p => p.id === S.pkg);
 const tpl = () => TEMPLATES.find(x => x.id === S.tpl);
 const tplOn = () => { const x = tpl(); return x.img && x.img.complete && x.img.naturalWidth ? x.img : null; };
+const PH = { orient: "p", zoom: 1, cx: .5, cy: .5, img: null };
+(() => { const c = document.createElement("canvas"); c.width = 800; c.height = 1200; const g = c.getContext("2d");
+  g.fillStyle = "#e3dad0"; g.fillRect(0, 0, 800, 1200); g.strokeStyle = "#a89688"; g.lineWidth = 8; g.strokeRect(330, 470, 140, 104); g.beginPath(); g.arc(400, 522, 30, 0, 7); g.stroke();
+  g.fillStyle = "#8a7a70"; g.font = "600 34px Arial"; g.textAlign = "center"; g.fillText(lang === "fr" ? "VOTRE PHOTO ICI" : "YOUR PHOTO HERE", 400, 650);
+  const i = new Image(); i.onload = () => { PH.img = i; if (!$("#wizard").hidden && S.step === 1) renderStep(); }; i.src = c.toDataURL(); })();
 const tplName = x => x.id === "classic" ? t("st_classic") : x.name[lang];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -617,8 +633,16 @@ function renderStep() {
         <span class="t"><b>${tplName(x)}</b><small>${x.id === "classic" ? t("st_classic_d") : t("st_tpl_d")}</small></span>
         <span class="p sm">${x.fee ? t("per_order", { x: money(x.fee) }) : t("included")}</span>
       </div>`).join("");
+    if (S.tpl !== "classic") {
+      const has = S.photos[0] && S.photos[0].img;
+      body.innerHTML += `<div class="tpv" id="tpv"><canvas id="tpvC"></canvas>
+        <div class="ctrl"><span>${t("ed_zoom")}</span><input type="range" id="tpvZ" min="1" max="4" step="0.01"></div>
+        <button class="btn btn-ghost" id="tpvTry">${has ? t("tpv_again") : t("tpv_try")}</button>
+        <p class="hint">${t("tpv_hint")}</p></div>`;
+    }
     body.querySelectorAll("[data-opt]").forEach(o => o.onclick = () => { S.pkg = o.dataset.opt; trimPhotos(); renderStep(); });
-    body.querySelectorAll("[data-tpl]").forEach(o => o.onclick = () => { S.tpl = o.dataset.tpl; if (S.tpl !== "classic") S.photos.forEach(ph => ph.orient = "p"); renderStep(); });
+    body.querySelectorAll("[data-tpl]").forEach(o => o.onclick = () => { S.tpl = o.dataset.tpl; if (S.tpl !== "classic") S.photos.forEach(ph => ph.orient = "p"); renderStep(); const v = $("#tpv"); if (v) v.scrollIntoView({ block: "center" }); });
+    if ($("#tpv")) setupTpv();
     $("#wzNext").disabled = false;
   }
 
@@ -792,6 +816,31 @@ function exportPhoto(ph) {
   const o = tplOn(); if (o) ctx.drawImage(o, 0, 0, c.width, c.height);
   return c.toDataURL("image/jpeg", 0.92).split(",")[1];
 }
+
+/* ===================== TEMPLATE PREVIEW ===================== */
+function tpvPhoto() { return S.photos[0] && S.photos[0].img ? S.photos[0] : PH; }
+function setupTpv() {
+  const c = $("#tpvC"), d = window.devicePixelRatio || 1, w = c.getBoundingClientRect().width || 300;
+  c.width = Math.round(w * d); c.height = Math.round(w * 1.5 * d);
+  const paint = () => { const ph = tpvPhoto(); if (ph.img) drawCrop(ph, c); };
+  $("#tpvZ").value = tpvPhoto().zoom; paint();
+  $("#tpvZ").oninput = e => { tpvPhoto().zoom = +e.target.value; paint(); };
+  $("#tpvTry").onclick = () => $("#tryIn").click();
+  let last = null;
+  c.onpointerdown = e => { last = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (!last) return; const ph = tpvPhoto(); if (!ph.img) return;
+    const r = cropRect(ph), k = r.w / c.getBoundingClientRect().width;
+    ph.cx -= (e.clientX - last.x) * k / ph.img.naturalWidth; ph.cy -= (e.clientY - last.y) * k / ph.img.naturalHeight;
+    last = { x: e.clientX, y: e.clientY }; paint(); };
+  c.onpointerup = c.onpointercancel = () => last = null;
+}
+$("#tryIn").onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+  const ph = { id: ++uid, file, url: URL.createObjectURL(file), img: null, orient: "p", zoom: 1, cx: .5, cy: .5 };
+  try { ph.img = await loadImg(ph.url); } catch (err) { return; }
+  if (S.photos[0] && S.photos.length >= pkg().count) { const old = S.photos.shift(); if (old.url) URL.revokeObjectURL(old.url); }
+  S.photos.unshift(ph); renderStep(); const v = $("#tpv"); if (v) v.scrollIntoView({ block: "center" });
+};
 
 /* ======================== CROP EDITOR ======================== */
 let ED = null;
