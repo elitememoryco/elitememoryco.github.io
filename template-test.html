@@ -506,7 +506,7 @@ en: {
   leave: "Close your order? Your photos won't be saved.",
   s1_style: "Choose your style", s1_style_sub: "Templates are designed by us and printed around your photo.",
   st_classic: "Classic", st_classic_d: "Your photo, edge to edge", st_tpl_d: "Designer template", included: "Included",
-  choose_tpl: "Choose a template", tpl_opt: "Add a template (optional)", no_tpl: "No template", txt_label: "Add custom text (+$5 instead of +$3)", txt_ph: "baby sis / bff", r_text: "Custom text", tb_apply: "Add template", tb_on: "✓ Template", tb_all: "Apply to all", tb_none: "Remove from all", tb_info: "{x} per order, on as many photos as you like. Tap “Add template” under a photo.", r_on: "on {a} of {n} photos", tpv_try: "Try it with your photo", tpv_again: "Try a different photo", tpv_hint: "Drag to move your photo · Slide to zoom", per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Your photo is placed inside the template automatically."
+  choose_tpl: "Choose a template", adjust: "Adjust", tpl_opt: "Add a template (optional)", no_tpl: "No template", txt_label: "Add custom text (+$5 instead of +$3)", txt_ph: "baby sis / bff", r_text: "Custom text", tb_apply: "Add template", tb_on: "✓ Template", tb_all: "Apply to all", tb_none: "Remove from all", tb_info: "{x} per order, on as many photos as you like. Tap “Add template” under a photo.", r_on: "on {a} of {n} photos", tpv_try: "Try it with your photo", tpv_again: "Try a different photo", tpv_hint: "Drag to move your photo · Slide to zoom", per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Your photo is placed inside the template automatically. Tap “Adjust” to move or zoom it."
 },
 fr: {
   promo: "Promo des Fêtes · 4 aimants pour 24,95 $ · Livraison gratuite sur les ensembles de 8 et 12",
@@ -566,7 +566,7 @@ fr: {
   leave: "Fermer votre commande? Vos photos ne seront pas enregistrées.",
   s1_style: "Choisissez votre style", s1_style_sub: "Nos modèles sont conçus par nous et imprimés autour de votre photo.",
   st_classic: "Classique", st_classic_d: "Votre photo, d'un bord à l'autre", st_tpl_d: "Modèle design", included: "Inclus",
-  choose_tpl: "Choisissez un modèle", tpl_opt: "Ajouter un modèle (facultatif)", no_tpl: "Sans modèle", txt_label: "Ajouter un texte personnalisé (+5 $ au lieu de +3 $)", txt_ph: "petite sœur / bff", r_text: "Texte personnalisé", tb_apply: "Ajouter le modèle", tb_on: "✓ Modèle", tb_all: "Appliquer à toutes", tb_none: "Retirer de toutes", tb_info: "{x} par commande, sur autant de photos que vous voulez. Touchez « Ajouter le modèle » sous une photo.", r_on: "sur {a} de {n} photos", tpv_try: "Essayez avec votre photo", tpv_again: "Essayer une autre photo", tpv_hint: "Glissez pour déplacer · Glissez le curseur pour zoomer", per_order: "+{x} par commande", r_style: "Style", r_tpl: "Modèle", tpl_hint: "Votre photo est ajustée automatiquement dans le modèle."
+  choose_tpl: "Choisissez un modèle", adjust: "Ajuster", tpl_opt: "Ajouter un modèle (facultatif)", no_tpl: "Sans modèle", txt_label: "Ajouter un texte personnalisé (+5 $ au lieu de +3 $)", txt_ph: "petite sœur / bff", r_text: "Texte personnalisé", tb_apply: "Ajouter le modèle", tb_on: "✓ Modèle", tb_all: "Appliquer à toutes", tb_none: "Retirer de toutes", tb_info: "{x} par commande, sur autant de photos que vous voulez. Touchez « Ajouter le modèle » sous une photo.", r_on: "sur {a} de {n} photos", tpv_try: "Essayez avec votre photo", tpv_again: "Essayer une autre photo", tpv_hint: "Glissez pour déplacer · Glissez le curseur pour zoomer", per_order: "+{x} par commande", r_style: "Style", r_tpl: "Modèle", tpl_hint: "Votre photo est placée automatiquement dans le modèle. Touchez « Ajuster » pour la déplacer ou zoomer."
 }};
 const PROVINCES = ["AB","BC","MB","NB","NL","NS","NT","NU","ON","PE","QC","SK","YT"];
 
@@ -661,7 +661,7 @@ function renderStep() {
   if (S.step === 2) {
     const n = p.count, a = S.photos.length, left = n - a;
     const useT = S.tpl !== "classic";
-    let tiles = S.photos.map((ph, i) => `<div class="tw"><div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="320" height="480"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img && !ph.useTpl ? `<button class="crop" data-crop="${i}">${t("crop")}</button>` : ""}</div>${useT && ph.img ? `<button class="tbtn${ph.useTpl ? " on" : ""}" data-tg="${i}">${ph.useTpl ? t("tb_on") : t("tb_apply")}</button>` : ""}</div>`).join("");
+    let tiles = S.photos.map((ph, i) => `<div class="tw"><div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="320" height="480"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img ? `<button class="crop" data-crop="${i}">${ph.useTpl ? t("adjust") : t("crop")}</button>` : ""}</div>${useT && ph.img ? `<button class="tbtn${ph.useTpl ? " on" : ""}" data-tg="${i}">${ph.useTpl ? t("tb_on") : t("tb_apply")}</button>` : ""}</div>`).join("");
     if (left > 0) tiles += `<div class="tw"><div class="tile add" id="addTile"><span class="plus">+</span>${t("s2_add")}</div></div>`;
     for (let k = 1; k < left; k++) tiles += `<div class="tw"><div class="tile"></div></div>`;
     const allOn = a > 0 && S.photos.every(x => x.useTpl);
@@ -689,7 +689,7 @@ function renderStep() {
     drawThumbs();
     const ga = $("#tgAll"); if (ga) ga.onclick = () => { const on = !allOn; S.photos.forEach(ph => { ph.useTpl = on; if (on) ph.orient = "p"; }); const st = body.scrollTop; renderStep(); body.scrollTop = st; };
     body.querySelectorAll("[data-rm]").forEach(b => b.onclick = e => { e.stopPropagation(); const ph = S.photos.splice(+b.dataset.rm, 1)[0]; if (ph && ph.url) URL.revokeObjectURL(ph.url); S.msg = null; renderStep(); });
-    body.querySelectorAll(".tile.filled canvas, [data-crop]").forEach(c => c.onclick = () => { const i = +(c.dataset.crop ?? c.closest(".tile").dataset.i); if (S.photos[i].img && !S.photos[i].useTpl) openEditor(i); });
+    body.querySelectorAll(".tile.filled canvas, [data-crop]").forEach(c => c.onclick = () => { const i = +(c.dataset.crop ?? c.closest(".tile").dataset.i); if (S.photos[i].img) openEditor(i); });
     $("#wzNext").disabled = a !== n || S.photos.some(x => !x.img);
   }
 
@@ -835,8 +835,8 @@ function drawInTpl(ph, c, o) {
   const bx = w.x * W, by = w.y * H, bw = w.w * W, bh = w.h * H, iw = ph.img.naturalWidth, ih = ph.img.naturalHeight;
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-  const k = Math.max(bw / iw, bh / ih), dw = iw * k, dh = ih * k;
-  ctx.drawImage(ph.img, bx + (bw - dw) / 2, by + (bh - dh) * 0.4, dw, dh);
+  const k = Math.max(bw / iw, bh / ih) * (ph.tz || 1), dw = iw * k, dh = ih * k;
+  ctx.drawImage(ph.img, bx + (bw - dw) * (ph.px ?? .5), by + (bh - dh) * (ph.py ?? .4), dw, dh);
   ctx.drawImage(o, 0, 0, W, H);
   const tb = tpl().text, txt = S.textOn ? S.text.trim() : "";
   if (tb && txt) {
@@ -893,7 +893,8 @@ $("#tryIn").onchange = async e => {
 let ED = null;
 function openEditor(i) {
   const ph = S.photos[i]; ED = { ph, saved: { zoom: ph.zoom, cx: ph.cx, cy: ph.cy, orient: ph.orient }, pts: new Map() };
-  $("#editor").hidden = false; $("#zoom").value = ph.zoom; sizeStage(); paintEd();
+  ED.saved.tz = ph.tz; ED.saved.px = ph.px; ED.saved.py = ph.py;
+  $("#editor").hidden = false; $("#zoom").value = getZ(ph); sizeStage(); paintEd();
 }
 function sizeStage() {
   const ph = ED.ph, maxW = Math.min(window.innerWidth - 60, 380), maxH = Math.min(window.innerHeight - 290, 520);
@@ -903,16 +904,25 @@ function sizeStage() {
   $("#edRotate").textContent = ph.orient === "p" ? t("to_land") : t("to_port");
   $("#edRotate").style.display = ph.useTpl ? "none" : "";
 }
-function paintEd() { const c = $("#edCanvas"), r = cropRect(ED.ph), x = c.getContext("2d"); x.drawImage(ED.ph.img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height); const o = ED.ph.useTpl ? tplOn() : null; if (o) x.drawImage(o, 0, 0, c.width, c.height); }
-$("#zoom").oninput = e => { ED.ph.zoom = +e.target.value; paintEd(); };
+function paintEd() { if (ED.ph.useTpl) return drawCrop(ED.ph, $("#edCanvas")); const c = $("#edCanvas"), r = cropRect(ED.ph), x = c.getContext("2d"); x.drawImage(ED.ph.img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height); const o = ED.ph.useTpl ? tplOn() : null; if (o) x.drawImage(o, 0, 0, c.width, c.height); }
+const getZ = ph => ph.useTpl ? (ph.tz || 1) : ph.zoom;
+const setZ = (ph, v) => { v = Math.max(1, Math.min(4, v)); if (ph.useTpl) ph.tz = v; else ph.zoom = v; $("#zoom").value = v; };
+$("#zoom").oninput = e => { setZ(ED.ph, +e.target.value); paintEd(); };
 $("#edRotate").onclick = () => { ED.ph.orient = ED.ph.orient === "p" ? "l" : "p"; sizeStage(); paintEd(); };
 $("#edDone").onclick = () => { $("#editor").hidden = true; ED = null; renderStep(); };
 const stage = $("#stage");
-stage.addEventListener("pointerdown", e => { if (!ED) return; stage.setPointerCapture(e.pointerId); ED.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ED.pts.size === 2) ED.pinch = { d: pdist(), z: ED.ph.zoom }; });
+stage.addEventListener("pointerdown", e => { if (!ED) return; stage.setPointerCapture(e.pointerId); ED.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ED.pts.size === 2) ED.pinch = { d: pdist(), z: getZ(ED.ph) }; });
 stage.addEventListener("pointermove", e => {
   if (!ED || !ED.pts.has(e.pointerId)) return;
   const prev = ED.pts.get(e.pointerId); ED.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (ED.pts.size === 2 && ED.pinch) { ED.ph.zoom = Math.max(1, Math.min(4, ED.pinch.z * pdist() / ED.pinch.d)); $("#zoom").value = ED.ph.zoom; }
+  if (ED.pts.size === 2 && ED.pinch) setZ(ED.ph, ED.pinch.z * pdist() / ED.pinch.d);
+  else if (ED.pts.size === 1 && ED.ph.useTpl) {
+    const ph = ED.ph, w = tpl().win, cv = $("#edCanvas"), W = parseFloat(cv.style.width), H = parseFloat(cv.style.height);
+    const bw = w.w * W, bh = w.h * H, k = Math.max(bw / ph.img.naturalWidth, bh / ph.img.naturalHeight) * (ph.tz || 1);
+    const ex = ph.img.naturalWidth * k - bw, ey = ph.img.naturalHeight * k - bh;
+    if (ex > 0.5) ph.px = Math.max(0, Math.min(1, (ph.px ?? .5) - (e.clientX - prev.x) / ex));
+    if (ey > 0.5) ph.py = Math.max(0, Math.min(1, (ph.py ?? .4) - (e.clientY - prev.y) / ey));
+  }
   else if (ED.pts.size === 1) {
     const r = cropRect(ED.ph), cw = parseFloat($("#edCanvas").style.width), k = r.w / cw;
     ED.ph.cx -= (e.clientX - prev.x) * k / ED.ph.img.naturalWidth; ED.ph.cy -= (e.clientY - prev.y) * k / ED.ph.img.naturalHeight;
@@ -921,7 +931,7 @@ stage.addEventListener("pointermove", e => {
 });
 const endPt = e => { if (!ED) return; ED.pts.delete(e.pointerId); if (ED.pts.size < 2) ED.pinch = null; };
 stage.addEventListener("pointerup", endPt); stage.addEventListener("pointercancel", endPt);
-stage.addEventListener("wheel", e => { if (!ED) return; e.preventDefault(); ED.ph.zoom = Math.max(1, Math.min(4, ED.ph.zoom * (e.deltaY < 0 ? 1.06 : 0.94))); $("#zoom").value = ED.ph.zoom; paintEd(); }, { passive: false });
+stage.addEventListener("wheel", e => { if (!ED) return; e.preventDefault(); setZ(ED.ph, getZ(ED.ph) * (e.deltaY < 0 ? 1.06 : 0.94)); paintEd(); }, { passive: false });
 function pdist() { const [a, b] = [...ED.pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; }
 window.addEventListener("resize", () => { if (ED) { sizeStage(); paintEd(); } });
 
