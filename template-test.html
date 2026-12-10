@@ -438,7 +438,9 @@ const PACKAGES = [
 ];
 const TEMPLATES = [
   { id: "classic", fee: 0 },
-  { id: "heart", fee: 300, win: { x: 145 / 1200, y: 424 / 1800, w: 918 / 1200, h: 900 / 1800 }, text: { x: 48 / 1200, y: 200 / 1800, maxW: 500 / 1200, size: 92 / 1800, font: "\"Pinyon Script\", cursive", color: "#fff" }, src: "images/templates/valentine-heart-blank.webp", name: { en: "Valentine heart", fr: "Cœur de la Saint-Valentin" } },
+  { id: "heart", fee: 300, win: { x: 145 / 1200, y: 424 / 1800, w: 918 / 1200, h: 900 / 1800 }, text: { x: 48 / 1200, y: 200 / 1800, maxW: 500 / 1200, size: 92 / 1800, shadow: true, font: "\"Pinyon Script\", cursive", color: "#fff" }, src: "images/templates/valentine-heart-blank.webp", name: { en: "Valentine heart", fr: "Cœur de la Saint-Valentin" } },
+  { id: "polaroid", fee: 300, win: { x: 87 / 1200, y: 362 / 1800, w: 993 / 1200, h: 954 / 1800 }, text: { x: 603 / 1200, y: 1452 / 1800, maxW: 560 / 1200, size: 96 / 1800, align: "center", rot: -0.035, font: "\"Pinyon Script\", cursive", color: "#8a1c2b" }, src: "images/templates/polaroid-love.webp", name: { en: "Polaroid love", fr: "Polaroid amour" } },
+  { id: "cream", fee: 300, win: { x: 130 / 1200, y: 150 / 1800, w: 940 / 1200, h: 1180 / 1800 }, text: { x: 600 / 1200, y: 1575 / 1800, maxW: 760 / 1200, size: 110 / 1800, align: "center", font: "\"Pinyon Script\", cursive", color: "#560b25" }, src: "images/templates/cream-classic.webp", name: { en: "Cream classic", fr: "Crème classique" } },
 ];
 if (document.fonts) document.fonts.load('92px "Pinyon Script"').then(() => { if (!$("#wizard").hidden && S.step >= 2) renderStep(); });
 TEMPLATES.forEach(x => { if (x.src) { x.img = new Image(); x.img.onload = () => { if (!$("#wizard").hidden) renderStep(); }; x.img.src = x.src; } });
@@ -840,8 +842,10 @@ function drawInTpl(ph, c, o) {
   if (tb && txt) {
     let fs = tb.size * H; ctx.font = `${fs}px ${tb.font}`;
     const mw = tb.maxW * W; while (ctx.measureText(txt).width > mw && fs > 10) { fs *= 0.92; ctx.font = `${fs}px ${tb.font}`; }
-    ctx.fillStyle = tb.color; ctx.textBaseline = "alphabetic"; ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = fs * 0.08;
-    ctx.fillText(txt, tb.x * W, tb.y * H); ctx.shadowBlur = 0;
+    ctx.save(); ctx.translate(tb.x * W, tb.y * H); ctx.rotate(tb.rot || 0);
+    ctx.fillStyle = tb.color; ctx.textBaseline = "alphabetic"; ctx.textAlign = tb.align || "left";
+    if (tb.shadow) { ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = fs * 0.08; }
+    ctx.fillText(txt, 0, 0); ctx.restore();
   }
 }
 function drawCrop(ph, c, force) {
