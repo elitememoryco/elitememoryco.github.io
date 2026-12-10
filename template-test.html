@@ -672,8 +672,8 @@ function renderStep() {
       <label class="txtopt"><input type="checkbox" id="txtOn"${S.textOn ? " checked" : ""}> ${t("txt_label")}</label>
       <input id="txtIn" class="txtin" maxlength="40" placeholder="${t("txt_ph")}" value="${esc(S.text)}"${S.textOn ? "" : " disabled"}>` : ""}</div>`;
     body.innerHTML = `<h2>${t("s2_title")}</h2><p class="sub">${t("s2_sub", { n })}</p>
-      ${bar}<div class="counter"><span>${t("s2_count", { a, n })}</span><span class="meter"><i style="width:${a / n * 100}%"></i></span></div>
-      <div class="grid">${tiles}</div>${msg}<p class="hint">${S.tpl !== "classic" ? t("tpl_hint") + " " : ""}${t("s2_tip")}</p>`;
+      <div class="counter"><span>${t("s2_count", { a, n })}</span><span class="meter"><i style="width:${a / n * 100}%"></i></span></div>
+      <div class="grid">${tiles}</div>${msg}<div style="margin-top:26px">${bar}</div><p class="hint">${S.tpl !== "classic" ? t("tpl_hint") + " " : ""}${t("s2_tip")}</p>`;
     body.querySelectorAll(".tile.filled").forEach(el => { const ph = S.photos[+el.dataset.i]; if (ph.img) drawCrop(ph, el.querySelector("canvas")); });
     const add = $("#addTile"); if (add) add.onclick = () => $("#fileIn").click();
     body.querySelectorAll("[data-tg]").forEach(b => b.onclick = () => { const ph = S.photos[+b.dataset.tg]; ph.useTpl = !ph.useTpl; if (ph.useTpl) ph.orient = "p"; const st = body.scrollTop; renderStep(); body.scrollTop = st; });
