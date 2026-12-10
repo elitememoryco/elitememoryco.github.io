@@ -256,10 +256,13 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 .ed .btn-ghost{color:var(--burgundy);border-color:var(--burgundy)}
 .tpv{background:#fff;border:1px solid var(--line);padding:14px;margin:4px 0 18px}
 .pv-bg{background:#efe7dc;padding:18px;display:flex;justify-content:center}
-.pv-bg canvas{width:62%;max-width:260px;display:block;touch-action:none;cursor:grab;aspect-ratio:2/3;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.pv-bg canvas{width:62%;max-width:260px;display:block;aspect-ratio:2/3;box-shadow:0 8px 22px rgba(0,0,0,.18)}
 .tpv .cap{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
 .lbl2{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tsec{margin:0 0 22px}
+.tsec .tplbar{margin:14px 0 0}
+.tcard small{display:block;color:var(--burgundy);font-size:10.5px;letter-spacing:.08em;margin-top:2px}
 .tcard{background:#fff;border:1px solid var(--line);padding:8px 8px 6px;text-align:center;cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .tcard.on{border:2px solid var(--burgundy);color:var(--ink);padding:7px 7px 5px}
 .tcard canvas{width:100%;aspect-ratio:2/3;display:block;margin-bottom:6px}
@@ -434,7 +437,7 @@ const PACKAGES = [
 ];
 const TEMPLATES = [
   { id: "classic", fee: 0 },
-  { id: "heart", fee: 300, src: "images/templates/valentine-heart.webp", name: { en: "Valentine heart", fr: "Cœur de la Saint-Valentin" } },
+  { id: "heart", fee: 300, win: { x: 145 / 1200, y: 424 / 1800, w: 918 / 1200, h: 900 / 1800 }, src: "images/templates/valentine-heart.webp", name: { en: "Valentine heart", fr: "Cœur de la Saint-Valentin" } },
 ];
 TEMPLATES.forEach(x => { if (x.src) { x.img = new Image(); x.img.onload = () => { if (!$("#wizard").hidden) renderStep(); }; x.img.src = x.src; } });
 const CODES = { THANKYOU10: 0.10 };   // discount codes (applies to magnets, not shipping)
@@ -499,7 +502,7 @@ en: {
   leave: "Close your order? Your photos won't be saved.",
   s1_style: "Choose your style", s1_style_sub: "Templates are designed by us and printed around your photo.",
   st_classic: "Classic", st_classic_d: "Your photo, edge to edge", st_tpl_d: "Designer template", included: "Included",
-  choose_tpl: "Choose a template", txt_label: "Add custom text (+$5 instead of +$3)", txt_ph: "baby sis / bff", r_text: "Custom text", tb_apply: "Add template", tb_on: "✓ Template", tb_all: "Apply to all", tb_none: "Remove from all", tb_info: "{x} per order, on as many photos as you like. Tap “Add template” under a photo.", r_on: "on {a} of {n} photos", tpv_try: "Try it with your photo", tpv_again: "Try a different photo", tpv_hint: "Drag to move your photo · Slide to zoom", per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Move your photo so the best part shows inside the frame."
+  choose_tpl: "Choose a template", tpl_opt: "Add a template (optional)", no_tpl: "No template", txt_label: "Add custom text (+$5 instead of +$3)", txt_ph: "baby sis / bff", r_text: "Custom text", tb_apply: "Add template", tb_on: "✓ Template", tb_all: "Apply to all", tb_none: "Remove from all", tb_info: "{x} per order, on as many photos as you like. Tap “Add template” under a photo.", r_on: "on {a} of {n} photos", tpv_try: "Try it with your photo", tpv_again: "Try a different photo", tpv_hint: "Drag to move your photo · Slide to zoom", per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Your photo is fitted inside the template automatically."
 },
 fr: {
   promo: "Promo des Fêtes · 4 aimants pour 24,95 $ · Livraison gratuite sur les ensembles de 8 et 12",
@@ -559,7 +562,7 @@ fr: {
   leave: "Fermer votre commande? Vos photos ne seront pas enregistrées.",
   s1_style: "Choisissez votre style", s1_style_sub: "Nos modèles sont conçus par nous et imprimés autour de votre photo.",
   st_classic: "Classique", st_classic_d: "Votre photo, d'un bord à l'autre", st_tpl_d: "Modèle design", included: "Inclus",
-  choose_tpl: "Choisissez un modèle", txt_label: "Ajouter un texte personnalisé (+5 $ au lieu de +3 $)", txt_ph: "petite sœur / bff", r_text: "Texte personnalisé", tb_apply: "Ajouter le modèle", tb_on: "✓ Modèle", tb_all: "Appliquer à toutes", tb_none: "Retirer de toutes", tb_info: "{x} par commande, sur autant de photos que vous voulez. Touchez « Ajouter le modèle » sous une photo.", r_on: "sur {a} de {n} photos", tpv_try: "Essayez avec votre photo", tpv_again: "Essayer une autre photo", tpv_hint: "Glissez pour déplacer · Glissez le curseur pour zoomer", per_order: "+{x} par commande", r_style: "Style", r_tpl: "Modèle", tpl_hint: "Déplacez votre photo pour que la plus belle partie paraisse dans le cadre."
+  choose_tpl: "Choisissez un modèle", tpl_opt: "Ajouter un modèle (facultatif)", no_tpl: "Sans modèle", txt_label: "Ajouter un texte personnalisé (+5 $ au lieu de +3 $)", txt_ph: "petite sœur / bff", r_text: "Texte personnalisé", tb_apply: "Ajouter le modèle", tb_on: "✓ Modèle", tb_all: "Appliquer à toutes", tb_none: "Retirer de toutes", tb_info: "{x} par commande, sur autant de photos que vous voulez. Touchez « Ajouter le modèle » sous une photo.", r_on: "sur {a} de {n} photos", tpv_try: "Essayez avec votre photo", tpv_again: "Essayer une autre photo", tpv_hint: "Glissez pour déplacer · Glissez le curseur pour zoomer", per_order: "+{x} par commande", r_style: "Style", r_tpl: "Modèle", tpl_hint: "Votre photo est ajustée automatiquement dans le modèle."
 }};
 const PROVINCES = ["AB","BC","MB","NB","NL","NS","NT","NU","ON","PE","QC","SK","YT"];
 
@@ -579,7 +582,7 @@ const PH = { orient: "p", zoom: 1, cx: .5, cy: .5, img: null };
 (() => { const c = document.createElement("canvas"); c.width = 800; c.height = 1200; const g = c.getContext("2d");
   g.fillStyle = "#e3dad0"; g.fillRect(0, 0, 800, 1200); g.strokeStyle = "#a89688"; g.lineWidth = 8; g.strokeRect(330, 470, 140, 104); g.beginPath(); g.arc(400, 522, 30, 0, 7); g.stroke();
   g.fillStyle = "#8a7a70"; g.font = "600 34px Arial"; g.textAlign = "center"; g.fillText(lang === "fr" ? "VOTRE PHOTO ICI" : "YOUR PHOTO HERE", 400, 650);
-  const i = new Image(); i.onload = () => { PH.img = i; if (!$("#wizard").hidden && S.step === 1) renderStep(); }; i.src = c.toDataURL(); })();
+  const i = new Image(); i.onload = () => { PH.img = i; if (!$("#wizard").hidden && S.step === 2) renderStep(); }; i.src = c.toDataURL(); })();
 const labelFee = () => S.tpl === "classic" ? 0 : (S.textOn && S.text.trim() ? 500 : tpl().fee);
 const usedCount = () => S.tpl === "classic" ? 0 : S.photos.filter(p => p.useTpl).length;
 const styleFee = () => usedCount() ? labelFee() : 0;
@@ -647,44 +650,40 @@ function renderStep() {
         <span class="t"><b>${t("magnets", { n: x.count })}</b><small>${x.shipping ? t("ship_flat", { x: money(x.shipping) }) : t("free_ship")}${x.perk ? " · " + t("perk") : ""}</small></span>
         <span class="p">${money(x.price)}</span>
       </div>`).join("");
-    const tfee = labelFee(), has = S.photos[0] && S.photos[0].img, isC = S.tpl === "classic";
-    body.innerHTML += `<h2 class="st-h">${t("s1_style")}</h2><p class="sub">${t("s1_style_sub")}</p>
-      <div class="tpv" id="tpv">
-        <div class="pv-bg"><canvas id="tpvC"></canvas></div>
-        <p class="cap" id="tpvCap">${tplName(tpl())} · ${tfee ? t("per_order", { x: money(tfee) }) : t("included")}</p>
-        <div class="ctrl"><span>${t("ed_zoom")}</span><input type="range" id="tpvZ" min="1" max="4" step="0.01"></div>
-        <button class="btn btn-ghost" id="tpvTry">${has ? t("tpv_again") : t("tpv_try")}</button>
-        <p class="hint">${t("tpv_hint")}</p>
-      </div>
-      <p class="lbl2">${t("choose_tpl")}</p>
-      <div class="tgrid">${TEMPLATES.map(x => `<div class="tcard${x.id === S.tpl ? " on" : ""}" data-tpl="${x.id}"><canvas data-th="${x.id}"></canvas><span>${tplName(x)}</span></div>`).join("")}</div>
-      <label class="txtopt${isC ? " off" : ""}"><input type="checkbox" id="txtOn"${S.textOn && !isC ? " checked" : ""}${isC ? " disabled" : ""}> ${t("txt_label")}</label>
-      <input id="txtIn" class="txtin" maxlength="40" placeholder="${t("txt_ph")}" value="${esc(S.text)}"${S.textOn && !isC ? "" : " disabled"}>`;
     body.querySelectorAll("[data-opt]").forEach(o => o.onclick = () => { S.pkg = o.dataset.opt; trimPhotos(); renderStep(); });
-    body.querySelectorAll("[data-tpl]").forEach(o => o.onclick = () => { S.tpl = o.dataset.tpl; if (S.tpl === "classic") { S.textOn = false; S.photos.forEach(ph => ph.useTpl = false); } else S.photos.forEach(ph => { if (ph.useTpl) ph.orient = "p"; }); renderStep(); const v = $("#tpv"); if (v) v.scrollIntoView({ block: "start" }); });
-    $("#txtOn").onchange = e => { S.textOn = e.target.checked; renderStep(); const v = $("#tpv"); if (v) v.scrollIntoView({ block: "start" }); };
-    $("#txtIn").oninput = e => { S.text = e.target.value; const f = labelFee(); $("#tpvCap").textContent = tplName(tpl()) + " · " + (f ? t("per_order", { x: money(f) }) : t("included")); };
-    if ($("#tpv")) setupTpv();
     $("#wzNext").disabled = false;
   }
 
   if (S.step === 2) {
     const n = p.count, a = S.photos.length, left = n - a;
     const useT = S.tpl !== "classic";
-    let tiles = S.photos.map((ph, i) => `<div class="tw"><div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="160" height="240"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img ? `<button class="crop" data-crop="${i}">${t("crop")}</button>` : ""}</div>${useT && ph.img ? `<button class="tbtn${ph.useTpl ? " on" : ""}" data-tg="${i}">${ph.useTpl ? t("tb_on") : t("tb_apply")}</button>` : ""}</div>`).join("");
+    let tiles = S.photos.map((ph, i) => `<div class="tw"><div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="160" height="240"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img && !ph.useTpl ? `<button class="crop" data-crop="${i}">${t("crop")}</button>` : ""}</div>${useT && ph.img ? `<button class="tbtn${ph.useTpl ? " on" : ""}" data-tg="${i}">${ph.useTpl ? t("tb_on") : t("tb_apply")}</button>` : ""}</div>`).join("");
     if (left > 0) tiles += `<div class="tw"><div class="tile add" id="addTile"><span class="plus">+</span>${t("s2_add")}</div></div>`;
     for (let k = 1; k < left; k++) tiles += `<div class="tw"><div class="tile"></div></div>`;
     const allOn = a > 0 && S.photos.every(x => x.useTpl);
-    const bar = useT ? `<div class="tplbar"><div><b>${tplName(tpl())}</b><small>${t("tb_info", { x: money(labelFee()) })}</small></div>${a ? `<button class="btn btn-ghost" id="tgAll">${allOn ? t("tb_none") : t("tb_all")}</button>` : ""}</div>` : "";
+    const isC = !useT;
+    const bar = `<div class="tsec"><p class="lbl2">${t("tpl_opt")}</p>
+      <div class="tgrid">${TEMPLATES.map(x => `<div class="tcard${x.id === S.tpl ? " on" : ""}" data-tpl="${x.id}"><canvas data-th="${x.id}"></canvas><span>${x.id === "classic" ? t("no_tpl") : tplName(x)}</span><small>${x.fee ? "+" + money(x.fee) : "&nbsp;"}</small></div>`).join("")}</div>
+      ${useT ? `<div class="tplbar"><div><b>${tplName(tpl())}</b><small>${t("tb_info", { x: money(labelFee()) })}</small></div>${a ? `<button class="btn btn-ghost" id="tgAll">${allOn ? t("tb_none") : t("tb_all")}</button>` : ""}</div>
+      <label class="txtopt"><input type="checkbox" id="txtOn"${S.textOn ? " checked" : ""}> ${t("txt_label")}</label>
+      <input id="txtIn" class="txtin" maxlength="40" placeholder="${t("txt_ph")}" value="${esc(S.text)}"${S.textOn ? "" : " disabled"}>` : ""}</div>`;
     body.innerHTML = `<h2>${t("s2_title")}</h2><p class="sub">${t("s2_sub", { n })}</p>
       ${bar}<div class="counter"><span>${t("s2_count", { a, n })}</span><span class="meter"><i style="width:${a / n * 100}%"></i></span></div>
       <div class="grid">${tiles}</div>${msg}<p class="hint">${S.tpl !== "classic" ? t("tpl_hint") + " " : ""}${t("s2_tip")}</p>`;
     body.querySelectorAll(".tile.filled").forEach(el => { const ph = S.photos[+el.dataset.i]; if (ph.img) drawCrop(ph, el.querySelector("canvas")); });
     const add = $("#addTile"); if (add) add.onclick = () => $("#fileIn").click();
     body.querySelectorAll("[data-tg]").forEach(b => b.onclick = () => { const ph = S.photos[+b.dataset.tg]; ph.useTpl = !ph.useTpl; if (ph.useTpl) ph.orient = "p"; const st = body.scrollTop; renderStep(); body.scrollTop = st; });
+    const keepScroll = fn => () => { const st = body.scrollTop; fn(); renderStep(); $("#wzBody").scrollTop = st; };
+    body.querySelectorAll("[data-tpl]").forEach(o => o.onclick = keepScroll(() => { S.tpl = o.dataset.tpl; if (S.tpl === "classic") { S.textOn = false; S.photos.forEach(ph => ph.useTpl = false); } }));
+    const to = $("#txtOn"); if (to) to.onchange = keepScroll(() => { S.textOn = to.checked; });
+    const ti = $("#txtIn"); if (ti) ti.oninput = e => { S.text = e.target.value; const sm = body.querySelector(".tplbar small"); if (sm) sm.textContent = t("tb_info", { x: money(labelFee()) }); };
+    { const d = window.devicePixelRatio || 1, ph0 = S.photos.find(x => x.img) || PH;
+      body.querySelectorAll("[data-th]").forEach(tc => { const x = TEMPLATES.find(y => y.id === tc.dataset.th), w = tc.getBoundingClientRect().width || 100;
+        tc.width = Math.round(w * d); tc.height = Math.round(w * 1.5 * d); if (!ph0.img) return;
+        const keep = S.tpl, o = ph0.orient; S.tpl = x.id; if (x.id !== "classic") ph0.orient = "p"; drawCrop(ph0, tc, x.id !== "classic"); S.tpl = keep; ph0.orient = o; }); }
     const ga = $("#tgAll"); if (ga) ga.onclick = () => { const on = !allOn; S.photos.forEach(ph => { ph.useTpl = on; if (on) ph.orient = "p"; }); const st = body.scrollTop; renderStep(); body.scrollTop = st; };
     body.querySelectorAll("[data-rm]").forEach(b => b.onclick = e => { e.stopPropagation(); const ph = S.photos.splice(+b.dataset.rm, 1)[0]; if (ph && ph.url) URL.revokeObjectURL(ph.url); S.msg = null; renderStep(); });
-    body.querySelectorAll(".tile.filled canvas, [data-crop]").forEach(c => c.onclick = () => { const i = +(c.dataset.crop ?? c.closest(".tile").dataset.i); if (S.photos[i].img) openEditor(i); });
+    body.querySelectorAll(".tile.filled canvas, [data-crop]").forEach(c => c.onclick = () => { const i = +(c.dataset.crop ?? c.closest(".tile").dataset.i); if (S.photos[i].img && !S.photos[i].useTpl) openEditor(i); });
     $("#wzNext").disabled = a !== n || S.photos.some(x => !x.img);
   }
 
@@ -825,7 +824,22 @@ function cropRect(ph) {
   ph.cx = (x + w / 2) / W; ph.cy = (y + h / 2) / H;
   return { x, y, w, h };
 }
+function drawInTpl(ph, c, o) {
+  const ctx = c.getContext("2d"), w = tpl().win, W = c.width, H = c.height;
+  const bx = w.x * W, by = w.y * H, bw = w.w * W, bh = w.h * H, iw = ph.img.naturalWidth, ih = ph.img.naturalHeight;
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  // soft blurred fill behind, so the whole photo can fit without empty space
+  const kc = Math.max(bw / iw, bh / ih), sm = document.createElement("canvas"); sm.width = 24; sm.height = Math.max(1, Math.round(24 * bh / bw));
+  sm.getContext("2d").drawImage(ph.img, (sm.width - iw * kc * sm.width / bw) / 2, (sm.height - ih * kc * sm.height / bh) / 2, iw * kc * sm.width / bw, ih * kc * sm.height / bh);
+  ctx.drawImage(sm, bx - bw * .05, by - bh * .05, bw * 1.1, bh * 1.1);
+  // the whole photo, fitted inside the window
+  const k = Math.min(bw / iw, bh / ih) * 1.04, dw = iw * k, dh = ih * k;
+  ctx.drawImage(ph.img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+  ctx.drawImage(o, 0, 0, W, H);
+}
 function drawCrop(ph, c, force) {
+  { const o = (force !== undefined ? force : ph.useTpl) ? tplOn() : null; if (o) return drawInTpl(ph, c, o); }
   const r = cropRect(ph), ctx = c.getContext("2d");
   if (ph.orient === "l") { // show landscape inside the portrait tile, centered on white
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
@@ -837,6 +851,7 @@ function exportPhoto(ph) {
   const L = CONFIG.OUTPUT_LONG_SIDE, S2 = Math.round(L * 2 / 3);
   const c = document.createElement("canvas");
   c.width = ph.orient === "p" ? S2 : L; c.height = ph.orient === "p" ? L : S2;
+  { const o = ph.useTpl ? tplOn() : null; if (o) { drawInTpl(ph, c, o); return c.toDataURL("image/jpeg", 0.92).split(",")[1]; } }
   const r = cropRect(ph), ctx = c.getContext("2d");
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
@@ -850,19 +865,11 @@ function setupTpv() {
   const c = $("#tpvC"), d = window.devicePixelRatio || 1, w = c.getBoundingClientRect().width || 300;
   c.width = Math.round(w * d); c.height = Math.round(w * 1.5 * d);
   const paint = () => { const ph = tpvPhoto(); if (ph.img) drawCrop(ph, c, S.tpl !== "classic"); };
-  $("#tpvZ").value = tpvPhoto().zoom; paint();
+  paint();
   document.querySelectorAll("[data-th]").forEach(tc => { const x = TEMPLATES.find(y => y.id === tc.dataset.th), r = tc.getBoundingClientRect();
     tc.width = Math.round((r.width || 140) * d); tc.height = Math.round(tc.width * 1.5);
     const ph = tpvPhoto(); if (!ph.img) return; const keep = S.tpl, o = ph.orient; S.tpl = x.id; if (x.id !== "classic") ph.orient = "p"; drawCrop(ph, tc, x.id !== "classic"); S.tpl = keep; ph.orient = o; });
-  $("#tpvZ").oninput = e => { tpvPhoto().zoom = +e.target.value; paint(); };
   $("#tpvTry").onclick = () => $("#tryIn").click();
-  let last = null;
-  c.onpointerdown = e => { last = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); };
-  c.onpointermove = e => { if (!last) return; const ph = tpvPhoto(); if (!ph.img) return;
-    const r = cropRect(ph), k = r.w / c.getBoundingClientRect().width;
-    ph.cx -= (e.clientX - last.x) * k / ph.img.naturalWidth; ph.cy -= (e.clientY - last.y) * k / ph.img.naturalHeight;
-    last = { x: e.clientX, y: e.clientY }; paint(); };
-  c.onpointerup = c.onpointercancel = () => last = null;
 }
 $("#tryIn").onchange = async e => {
   const file = e.target.files[0]; e.target.value = ""; if (!file) return;
