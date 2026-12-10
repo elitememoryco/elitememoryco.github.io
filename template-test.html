@@ -197,8 +197,6 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 .tile canvas{width:100%;height:100%;display:block;cursor:pointer}
 .tile.filled{border:0;box-shadow:0 3px 10px rgba(0,0,0,.14);background:#fff;padding:4px}
 .tile .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1}
-.tile .zm{position:absolute;top:6px;right:34px;width:24px;height:24px;border:0;background:rgba(0,0,0,.65);color:#fff;padding:0;display:flex;align-items:center;justify-content:center}
-.tile .zm svg{width:14px;height:14px}
 .tile .crop{position:absolute;left:6px;bottom:6px;border:0;background:#fff;color:var(--burgundy);font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .tile.add{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--burgundy);cursor:pointer;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-align:center;gap:6px;border:1.5px solid var(--burgundy);background:#fff;padding:6px}
 .tile.add span.plus{font-size:30px;line-height:1;font-weight:300}
@@ -663,7 +661,7 @@ function renderStep() {
   if (S.step === 2) {
     const n = p.count, a = S.photos.length, left = n - a;
     const useT = S.tpl !== "classic";
-    let tiles = S.photos.map((ph, i) => `<div class="tw"><div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="320" height="480"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img ? `<button class="zm" data-zm="${i}" aria-label="View larger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>` : ""}${ph.img ? `<button class="crop" data-crop="${i}">${ph.useTpl ? t("adjust") : t("crop")}</button>` : ""}</div>${useT && ph.img ? `<button class="tbtn${ph.useTpl ? " on" : ""}" data-tg="${i}">${ph.useTpl ? t("tb_on") : t("tb_apply")}</button>` : ""}</div>`).join("");
+    let tiles = S.photos.map((ph, i) => `<div class="tw"><div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="320" height="480"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img ? `<button class="crop" data-crop="${i}">${ph.useTpl ? t("adjust") : t("crop")}</button>` : ""}</div>${useT && ph.img ? `<button class="tbtn${ph.useTpl ? " on" : ""}" data-tg="${i}">${ph.useTpl ? t("tb_on") : t("tb_apply")}</button>` : ""}</div>`).join("");
     if (left > 0) tiles += `<div class="tw"><div class="tile add" id="addTile"><span class="plus">+</span>${t("s2_add")}</div></div>`;
     for (let k = 1; k < left; k++) tiles += `<div class="tw"><div class="tile"></div></div>`;
     const allOn = a > 0 && S.photos.every(x => x.useTpl);
@@ -691,7 +689,6 @@ function renderStep() {
     drawThumbs();
     const ga = $("#tgAll"); if (ga) ga.onclick = () => { const on = !allOn; S.photos.forEach(ph => { ph.useTpl = on; if (on) ph.orient = "p"; }); const st = body.scrollTop; renderStep(); body.scrollTop = st; };
     body.querySelectorAll("[data-rm]").forEach(b => b.onclick = e => { e.stopPropagation(); const ph = S.photos.splice(+b.dataset.rm, 1)[0]; if (ph && ph.url) URL.revokeObjectURL(ph.url); S.msg = null; renderStep(); });
-    body.querySelectorAll("[data-zm]").forEach(z => z.onclick = e => { e.stopPropagation(); openEditor(+z.dataset.zm); });
     body.querySelectorAll(".tile.filled canvas, [data-crop]").forEach(c => c.onclick = () => { const i = +(c.dataset.crop ?? c.closest(".tile").dataset.i); if (S.photos[i].img) openEditor(i); });
     $("#wzNext").disabled = a !== n || S.photos.some(x => !x.img);
   }
@@ -839,7 +836,7 @@ function drawInTpl(ph, c, o) {
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   const k = Math.max(bw / iw, bh / ih) * (ph.tz || 1), dw = iw * k, dh = ih * k;
-  ctx.drawImage(ph.img, bx + (bw - dw) * .5 + (ph.ox || 0) * bw, by + (bh - dh) * .4 + (ph.oy || 0) * bh, dw, dh);
+  ctx.drawImage(ph.img, bx + (bw - dw) * (ph.px ?? .5), by + (bh - dh) * (ph.py ?? .4), dw, dh);
   ctx.drawImage(o, 0, 0, W, H);
   const tb = tpl().text, txt = S.textOn ? S.text.trim() : "";
   if (tb && txt) {
@@ -897,7 +894,6 @@ let ED = null;
 function openEditor(i) {
   const ph = S.photos[i]; ED = { ph, saved: { zoom: ph.zoom, cx: ph.cx, cy: ph.cy, orient: ph.orient }, pts: new Map() };
   ED.saved.tz = ph.tz; ED.saved.px = ph.px; ED.saved.py = ph.py;
-  $("#zoom").min = ph.useTpl ? .4 : 1;
   $("#editor").hidden = false; $("#zoom").value = getZ(ph); sizeStage(); paintEd();
 }
 function sizeStage() {
@@ -910,7 +906,7 @@ function sizeStage() {
 }
 function paintEd() { if (ED.ph.useTpl) return drawCrop(ED.ph, $("#edCanvas")); const c = $("#edCanvas"), r = cropRect(ED.ph), x = c.getContext("2d"); x.drawImage(ED.ph.img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height); const o = ED.ph.useTpl ? tplOn() : null; if (o) x.drawImage(o, 0, 0, c.width, c.height); }
 const getZ = ph => ph.useTpl ? (ph.tz || 1) : ph.zoom;
-const setZ = (ph, v) => { v = Math.max(ph.useTpl ? .4 : 1, Math.min(4, v)); if (ph.useTpl) ph.tz = v; else ph.zoom = v; $("#zoom").value = v; };
+const setZ = (ph, v) => { v = Math.max(1, Math.min(4, v)); if (ph.useTpl) ph.tz = v; else ph.zoom = v; $("#zoom").value = v; };
 $("#zoom").oninput = e => { setZ(ED.ph, +e.target.value); paintEd(); };
 $("#edRotate").onclick = () => { ED.ph.orient = ED.ph.orient === "p" ? "l" : "p"; sizeStage(); paintEd(); };
 $("#edDone").onclick = () => { $("#editor").hidden = true; ED = null; renderStep(); };
@@ -922,9 +918,10 @@ stage.addEventListener("pointermove", e => {
   if (ED.pts.size === 2 && ED.pinch) setZ(ED.ph, ED.pinch.z * pdist() / ED.pinch.d);
   else if (ED.pts.size === 1 && ED.ph.useTpl) {
     const ph = ED.ph, w = tpl().win, cv = $("#edCanvas"), W = parseFloat(cv.style.width), H = parseFloat(cv.style.height);
-    const bw = w.w * W, bh = w.h * H;
-    ph.ox = Math.max(-1, Math.min(1, (ph.ox || 0) + (e.clientX - prev.x) / bw));
-    ph.oy = Math.max(-1, Math.min(1, (ph.oy || 0) + (e.clientY - prev.y) / bh));
+    const bw = w.w * W, bh = w.h * H, k = Math.max(bw / ph.img.naturalWidth, bh / ph.img.naturalHeight) * (ph.tz || 1);
+    const ex = ph.img.naturalWidth * k - bw, ey = ph.img.naturalHeight * k - bh;
+    if (ex > 0.5) ph.px = Math.max(0, Math.min(1, (ph.px ?? .5) - (e.clientX - prev.x) / ex));
+    if (ey > 0.5) ph.py = Math.max(0, Math.min(1, (ph.py ?? .4) - (e.clientY - prev.y) / ey));
   }
   else if (ED.pts.size === 1) {
     const r = cropRect(ED.ph), cw = parseFloat($("#edCanvas").style.width), k = r.w / cw;
