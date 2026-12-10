@@ -248,8 +248,20 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 .stage{background:#fff;box-shadow:0 0 0 8px #fff,0 14px 36px rgba(0,0,0,.18)}
 .ctrl input{accent-color:var(--burgundy)}
 .ed .btn-ghost{color:var(--burgundy);border-color:var(--burgundy)}
-.tpv{background:#fff;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);margin:4px 0 16px}
-.tpv canvas{width:100%;display:block;touch-action:none;cursor:grab;aspect-ratio:2/3}
+.tpv{background:#fff;border:1px solid var(--line);padding:14px;margin:4px 0 18px}
+.pv-bg{background:#efe7dc;padding:18px;display:flex;justify-content:center}
+.pv-bg canvas{width:62%;max-width:260px;display:block;touch-action:none;cursor:grab;aspect-ratio:2/3;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.tpv .cap{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+.lbl2{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tcard{background:#fff;border:1px solid var(--line);padding:8px 8px 6px;text-align:center;cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tcard.on{border:2px solid var(--burgundy);color:var(--ink);padding:7px 7px 5px}
+.tcard canvas{width:100%;aspect-ratio:2/3;display:block;margin-bottom:6px}
+.txtopt{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-size:14px;cursor:pointer}
+.txtopt input{width:18px;height:18px;accent-color:var(--burgundy)}
+.txtopt.off{opacity:.45;cursor:default}
+.txtin{width:100%;padding:13px 14px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px}
+.txtin:disabled{opacity:.45}
 .tpv .ctrl{max-width:none;margin-top:14px}
 .tpv .btn{width:100%;margin-top:12px}
 .tpv .hint{text-align:center;margin:10px 0 0;color:var(--muted);font-size:12px}
@@ -481,7 +493,7 @@ en: {
   leave: "Close your order? Your photos won't be saved.",
   s1_style: "Choose your style", s1_style_sub: "Templates are designed by us and printed around your photo.",
   st_classic: "Classic", st_classic_d: "Your photo, edge to edge", st_tpl_d: "Designer template", included: "Included",
-  tpv_try: "Try it with your photo", tpv_again: "Try a different photo", tpv_hint: "Drag to move your photo · Slide to zoom", per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Move your photo so the best part shows inside the frame."
+  choose_tpl: "Choose a template", txt_label: "Add custom text (+$5 instead of +$3)", txt_ph: "baby sis / bff", r_text: "Custom text", tpv_try: "Try it with your photo", tpv_again: "Try a different photo", tpv_hint: "Drag to move your photo · Slide to zoom", per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Move your photo so the best part shows inside the frame."
 },
 fr: {
   promo: "Promo des Fêtes · 4 aimants pour 24,95 $ · Livraison gratuite sur les ensembles de 8 et 12",
@@ -541,14 +553,14 @@ fr: {
   leave: "Fermer votre commande? Vos photos ne seront pas enregistrées.",
   s1_style: "Choisissez votre style", s1_style_sub: "Nos modèles sont conçus par nous et imprimés autour de votre photo.",
   st_classic: "Classique", st_classic_d: "Votre photo, d'un bord à l'autre", st_tpl_d: "Modèle design", included: "Inclus",
-  tpv_try: "Essayez avec votre photo", tpv_again: "Essayer une autre photo", tpv_hint: "Glissez pour déplacer · Glissez le curseur pour zoomer", per_order: "+{x} par commande", r_style: "Style", r_tpl: "Modèle", tpl_hint: "Déplacez votre photo pour que la plus belle partie paraisse dans le cadre."
+  choose_tpl: "Choisissez un modèle", txt_label: "Ajouter un texte personnalisé (+5 $ au lieu de +3 $)", txt_ph: "petite sœur / bff", r_text: "Texte personnalisé", tpv_try: "Essayez avec votre photo", tpv_again: "Essayer une autre photo", tpv_hint: "Glissez pour déplacer · Glissez le curseur pour zoomer", per_order: "+{x} par commande", r_style: "Style", r_tpl: "Modèle", tpl_hint: "Déplacez votre photo pour que la plus belle partie paraisse dans le cadre."
 }};
 const PROVINCES = ["AB","BC","MB","NB","NL","NS","NT","NU","ON","PE","QC","SK","YT"];
 
 /* ============================ STATE ============================ */
 let lang = "en";
 try { lang = localStorage.getItem("em_lang") || (navigator.language || "").toLowerCase().startsWith("fr") && "fr" || "en"; } catch (e) {}
-const S = { step: 1, pkg: "p8", tpl: "classic", photos: [], info: { prov: "QC" }, code: "", codeOk: false, msg: null, busy: false };
+const S = { step: 1, pkg: "p8", tpl: "classic", textOn: false, text: "", photos: [], info: { prov: "QC" }, code: "", codeOk: false, msg: null, busy: false };
 let uid = 0;
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -562,6 +574,7 @@ const PH = { orient: "p", zoom: 1, cx: .5, cy: .5, img: null };
   g.fillStyle = "#e3dad0"; g.fillRect(0, 0, 800, 1200); g.strokeStyle = "#a89688"; g.lineWidth = 8; g.strokeRect(330, 470, 140, 104); g.beginPath(); g.arc(400, 522, 30, 0, 7); g.stroke();
   g.fillStyle = "#8a7a70"; g.font = "600 34px Arial"; g.textAlign = "center"; g.fillText(lang === "fr" ? "VOTRE PHOTO ICI" : "YOUR PHOTO HERE", 400, 650);
   const i = new Image(); i.onload = () => { PH.img = i; if (!$("#wizard").hidden && S.step === 1) renderStep(); }; i.src = c.toDataURL(); })();
+const styleFee = () => S.tpl === "classic" ? 0 : (S.textOn && S.text.trim() ? 500 : tpl().fee);
 const tplName = x => x.id === "classic" ? t("st_classic") : x.name[lang];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -569,7 +582,7 @@ function totals() {
   const p = pkg();
   const rate = S.codeOk ? (CODES[S.code] || 0) : 0;
   const disc = Math.round(p.price * rate);
-  const tf = tpl().fee;
+  const tf = styleFee();
   return { sub: p.price, disc, ship: p.shipping, tf, total: p.price - disc + p.shipping + tf };
 }
 
@@ -626,22 +639,23 @@ function renderStep() {
         <span class="t"><b>${t("magnets", { n: x.count })}</b><small>${x.shipping ? t("ship_flat", { x: money(x.shipping) }) : t("free_ship")}${x.perk ? " · " + t("perk") : ""}</small></span>
         <span class="p">${money(x.price)}</span>
       </div>`).join("");
-    body.innerHTML += `<h2 class="st-h">${t("s1_style")}</h2><p class="sub">${t("s1_style_sub")}</p>` + TEMPLATES.map(x => `
-      <div class="opt${x.id === S.tpl ? " on" : ""}" data-tpl="${x.id}">
-        <span class="dot"></span>
-        ${x.src ? `<img class="tp" src="${x.src}" alt="">` : `<span class="tp" style="background:linear-gradient(170deg,#efe5cf,#cdb07c 55%,#83643a)"></span>`}
-        <span class="t"><b>${tplName(x)}</b><small>${x.id === "classic" ? t("st_classic_d") : t("st_tpl_d")}</small></span>
-        <span class="p sm">${x.fee ? t("per_order", { x: money(x.fee) }) : t("included")}</span>
-      </div>`).join("");
-    if (S.tpl !== "classic") {
-      const has = S.photos[0] && S.photos[0].img;
-      body.innerHTML += `<div class="tpv" id="tpv"><canvas id="tpvC"></canvas>
+    const tfee = styleFee(), has = S.photos[0] && S.photos[0].img, isC = S.tpl === "classic";
+    body.innerHTML += `<h2 class="st-h">${t("s1_style")}</h2><p class="sub">${t("s1_style_sub")}</p>
+      <div class="tpv" id="tpv">
+        <div class="pv-bg"><canvas id="tpvC"></canvas></div>
+        <p class="cap" id="tpvCap">${tplName(tpl())} · ${tfee ? t("per_order", { x: money(tfee) }) : t("included")}</p>
         <div class="ctrl"><span>${t("ed_zoom")}</span><input type="range" id="tpvZ" min="1" max="4" step="0.01"></div>
         <button class="btn btn-ghost" id="tpvTry">${has ? t("tpv_again") : t("tpv_try")}</button>
-        <p class="hint">${t("tpv_hint")}</p></div>`;
-    }
+        <p class="hint">${t("tpv_hint")}</p>
+      </div>
+      <p class="lbl2">${t("choose_tpl")}</p>
+      <div class="tgrid">${TEMPLATES.map(x => `<div class="tcard${x.id === S.tpl ? " on" : ""}" data-tpl="${x.id}"><canvas data-th="${x.id}"></canvas><span>${tplName(x)}</span></div>`).join("")}</div>
+      <label class="txtopt${isC ? " off" : ""}"><input type="checkbox" id="txtOn"${S.textOn && !isC ? " checked" : ""}${isC ? " disabled" : ""}> ${t("txt_label")}</label>
+      <input id="txtIn" class="txtin" maxlength="40" placeholder="${t("txt_ph")}" value="${esc(S.text)}"${S.textOn && !isC ? "" : " disabled"}>`;
     body.querySelectorAll("[data-opt]").forEach(o => o.onclick = () => { S.pkg = o.dataset.opt; trimPhotos(); renderStep(); });
-    body.querySelectorAll("[data-tpl]").forEach(o => o.onclick = () => { S.tpl = o.dataset.tpl; if (S.tpl !== "classic") S.photos.forEach(ph => ph.orient = "p"); renderStep(); const v = $("#tpv"); if (v) v.scrollIntoView({ block: "center" }); });
+    body.querySelectorAll("[data-tpl]").forEach(o => o.onclick = () => { S.tpl = o.dataset.tpl; if (S.tpl !== "classic") S.photos.forEach(ph => ph.orient = "p"); else S.textOn = false; renderStep(); const v = $("#tpv"); if (v) v.scrollIntoView({ block: "start" }); });
+    $("#txtOn").onchange = e => { S.textOn = e.target.checked; renderStep(); const v = $("#tpv"); if (v) v.scrollIntoView({ block: "start" }); };
+    $("#txtIn").oninput = e => { S.text = e.target.value; const f = styleFee(); $("#tpvCap").textContent = tplName(tpl()) + " · " + (f ? t("per_order", { x: money(f) }) : t("included")); };
     if ($("#tpv")) setupTpv();
     $("#wzNext").disabled = false;
   }
@@ -690,7 +704,7 @@ function renderStep() {
   if (S.step === 4) {
     const tt = totals(), v = S.info;
     body.innerHTML = `<h2>${t("s4_title")}</h2><p class="sub">${t("s4_sub")}</p>
-      <div class="sum"><h4>${t("r_order")}</h4><b>${t("magnets", { n: p.count })}</b><div class="thumbs" id="thumbs" style="margin-top:10px"></div>${p.perk ? `<div class="perk">+ ${t("perk")}</div>` : ""}<div style="margin-top:8px;color:var(--muted)">${t("r_style")}: ${tplName(tpl())}</div></div>
+      <div class="sum"><h4>${t("r_order")}</h4><b>${t("magnets", { n: p.count })}</b><div class="thumbs" id="thumbs" style="margin-top:10px"></div>${p.perk ? `<div class="perk">+ ${t("perk")}</div>` : ""}<div style="margin-top:8px;color:var(--muted)">${t("r_style")}: ${tplName(tpl())}${styleFee() === 500 ? ` · ${t("r_text")}: “${esc(S.text.trim())}”` : ""}</div></div>
       <div class="sum"><h4>${t("r_ship")}</h4>${esc(v.name)}<br>${esc(v.address)}${v.apt ? ", " + esc(v.apt) : ""}<br>${esc(v.city)}, ${esc(v.prov)} ${esc(fmtPostal(v.postal))}<br><span style="color:var(--muted)">${esc(v.email)}${v.phone ? " · " + esc(v.phone) : ""}</span><br><span style="color:var(--muted)">${t("r_consent")}: ${t(v.consent === "yes" ? "yes" : "no")}</span></div>
       <div class="sum lines">
         <div><span>${t("r_magnets")}</span><span>${money(tt.sub)}</span></div>
@@ -767,7 +781,7 @@ async function next() {
   S.step++; renderStep();
 }
 
-function resetOrder() { S.photos.forEach(p => p.url && URL.revokeObjectURL(p.url)); codeNote = null; Object.assign(S, { step: 1, tpl: "classic", photos: [], code: "", codeOk: false, msg: null, done: false, demo: false, orderId: "" }); }
+function resetOrder() { S.photos.forEach(p => p.url && URL.revokeObjectURL(p.url)); codeNote = null; Object.assign(S, { step: 1, tpl: "classic", textOn: false, text: "", photos: [], code: "", codeOk: false, msg: null, done: false, demo: false, orderId: "" }); }
 
 /* ======================== PHOTOS ======================== */
 $("#fileIn").onchange = async e => {
@@ -824,6 +838,9 @@ function setupTpv() {
   c.width = Math.round(w * d); c.height = Math.round(w * 1.5 * d);
   const paint = () => { const ph = tpvPhoto(); if (ph.img) drawCrop(ph, c); };
   $("#tpvZ").value = tpvPhoto().zoom; paint();
+  document.querySelectorAll("[data-th]").forEach(tc => { const x = TEMPLATES.find(y => y.id === tc.dataset.th), r = tc.getBoundingClientRect();
+    tc.width = Math.round((r.width || 140) * d); tc.height = Math.round(tc.width * 1.5);
+    const ph = tpvPhoto(); if (!ph.img) return; const keep = S.tpl; S.tpl = x.id; drawCrop(ph, tc); S.tpl = keep; });
   $("#tpvZ").oninput = e => { tpvPhoto().zoom = +e.target.value; paint(); };
   $("#tpvTry").onclick = () => $("#tryIn").click();
   let last = null;
@@ -896,7 +913,7 @@ async function submitOrder() {
       for (let i = 1; i <= p.count; i++) { exportPhoto(S.photos[i - 1]); prog(i); await new Promise(r => setTimeout(r, 180)); }
       S.orderId = "EM-PREVIEW"; S.demo = true;
     } else {
-      const order = await post({ action: "create", lang, pkg: S.pkg, code: S.codeOk ? S.code : "", info: S.info, count: p.count });
+      const order = await post({ action: "create", lang, pkg: S.pkg, style: S.tpl, customText: styleFee() === 500 ? S.text.trim() : "", code: S.codeOk ? S.code : "", info: S.info, count: p.count });
       for (let i = 0; i < p.count; i++) {
         const ph = S.photos[i];
         await post({ action: "photo", orderId: order.orderId, token: order.token, n: i + 1, orient: ph.orient, data: exportPhoto(ph) });
