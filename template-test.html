@@ -835,7 +835,7 @@ function drawInTpl(ph, c, o) {
   const bx = w.x * W, by = w.y * H, bw = w.w * W, bh = w.h * H, iw = ph.img.naturalWidth, ih = ph.img.naturalHeight;
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-  const k = Math.max(bw / iw, bh / ih) * (ph.tz || 1), dw = iw * k, dh = ih * k;
+  const k = Math.max(bw / iw, bh / ih) * 1.2 * (ph.tz || 1), dw = iw * k, dh = ih * k;
   ctx.drawImage(ph.img, bx + (bw - dw) * (ph.px ?? .5), by + (bh - dh) * (ph.py ?? .4), dw, dh);
   ctx.drawImage(o, 0, 0, W, H);
   const tb = tpl().text, txt = S.textOn ? S.text.trim() : "";
@@ -918,7 +918,7 @@ stage.addEventListener("pointermove", e => {
   if (ED.pts.size === 2 && ED.pinch) setZ(ED.ph, ED.pinch.z * pdist() / ED.pinch.d);
   else if (ED.pts.size === 1 && ED.ph.useTpl) {
     const ph = ED.ph, w = tpl().win, cv = $("#edCanvas"), W = parseFloat(cv.style.width), H = parseFloat(cv.style.height);
-    const bw = w.w * W, bh = w.h * H, k = Math.max(bw / ph.img.naturalWidth, bh / ph.img.naturalHeight) * (ph.tz || 1);
+    const bw = w.w * W, bh = w.h * H, k = Math.max(bw / ph.img.naturalWidth, bh / ph.img.naturalHeight) * 1.2 * (ph.tz || 1);
     const ex = ph.img.naturalWidth * k - bw, ey = ph.img.naturalHeight * k - bh;
     if (ex > 0.5) ph.px = Math.max(0, Math.min(1, (ph.px ?? .5) - (e.clientX - prev.x) / ex));
     if (ey > 0.5) ph.py = Math.max(0, Math.min(1, (ph.py ?? .4) - (e.clientY - prev.y) / ey));
