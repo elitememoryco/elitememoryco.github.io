@@ -417,6 +417,8 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
       <button class="btn btn-ghost" id="edRotate"></button>
       <button class="btn btn-primary" id="edDone" data-i18n="done"></button>
     </div>
+    <div class="ed-btns" style="margin-top:10px"><button class="btn btn-ghost" id="edDl">Download print file (test)</button>
+    </div>
   </div>
 </div>
 
@@ -909,6 +911,11 @@ const getZ = ph => ph.useTpl ? (ph.tz || 1) : ph.zoom;
 const setZ = (ph, v) => { v = Math.max(1, Math.min(4, v)); if (ph.useTpl) ph.tz = v; else ph.zoom = v; $("#zoom").value = v; };
 $("#zoom").oninput = e => { setZ(ED.ph, +e.target.value); paintEd(); };
 $("#edRotate").onclick = () => { ED.ph.orient = ED.ph.orient === "p" ? "l" : "p"; sizeStage(); paintEd(); };
+$("#edDl").onclick = () => {
+  const b64 = exportPhoto(ED.ph), bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([u], { type: "image/jpeg" }));
+  a.download = "elitememory-print-" + (ED.ph.useTpl ? S.tpl : "classic") + ".jpg"; document.body.appendChild(a); a.click(); a.remove();
+};
 $("#edDone").onclick = () => { $("#editor").hidden = true; ED = null; renderStep(); };
 const stage = $("#stage");
 stage.addEventListener("pointerdown", e => { if (!ED) return; stage.setPointerCapture(e.pointerId); ED.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ED.pts.size === 2) ED.pinch = { d: pdist(), z: getZ(ED.ph) }; });
