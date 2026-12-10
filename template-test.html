@@ -19,6 +19,7 @@
 {"@context":"https://schema.org","@type":"OnlineStore","name":"ELITEMEMORY.CO","alternateName":"EliteMemory.Co","url":"https://elitememoryco.github.io/","logo":"https://elitememoryco.github.io/og.png","image":"https://elitememoryco.github.io/og.png","description":"Custom photo magnets made in Montréal and shipped across Canada.","email":"hello.elitememory@gmail.com","areaServed":"CA","sameAs":["https://www.instagram.com/elitememory.co","https://www.facebook.com/elitememory.co"]}
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pinyon-script@5/index.css">
 <style>
 :root{
   --burgundy:#710014; --burgundy-dk:#560010; --beige:#d8d2c9; --paper:#f2f0ec; --card:#f7f6f3;
@@ -437,8 +438,9 @@ const PACKAGES = [
 ];
 const TEMPLATES = [
   { id: "classic", fee: 0 },
-  { id: "heart", fee: 300, win: { x: 145 / 1200, y: 424 / 1800, w: 918 / 1200, h: 900 / 1800 }, src: "images/templates/valentine-heart.webp", name: { en: "Valentine heart", fr: "Cœur de la Saint-Valentin" } },
+  { id: "heart", fee: 300, win: { x: 145 / 1200, y: 424 / 1800, w: 918 / 1200, h: 900 / 1800 }, text: { x: 48 / 1200, y: 200 / 1800, maxW: 500 / 1200, size: 92 / 1800, font: "\"Pinyon Script\", cursive", color: "#fff" }, src: "images/templates/valentine-heart-blank.webp", name: { en: "Valentine heart", fr: "Cœur de la Saint-Valentin" } },
 ];
+if (document.fonts) document.fonts.load('92px "Pinyon Script"').then(() => { if (!$("#wizard").hidden && S.step >= 2) renderStep(); });
 TEMPLATES.forEach(x => { if (x.src) { x.img = new Image(); x.img.onload = () => { if (!$("#wizard").hidden) renderStep(); }; x.img.src = x.src; } });
 const CODES = { THANKYOU10: 0.10 };   // discount codes (applies to magnets, not shipping)
 
@@ -502,7 +504,7 @@ en: {
   leave: "Close your order? Your photos won't be saved.",
   s1_style: "Choose your style", s1_style_sub: "Templates are designed by us and printed around your photo.",
   st_classic: "Classic", st_classic_d: "Your photo, edge to edge", st_tpl_d: "Designer template", included: "Included",
-  choose_tpl: "Choose a template", tpl_opt: "Add a template (optional)", no_tpl: "No template", txt_label: "Add custom text (+$5 instead of +$3)", txt_ph: "baby sis / bff", r_text: "Custom text", tb_apply: "Add template", tb_on: "✓ Template", tb_all: "Apply to all", tb_none: "Remove from all", tb_info: "{x} per order, on as many photos as you like. Tap “Add template” under a photo.", r_on: "on {a} of {n} photos", tpv_try: "Try it with your photo", tpv_again: "Try a different photo", tpv_hint: "Drag to move your photo · Slide to zoom", per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Your photo is fitted inside the template automatically."
+  choose_tpl: "Choose a template", tpl_opt: "Add a template (optional)", no_tpl: "No template", txt_label: "Add custom text (+$5 instead of +$3)", txt_ph: "baby sis / bff", r_text: "Custom text", tb_apply: "Add template", tb_on: "✓ Template", tb_all: "Apply to all", tb_none: "Remove from all", tb_info: "{x} per order, on as many photos as you like. Tap “Add template” under a photo.", r_on: "on {a} of {n} photos", tpv_try: "Try it with your photo", tpv_again: "Try a different photo", tpv_hint: "Drag to move your photo · Slide to zoom", per_order: "+{x} per order", r_style: "Style", r_tpl: "Template", tpl_hint: "Your photo is placed inside the template automatically."
 },
 fr: {
   promo: "Promo des Fêtes · 4 aimants pour 24,95 $ · Livraison gratuite sur les ensembles de 8 et 12",
@@ -657,7 +659,7 @@ function renderStep() {
   if (S.step === 2) {
     const n = p.count, a = S.photos.length, left = n - a;
     const useT = S.tpl !== "classic";
-    let tiles = S.photos.map((ph, i) => `<div class="tw"><div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="160" height="240"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img && !ph.useTpl ? `<button class="crop" data-crop="${i}">${t("crop")}</button>` : ""}</div>${useT && ph.img ? `<button class="tbtn${ph.useTpl ? " on" : ""}" data-tg="${i}">${ph.useTpl ? t("tb_on") : t("tb_apply")}</button>` : ""}</div>`).join("");
+    let tiles = S.photos.map((ph, i) => `<div class="tw"><div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="320" height="480"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img && !ph.useTpl ? `<button class="crop" data-crop="${i}">${t("crop")}</button>` : ""}</div>${useT && ph.img ? `<button class="tbtn${ph.useTpl ? " on" : ""}" data-tg="${i}">${ph.useTpl ? t("tb_on") : t("tb_apply")}</button>` : ""}</div>`).join("");
     if (left > 0) tiles += `<div class="tw"><div class="tile add" id="addTile"><span class="plus">+</span>${t("s2_add")}</div></div>`;
     for (let k = 1; k < left; k++) tiles += `<div class="tw"><div class="tile"></div></div>`;
     const allOn = a > 0 && S.photos.every(x => x.useTpl);
@@ -676,11 +678,13 @@ function renderStep() {
     const keepScroll = fn => () => { const st = body.scrollTop; fn(); renderStep(); $("#wzBody").scrollTop = st; };
     body.querySelectorAll("[data-tpl]").forEach(o => o.onclick = keepScroll(() => { S.tpl = o.dataset.tpl; if (S.tpl === "classic") { S.textOn = false; S.photos.forEach(ph => ph.useTpl = false); } }));
     const to = $("#txtOn"); if (to) to.onchange = keepScroll(() => { S.textOn = to.checked; });
-    const ti = $("#txtIn"); if (ti) ti.oninput = e => { S.text = e.target.value; const sm = body.querySelector(".tplbar small"); if (sm) sm.textContent = t("tb_info", { x: money(labelFee()) }); };
-    { const d = window.devicePixelRatio || 1, ph0 = S.photos.find(x => x.img) || PH;
+    const ti = $("#txtIn"); if (ti) ti.oninput = e => { S.text = e.target.value; const sm = body.querySelector(".tplbar small"); if (sm) sm.textContent = t("tb_info", { x: money(labelFee()) });
+      body.querySelectorAll(".tile.filled").forEach(el => { const ph = S.photos[+el.dataset.i]; if (ph.img && ph.useTpl) drawCrop(ph, el.querySelector("canvas")); }); drawThumbs(); };
+    function drawThumbs() { const d = window.devicePixelRatio || 1, ph0 = S.photos.find(x => x.img) || PH;
       body.querySelectorAll("[data-th]").forEach(tc => { const x = TEMPLATES.find(y => y.id === tc.dataset.th), w = tc.getBoundingClientRect().width || 100;
         tc.width = Math.round(w * d); tc.height = Math.round(w * 1.5 * d); if (!ph0.img) return;
         const keep = S.tpl, o = ph0.orient; S.tpl = x.id; if (x.id !== "classic") ph0.orient = "p"; drawCrop(ph0, tc, x.id !== "classic"); S.tpl = keep; ph0.orient = o; }); }
+    drawThumbs();
     const ga = $("#tgAll"); if (ga) ga.onclick = () => { const on = !allOn; S.photos.forEach(ph => { ph.useTpl = on; if (on) ph.orient = "p"; }); const st = body.scrollTop; renderStep(); body.scrollTop = st; };
     body.querySelectorAll("[data-rm]").forEach(b => b.onclick = e => { e.stopPropagation(); const ph = S.photos.splice(+b.dataset.rm, 1)[0]; if (ph && ph.url) URL.revokeObjectURL(ph.url); S.msg = null; renderStep(); });
     body.querySelectorAll(".tile.filled canvas, [data-crop]").forEach(c => c.onclick = () => { const i = +(c.dataset.crop ?? c.closest(".tile").dataset.i); if (S.photos[i].img && !S.photos[i].useTpl) openEditor(i); });
@@ -829,14 +833,16 @@ function drawInTpl(ph, c, o) {
   const bx = w.x * W, by = w.y * H, bw = w.w * W, bh = w.h * H, iw = ph.img.naturalWidth, ih = ph.img.naturalHeight;
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-  // soft blurred fill behind, so the whole photo can fit without empty space
-  const kc = Math.max(bw / iw, bh / ih), sm = document.createElement("canvas"); sm.width = 24; sm.height = Math.max(1, Math.round(24 * bh / bw));
-  sm.getContext("2d").drawImage(ph.img, (sm.width - iw * kc * sm.width / bw) / 2, (sm.height - ih * kc * sm.height / bh) / 2, iw * kc * sm.width / bw, ih * kc * sm.height / bh);
-  ctx.drawImage(sm, bx - bw * .05, by - bh * .05, bw * 1.1, bh * 1.1);
-  // the whole photo, fitted inside the window
-  const k = Math.min(bw / iw, bh / ih) * 1.04, dw = iw * k, dh = ih * k;
-  ctx.drawImage(ph.img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+  const k = Math.max(bw / iw, bh / ih), dw = iw * k, dh = ih * k;
+  ctx.drawImage(ph.img, bx + (bw - dw) / 2, by + (bh - dh) * 0.4, dw, dh);
   ctx.drawImage(o, 0, 0, W, H);
+  const tb = tpl().text, txt = S.textOn ? S.text.trim() : "";
+  if (tb && txt) {
+    let fs = tb.size * H; ctx.font = `${fs}px ${tb.font}`;
+    const mw = tb.maxW * W; while (ctx.measureText(txt).width > mw && fs > 10) { fs *= 0.92; ctx.font = `${fs}px ${tb.font}`; }
+    ctx.fillStyle = tb.color; ctx.textBaseline = "alphabetic"; ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = fs * 0.08;
+    ctx.fillText(txt, tb.x * W, tb.y * H); ctx.shadowBlur = 0;
+  }
 }
 function drawCrop(ph, c, force) {
   { const o = (force !== undefined ? force : ph.useTpl) ? tplOn() : null; if (o) return drawInTpl(ph, c, o); }
