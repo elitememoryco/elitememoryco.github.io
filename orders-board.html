@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EliteMemory.Co · December orders</title>
+<style>
+:root{--bur:#560b25;--cream:#f3ece2;--ink:#2a1a1e;--muted:#8a7478;--line:#e2d6c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--bur);color:var(--cream);padding:26px 22px 22px}
+.brand{font-family:Georgia,serif;letter-spacing:.32em;font-size:15px}
+.brand small{display:block;letter-spacing:.28em;font-size:8.5px;margin-top:6px;opacity:.8;font-family:"Helvetica Neue",Arial,sans-serif}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:30px;margin:22px 0 4px}
+.date{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 18px 6px}
+.stat{background:#fff;border:1px solid var(--line);padding:12px 14px}
+.stat b{display:block;font-family:Georgia,serif;font-weight:normal;font-size:28px;color:var(--bur)}
+.stat span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.prog{padding:10px 18px 4px}
+.bar{height:6px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--bur)}
+.prog p{margin:7px 0 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+ul{list-style:none;margin:10px 0 0;padding:0 18px 24px}
+li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:7px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--cream);color:var(--bur);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:15px;flex:0 0 auto}
+.nm{flex:1}
+.nm b{display:block;font-size:14px;font-weight:600}
+.nm small{font-size:11.5px;color:var(--muted)}
+.tag.done{background:var(--bur);color:#fff}
+h2{font-family:Georgia,serif;font-weight:normal;font-size:20px;margin:18px 18px 0;color:var(--bur)}
+h2 small{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.tag{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--bur);color:var(--bur);padding:5px 8px;white-space:nowrap}
+footer{margin-top:auto;text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:6px 0 26px}
+</style></head><body><div class="wrap">
+<header>
+  <div class="brand">ELITEMEMORY.CO<small>Custom photo magnets</small></div>
+  <h1>Orders to prepare</h1>
+  <div class="date" id="d"></div>
+</header>
+<div class="stats">
+  <div class="stat"><b>19</b><span>Orders to make</span></div>
+  <div class="stat"><b>9</b><span>Shipped in December</span></div>
+</div>
+<div class="prog"><div class="bar"><i></i></div><p>0 of 19 ready · Let's get pressing</p></div>
+<ul id="list"></ul>
+<h2>Shipped in December<small>9 orders · 19 magnets</small></h2>
+<ul id="shipped"></ul>
+<footer>Made with care · @elitememory.co</footer>
+</div>
+<script>
+const names=["Sophie","Amélie","Jasmine","Olivia","Gabriel","Maya","Léa","Noah","Chloé","Aaliyah","Emma","Isabelle","Priya","Mathis","Zara","Camille","Ethan","Nadia","Rosalie"];
+document.getElementById("d").textContent=new Date().toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric"});
+document.getElementById("list").innerHTML=names.map(n=>`<li><span class="av">${n[0]}</span><span class="nm"><b>${n}</b><small>1 custom photo magnet</small></span><span class="tag">To make</span></li>`).join("");
+const shipped=[["Vanessa","8 custom photo magnets + clear acrylic magnet"],["Karine","4 custom photo magnets"],["Julia","1 custom photo magnet"],["Mélodie","1 custom photo magnet"],["Sarah","1 custom photo magnet"],["Thomas","1 custom photo magnet"],["Anaïs","1 custom photo magnet"],["Leila","1 custom photo magnet"],["Florence","1 custom photo magnet"]];
+document.getElementById("shipped").innerHTML=shipped.map(([n,d])=>`<li><span class="av">${n[0]}</span><span class="nm"><b>${n}</b><small>${d}</small></span><span class="tag done">Shipped</span></li>`).join("");
+</script>
+</body></html>
