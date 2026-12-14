@@ -10,6 +10,8 @@
  * And for each "my magnets arrived" form on /received.html:
  *   - adds a row to the "Reviews" tab of the same Sheet (photo saved in Drive > EliteMemory.Co Orders > Reviews)
  *   - emails you the review
+ * And for each page view (visits.js on the website):
+ *   - adds an anonymous row to the "Visits" tab (page, where they came from, phone/computer)
  *
  * Setup (once):
  *   1. Run the function "setup" (choose it at the top, press Run, allow access).
@@ -72,6 +74,7 @@ function doPost(e) {
     if (d.action === 'photo') return out(addPhoto(d));
     if (d.action === 'finish') return out(finishOrder(d));
     if (d.action === 'review') return out(saveReview(d));
+    if (d.action === 'visit') return out(logVisit(d));
     throw new Error('Unknown action');
   } catch (err) {
     return out({ ok: false, error: String(err && err.message || err), code: err && err.code });
@@ -333,6 +336,29 @@ function reviewsFolder_() {
   const f = DriveApp.getFolderById(props.getProperty('FOLDER_ID')).createFolder('Reviews');
   props.setProperty('REVIEWS_FOLDER_ID', f.getId());
   return f;
+}
+
+/* ---------------- Visitor counter (visits.js) ---------------- */
+
+const VISIT_HEADERS = ['Date', 'Page', 'Came from', 'Visitor', 'Device', 'First visit'];
+
+function logVisit(d) {
+  const sh = visitsSheet_();
+  sh.appendRow([new Date(), clean_(d.page).slice(0, 60) || '/', clean_(d.source).slice(0, 40),
+    clean_(d.vid).slice(0, 12), d.mobile ? 'Phone' : 'Computer', d.isNew ? 'Yes' : 'No']);
+  return { ok: true };
+}
+
+function visitsSheet_() {
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+  let sh = ss.getSheetByName('Visits');
+  if (!sh) {
+    sh = ss.insertSheet('Visits', ss.getSheets().length);
+    sh.appendRow(VISIT_HEADERS);
+    sh.getRange(1, 1, 1, VISIT_HEADERS.length).setFontWeight('bold').setBackground('#710014').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+  }
+  return sh;
 }
 
 function order_(d) {
