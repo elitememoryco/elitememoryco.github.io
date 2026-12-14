@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your magnets arrived · ELITEMEMORY.CO 🤎</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<style>
+:root{
+  --burgundy:#710014; --burgundy-dk:#560010; --beige:#d8d2c9; --paper:#f2f0ec; --card:#f7f6f3;
+  --line:#d9d3ca; --ink:#161616; --muted:#5f5a57; --ok:#2f6b46; --err:#a51d24;
+  --font:"Archivo Variable","Archivo","Helvetica Neue",Arial,sans-serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.33 0 0 0 0 0.3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper) var(--noise);font-size:13.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.wide{font-stretch:118%;letter-spacing:-.01em;font-weight:500;text-transform:uppercase;line-height:.98}
+.promo{background:var(--burgundy);color:#fff;text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px}
+header.top{background:rgba(242,240,236,.94);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1100px}
+.logo{font-stretch:118%;font-weight:600;font-size:15px;letter-spacing:.02em;text-decoration:none;text-transform:uppercase}
+.lang{display:flex;border:1px solid var(--ink)}
+.lang button{background:none;border:0;color:var(--ink);font-size:10.5px;font-weight:600;padding:5px 8px;letter-spacing:.1em}
+.lang button.on{background:var(--ink);color:#fff}
+
+.hero{text-align:center;padding:46px 0 26px}
+.kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--burgundy);font-weight:600}
+.hero h1{font-size:clamp(26px,7vw,40px);margin:16px 0 14px}
+.hero h1 em{font-style:normal;color:var(--burgundy)}
+.hero p{font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.9;color:var(--muted);margin:0 auto;max-width:420px}
+.unlock{display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:1px dashed var(--burgundy);color:var(--burgundy);padding:8px 14px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:rgba(113,0,20,.04)}
+
+.card{background:var(--card) var(--noise);border:1px solid var(--line);outline:1px solid rgba(255,255,255,.9);outline-offset:-8px;padding:26px 22px;margin-bottom:40px}
+.f{margin-bottom:18px}
+.f label,.lbl{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+.f .opt-tag{font-weight:400;color:var(--muted);letter-spacing:.1em}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #cfc7bc;border-radius:0;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.f textarea{min-height:110px;resize:vertical}
+.f select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23161616' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--burgundy);box-shadow:0 0 0 1px var(--burgundy)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+.divider{border:0;border-top:1px solid var(--line);margin:24px 0 20px}
+.stars{display:flex;gap:6px}
+.stars button{background:none;border:0;padding:2px;line-height:0}
+.stars svg{width:34px;height:34px;fill:none;stroke:var(--burgundy);stroke-width:1.4;transition:fill .12s}
+.stars button.on svg{fill:var(--burgundy)}
+.f .drop{display:flex;margin:0;align-items:center;gap:14px;border:1px dashed #c7bfb4;background:#fff;padding:16px;cursor:pointer}
+.drop .ic{width:42px;height:42px;border-radius:50%;background:rgba(113,0,20,.07);display:grid;place-items:center;flex:none}
+.drop .ic svg{width:20px;height:20px;stroke:var(--burgundy)}
+.drop b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.drop>span:last-of-type>span{display:block;font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+.consent{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:14px;cursor:pointer;font-size:13px}
+.consent input{accent-color:var(--burgundy);width:18px;height:18px;margin:2px 0 0;flex:none}
+.consent small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--burgundy);border-radius:2px;padding:15px 24px;font-weight:600;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:var(--burgundy);color:#fff;margin-top:22px}
+.btn:hover{background:var(--burgundy-dk)}
+.btn-ghost{background:transparent;color:var(--burgundy);margin-top:10px}
+.btn-ghost:hover{background:rgba(113,0,20,.06)}
+.fine{text-align:center;font-size:11px;color:var(--muted);margin-top:14px}
+
+/* thank-you */
+#done{text-align:center}
+.check{width:66px;height:66px;border-radius:50%;background:var(--burgundy);margin:4px auto 22px;position:relative}
+.check::after{content:"";position:absolute;left:23px;top:18px;width:17px;height:29px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(45deg)}
+#done h2{font-size:clamp(22px,6vw,30px);margin:0 0 12px}
+#done p{color:var(--muted);margin:0 auto 22px;max-width:380px}
+.code{background:var(--beige) var(--noise);border:1px solid var(--line);padding:22px 16px;margin:0 0 6px}
+.code .lbl{color:var(--muted);margin-bottom:8px}
+.code .val{font-stretch:125%;font-weight:600;font-size:30px;letter-spacing:.06em;color:var(--burgundy)}
+.code .sub{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.copy{background:none;border:1px solid var(--burgundy);color:var(--burgundy);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:8px 14px;margin-top:14px}
+
+footer{background:var(--burgundy);color:#fff;padding:44px 0 30px;text-align:center}
+footer .logo{font-size:20px}
+footer .tagline{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin:8px 0 22px}
+footer .links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:12px;margin-bottom:20px}
+footer .links a{display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+footer svg{width:16px;height:16px}
+footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
+
+.f.bad input{border-color:var(--err)}
+.err{color:var(--err);font-size:12px;text-align:center;margin-top:12px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.drop img{width:42px;height:42px;object-fit:cover;flex:none}
+</style>
+</head>
+<body>
+
+<div class="promo" data-i18n="promo">Free shipping on 8 &amp; 12 magnet packs</div>
+<header class="top">
+  <div class="wrap">
+    <a href="https://elitememoryco.github.io/" class="logo">EliteMemory.Co</a>
+    <div class="lang"><button class="on" data-l="en">EN</button><button data-l="fr">FR</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="form">
+    <section class="hero">
+      <div class="kicker" data-i18n="kicker">A little love from us 🤎</div>
+      <h1 class="wide" data-i18n-html="h1">Your magnets <em>arrived!</em></h1>
+      <p data-i18n="sub">Let us know they made it safely and tell us what you think.</p>
+      <div class="unlock">🎁 <span data-i18n="unlock">Unlock 10% off your first order</span></div>
+    </section>
+
+    <div class="card">
+      <div class="row">
+        <div class="f" id="fName"><label for="name" data-i18n="name">Your name</label><input id="name" autocomplete="name" placeholder="Sarah Tremblay"></div>
+        <div class="f"><label data-i18n="ig">Instagram <span class="opt-tag">(optional)</span></label><input id="ig" autocapitalize="off" placeholder="@yourhandle"></div>
+      </div>
+      <div class="f">
+        <label data-i18n="from">Your magnets were…</label>
+        <select id="from">
+          <option value="Gift from @klicksbykalaijah" data-i18n="o1">A gift from @klicksbykalaijah 📸</option>
+          <option value="Own order" data-i18n="o2">My own order from EliteMemory.Co</option>
+          <option value="Gift from someone else" data-i18n="o3">A gift from someone else</option>
+        </select>
+      </div>
+
+      <hr class="divider">
+
+      <div class="f">
+        <span class="lbl" data-i18n="rate">How do you love them?</span>
+        <div class="stars" id="stars"></div>
+      </div>
+      <div class="f">
+        <label data-i18n="review">Your review <span class="opt-tag">(optional)</span></label>
+        <textarea id="review" maxlength="2000" data-i18n-ph="ph" placeholder="They look amazing on our fridge…"></textarea>
+      </div>
+      <div class="f">
+        <span class="lbl" data-i18n="photo">Show them off <span class="opt-tag">(optional)</span></span>
+        <label class="drop">
+          <span class="ic" id="thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <span><b data-i18n="ph1">Add a photo</b><span data-i18n="ph2">Your magnets on the fridge, in the hand…</span></span>
+          <input type="file" id="photo" accept="image/*" hidden>
+        </label>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent">
+        <span><span data-i18n="c1">You can share my photos and review on EliteMemory.Co's social media.</span>
+        <small data-i18n="c2">Totally optional. Your discount code is yours either way.</small></span>
+      </label>
+
+      <button class="btn" id="send" data-i18n="send">Confirm &amp; get my code</button>
+      <div class="err" id="err" hidden></div>
+      <div class="fine" data-i18n="fine">Takes 30 seconds 🤎</div>
+    </div>
+  </div>
+
+  <div id="done" hidden>
+    <section class="hero" style="padding-bottom:8px">
+      <div class="check"></div>
+      <h2 class="wide" data-i18n="t1">Thank you!</h2>
+      <p data-i18n="t2">We're so happy your magnets made it home. Here's a little thank-you for your first order:</p>
+    </section>
+    <div class="card" style="padding:22px">
+      <div class="code">
+        <div class="lbl" data-i18n="code">Your code</div>
+        <div class="val">MEMORIES10</div>
+        <div class="sub" data-i18n="csub">10% off your first order</div>
+        <button class="copy" id="copy" data-i18n="copy">Copy code</button>
+      </div>
+      <a class="btn" href="https://elitememoryco.github.io/" data-i18n="shop">Order your own magnets</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/elitememory.co" data-i18n="follow">Follow @elitememory.co</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">EliteMemory.Co</div>
+    <div class="tagline" data-i18n="tag">Custom photo magnets</div>
+    <div class="links">
+      <a href="https://www.instagram.com/elitememory.co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>elitememory.co</a>
+      <a href="mailto:hello.elitememory@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>hello.elitememory@gmail.com</a>
+    </div>
+    <small>© 2026 EliteMemory.Co</small>
+  </div>
+</footer>
+
+
+<script>
+const T={
+ en:{promo:"Free shipping on 8 & 12 magnet packs",kicker:"A little love from us 🤎",h1:"Your magnets <em>arrived!</em>",sub:"Let us know they made it safely and tell us what you think.",unlock:"Unlock 10% off your first order",name:"Your name",ig:'Instagram <span class="opt-tag">(optional)</span>',from:"Your magnets were…",o1:"A gift from @klicksbykalaijah 📸",o2:"My own order from EliteMemory.Co",o3:"A gift from someone else",rate:"How do you love them?",review:'Your review <span class="opt-tag">(optional)</span>',ph:"They look amazing on our fridge…",photo:'Show them off <span class="opt-tag">(optional)</span>',ph1:"Add a photo",ph2:"Your magnets on the fridge, in the hand…",c1:"You can share my photos and review on EliteMemory.Co's social media.",c2:"Totally optional. Your discount code is yours either way.",send:"Confirm & get my code",fine:"Takes 30 seconds 🤎",t1:"Thank you!",t2:"We're so happy your magnets made it home. Here's a little thank-you for your first order:",code:"Your code",csub:"10% off your first order",copy:"Copy code",shop:"Order your own magnets",follow:"Follow @elitememory.co",tag:"Custom photo magnets"},
+ fr:{promo:"Livraison gratuite sur les forfaits de 8 et 12 aimants",kicker:"Un petit mot d'amour 🤎",h1:"Vos aimants sont <em>arrivés!</em>",sub:"Confirmez-nous qu'ils sont bien arrivés et dites-nous ce que vous en pensez.",unlock:"Obtenez 10 % sur votre première commande",name:"Votre nom",ig:'Instagram <span class="opt-tag">(facultatif)</span>',from:"Vos aimants étaient…",o1:"Un cadeau de @klicksbykalaijah 📸",o2:"Ma propre commande EliteMemory.Co",o3:"Un cadeau de quelqu'un d'autre",rate:"Vous les aimez comment?",review:'Votre avis <span class="opt-tag">(facultatif)</span>',ph:"Ils sont magnifiques sur notre frigo…",photo:'Montrez-les-nous <span class="opt-tag">(facultatif)</span>',ph1:"Ajouter une photo",ph2:"Vos aimants sur le frigo, dans la main…",c1:"Vous pouvez partager mes photos et mon avis sur les réseaux sociaux d'EliteMemory.Co.",c2:"Entièrement facultatif. Votre code rabais est à vous dans tous les cas.",send:"Confirmer et obtenir mon code",fine:"Ça prend 30 secondes 🤎",t1:"Merci!",t2:"Nous sommes ravis que vos aimants soient bien arrivés. Voici un petit merci pour votre première commande :",code:"Votre code",csub:"10 % sur votre première commande",copy:"Copier le code",shop:"Commander vos aimants",follow:"Suivre @elitememory.co",tag:"Aimants photo personnalisés"}
+};
+function setLang(l){document.documentElement.lang=l;
+ document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+ document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[l][e.dataset.i18n];if(v==null)return;e.tagName==="OPTION"||!/</.test(v)?e.textContent=v:e.innerHTML=v});
+ document.querySelectorAll("[data-i18n-html]").forEach(e=>e.innerHTML=T[l][e.dataset.i18nHtml]);
+ document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=T[l][e.dataset.i18nPh]);}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+const star='<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z" stroke-linejoin="round"/></svg>';
+const S=document.getElementById("stars");
+for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.innerHTML=star;b.setAttribute("aria-label",i+" stars");b.onclick=()=>[...S.children].forEach((c,j)=>c.classList.toggle("on",j<i));S.appendChild(b)}
+[...S.children].forEach((c,j)=>c.classList.toggle("on",j<5));
+
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyuCLBevc5W6Sylb74DdRyS99O0gO_aZPWgaiMj0r6Gr2GUShtwVVL2CaPf56TqconOYg/exec";
+const E={en:{need:"Please enter your name.",fail:"Something went wrong. Please try again, or DM us @elitememory.co.",sending:"Sending…",copied:"Copied ✓"},
+ fr:{need:"Veuillez entrer votre nom.",fail:"Une erreur s'est produite. Réessayez, ou écrivez-nous @elitememory.co.",sending:"Envoi…",copied:"Copié ✓"}};
+const L=()=>document.documentElement.lang==="fr"?"fr":"en";
+const $=id=>document.getElementById(id);
+let photoData="";
+$("photo").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{
+  const m=1600,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  photoData=c.toDataURL("image/jpeg",.85);$("thumb").innerHTML='<img src="'+photoData+'" alt="">';URL.revokeObjectURL(img.src)};
+  img.src=URL.createObjectURL(f)};
+function show(){$("form").hidden=true;$("done").hidden=false;window.scrollTo(0,0)}
+$("send").onclick=async()=>{
+  const name=$("name").value.trim(),err=$("err");err.hidden=true;$("fName").classList.toggle("bad",!name);
+  if(!name){err.textContent=E[L()].need;err.hidden=false;$("name").focus();return}
+  const btn=$("send"),label=btn.textContent;btn.disabled=true;btn.textContent=E[L()].sending;
+  const data={action:"review",name,ig:$("ig").value.trim(),from:$("from").value,stars:[...S.children].filter(c=>c.classList.contains("on")).length,
+    review:$("review").value.trim(),photo:photoData,consent:$("consent").checked?"yes":"no",lang:L()};
+  for(let i=0;i<3;i++){try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(data)});const j=await r.json();if(!j.ok)throw new Error(j.error);show();return}
+    catch(e){if(i===2){err.textContent=E[L()].fail;err.hidden=false;btn.disabled=false;btn.textContent=label}else await new Promise(r=>setTimeout(r,1200*(i+1)))}}
+};
+$("copy").onclick=e=>{try{navigator.clipboard.writeText("MEMORIES10")}catch(_){}e.target.textContent=E[L()].copied};
+if(/^fr/i.test(navigator.language||""))setLang("fr");
+</script>
+</body>
+</html>

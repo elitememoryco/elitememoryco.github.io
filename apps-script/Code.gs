@@ -7,6 +7,9 @@
  *   - adds a row to the "EliteMemory.Co Orders" Google Sheet
  *   - emails you the order details with a link to the photos
  *   - emails the customer a confirmation (in English or French)
+ * And for each "my magnets arrived" form on /received.html:
+ *   - adds a row to the "Reviews" tab of the same Sheet (photo saved in Drive > EliteMemory.Co Orders > Reviews)
+ *   - emails you the review
  *
  * Setup (once):
  *   1. Run the function "setup" (choose it at the top, press Run, allow access).
@@ -28,7 +31,7 @@ const PACKAGES = {
   p8:  { count: 8,  price: 4495, shipping: 0,   perk: true  },
   p12: { count: 12, price: 6495, shipping: 0,   perk: true  },
 };
-const CODES = { THANKYOU10: 0.10 };   // one use per email address
+const CODES = { THANKYOU10: 0.10, MEMORIES10: 0.10 };   // one use per customer (MEMORIES10 = card in gift/collab packages)
 
 const HEADERS = ['Date', 'Order', 'Status', 'Name', 'Email', 'Phone', 'Address', 'City', 'Province', 'Postal code',
   'Package', 'Photos', 'Magnets', 'Discount code', 'Discount', 'Shipping', 'Total', 'Photos folder', 'Language', 'Share on social'];
@@ -68,6 +71,7 @@ function doPost(e) {
     if (d.action === 'create') return out(createOrder(d));
     if (d.action === 'photo') return out(addPhoto(d));
     if (d.action === 'finish') return out(finishOrder(d));
+    if (d.action === 'review') return out(saveReview(d));
     throw new Error('Unknown action');
   } catch (err) {
     return out({ ok: false, error: String(err && err.message || err), code: err && err.code });
@@ -262,6 +266,74 @@ function confirmCustomer_(id, o) {
 }
 
 /* ------------------------------------------------------------------ */
+
+/* ---------------- "My magnets arrived" + review (received.html) ---------------- */
+
+const REVIEW_HEADERS = ['Date', 'Name', 'Instagram', 'Magnets were', 'Stars', 'Review', 'Photo', 'OK to share on social', 'Language'];
+
+function saveReview(d) {
+  const name = clean_(d.name);
+  if (!name) throw new Error('Missing name');
+  const stars = Math.max(1, Math.min(5, parseInt(d.stars, 10) || 5));
+  const review = String(d.review || '').replace(/[<>]/g, '').trim().slice(0, 2000);
+  const igRaw = clean_(d.ig).replace(/^@+/, '');
+  const ig = igRaw ? '@' + igRaw : '';
+  const from = clean_(d.from);
+  const consent = d.consent === 'yes';
+
+  let photoUrl = '';
+  if (d.photo && /^data:image\/(jpeg|png|webp);base64,/.test(d.photo)) {
+    const b64 = d.photo.split(',')[1];
+    if (b64.length > 12000000) throw new Error('Photo too large');
+    const blob = Utilities.newBlob(Utilities.base64Decode(b64), 'image/jpeg',
+      Utilities.formatDate(new Date(), 'America/Toronto', 'yyMMdd-HHmm') + ' - ' + name + '.jpg');
+    photoUrl = reviewsFolder_().createFile(blob).getUrl();
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    reviewsSheet_().appendRow([new Date(), name, ig, from, stars, review, photoUrl, consent ? 'Yes' : 'No', d.lang === 'fr' ? 'FR' : 'EN']);
+  } finally { lock.releaseLock(); }
+
+  try {
+    const starTxt = '★★★★★'.slice(0, stars) + '☆☆☆☆☆'.slice(0, 5 - stars);
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    MailApp.sendEmail({
+      to: OWNER_EMAIL,
+      subject: '🤎 Magnets received: ' + name + ' ' + starTxt,
+      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#161616">' +
+        '<p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#710014;font-weight:bold">Magnets received ✓</p>' +
+        '<p><b>' + esc(name) + '</b>' + (ig ? ' · ' + esc(ig) : '') + '<br>' + esc(from) + '</p>' +
+        '<p style="font-size:20px;color:#710014">' + starTxt + '</p>' +
+        (review ? '<p style="background:#f2f0ec;padding:12px 14px">' + esc(review).replace(/\n/g, '<br>') + '</p>' : '') +
+        (photoUrl ? '<p><a href="' + photoUrl + '">See their photo</a></p>' : '') +
+        '<p>OK to share on social: <b>' + (consent ? 'Yes' : 'No') + '</b></p></div>'
+    });
+  } catch (e) { /* the review is saved even if the email fails */ }
+  return { ok: true };
+}
+
+function reviewsSheet_() {
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+  let sh = ss.getSheetByName('Reviews');
+  if (!sh) {
+    sh = ss.insertSheet('Reviews', ss.getSheets().length);   // added at the end so Orders stays the first tab
+    sh.appendRow(REVIEW_HEADERS);
+    sh.getRange(1, 1, 1, REVIEW_HEADERS.length).setFontWeight('bold').setBackground('#710014').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function reviewsFolder_() {
+  const props = PropertiesService.getScriptProperties();
+  let id = props.getProperty('REVIEWS_FOLDER_ID');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const f = DriveApp.getFolderById(props.getProperty('FOLDER_ID')).createFolder('Reviews');
+  props.setProperty('REVIEWS_FOLDER_ID', f.getId());
+  return f;
+}
 
 function order_(d) {
   const raw = PropertiesService.getScriptProperties().getProperty('ORDER_' + d.orderId);
