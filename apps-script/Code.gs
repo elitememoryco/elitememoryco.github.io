@@ -9,7 +9,8 @@
  *   - emails the customer a confirmation (in English or French)
  * And for each "my magnets arrived" form on /received.html:
  *   - adds a row to the "Reviews" tab of the same Sheet (photo saved in Drive > EliteMemory.Co Orders > Reviews)
- *   - emails you the review
+ *   - emails you the review, with a button to show it on the website or keep it private
+ *     (the website only shows reviews you approved, from people who agreed)
  * And for each page view (visits.js on the website):
  *   - adds an anonymous row to the "Visits" tab (page, where they came from, phone/computer)
  *
@@ -62,7 +63,9 @@ function setup() {
   Logger.log('Orders sheet: ' + SpreadsheetApp.openById(sheetId).getUrl());
 }
 
-function doGet() {
+function doGet(e) {
+  const q = (e && e.parameter) || {};
+  if (q.review) return reviewPage_(q.review, q.key);
   return out({ ok: true, service: BUSINESS + ' orders' });
 }
 
@@ -74,6 +77,8 @@ function doPost(e) {
     if (d.action === 'photo') return out(addPhoto(d));
     if (d.action === 'finish') return out(finishOrder(d));
     if (d.action === 'review') return out(saveReview(d));
+    if (d.action === 'reviews') return out(listReviews_());
+    if (d.action === 'reviewPhoto') return out(reviewPhoto_(d));
     if (d.action === 'visit') return out(logVisit(d));
     throw new Error('Unknown action');
   } catch (err) {
@@ -272,7 +277,8 @@ function confirmCustomer_(id, o) {
 
 /* ---------------- "My magnets arrived" + review (received.html) ---------------- */
 
-const REVIEW_HEADERS = ['Date', 'Name', 'Instagram', 'Magnets were', 'Stars', 'Review', 'Photo', 'OK to share on social', 'Language'];
+const REVIEW_HEADERS = ['Date', 'Name', 'Instagram', 'Magnets were', 'Stars', 'Review', 'Photo', 'OK to share', 'Language', 'Website', 'ID', 'Key'];
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyuCLBevc5W6Sylb74DdRyS99O0gO_aZPWgaiMj0r6Gr2GUShtwVVL2CaPf56TqconOYg/exec';
 
 function saveReview(d) {
   const name = clean_(d.name);
@@ -283,6 +289,8 @@ function saveReview(d) {
   const ig = igRaw ? '@' + igRaw : '';
   const from = clean_(d.from);
   const consent = d.consent === 'yes';
+  const web = consent && d.web === 'yes';   // agreed to the website too (form wording since Dec 15, 2026)
+  const id = 'R' + Utilities.getUuid().replace(/-/g, '').slice(0, 10), key = Utilities.getUuid();
 
   let photoUrl = '';
   if (d.photo && /^data:image\/(jpeg|png|webp);base64,/.test(d.photo)) {
@@ -296,7 +304,8 @@ function saveReview(d) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    reviewsSheet_().appendRow([new Date(), name, ig, from, stars, review, photoUrl, consent ? 'Yes' : 'No', d.lang === 'fr' ? 'FR' : 'EN']);
+    reviewsSheet_().appendRow([new Date(), name, ig, from, stars, review, photoUrl, consent ? 'Yes' : 'No', d.lang === 'fr' ? 'FR' : 'EN',
+      web ? 'Waiting' : 'Private', id, key]);
   } finally { lock.releaseLock(); }
 
   try {
@@ -311,7 +320,8 @@ function saveReview(d) {
         '<p style="font-size:20px;color:#710014">' + starTxt + '</p>' +
         (review ? '<p style="background:#f2f0ec;padding:12px 14px">' + esc(review).replace(/\n/g, '<br>') + '</p>' : '') +
         (photoUrl ? '<p><a href="' + photoUrl + '">See their photo</a></p>' : '') +
-        '<p>OK to share on social: <b>' + (consent ? 'Yes' : 'No') + '</b></p></div>'
+        '<p>OK to share on your website and social media: <b>' + (web ? 'Yes' : consent ? 'Social media only' : 'No, keep private') + '</b></p>' +
+        (web ? '<p style="margin:22px 0"><a href="' + SCRIPT_URL + '?review=' + id + '&key=' + key + '" style="background:#710014;color:#ffffff;text-decoration:none;padding:14px 24px;font-size:12px;letter-spacing:2px;font-weight:bold;display:inline-block">CHOOSE: SHOW ON WEBSITE OR NOT</a></p>' : '') + '</div>'
     });
   } catch (e) { /* the review is saved even if the email fails */ }
   return { ok: true };
@@ -326,7 +336,67 @@ function reviewsSheet_() {
     sh.getRange(1, 1, 1, REVIEW_HEADERS.length).setFontWeight('bold').setBackground('#710014').setFontColor('#ffffff');
     sh.setFrozenRows(1);
   }
+  if (sh.getRange(1, 10).getValue() !== 'Website') {   // sheet made before website reviews existed
+    sh.getRange(1, 1, 1, REVIEW_HEADERS.length).setValues([REVIEW_HEADERS]).setFontWeight('bold').setBackground('#710014').setFontColor('#ffffff');
+  }
   return sh;
+}
+
+// Website column: Waiting, Approved, Approved no photo, Hidden, or Private (the customer did not agree)
+function publicName_(n) {
+  const w = String(n || '').trim().split(/\s+/);
+  return w.length > 1 ? w[0] + ' ' + w[w.length - 1].charAt(0).toUpperCase() + '.' : w[0];
+}
+function reviewRow_(id) {
+  if (!/^R[0-9a-f]{10}$/.test(String(id))) return null;
+  const sh = reviewsSheet_(), v = sh.getDataRange().getValues();
+  for (let r = 1; r < v.length; r++) if (v[r][10] === id) return { sh: sh, row: r + 1, v: v[r] };
+  return null;
+}
+function listReviews_() {
+  const v = reviewsSheet_().getDataRange().getValues(), list = [];
+  for (let r = v.length - 1; r > 0 && list.length < 60; r--) {
+    const x = v[r], st = String(x[9]);
+    if (st.indexOf('Approved') !== 0 || x[7] !== 'Yes' || !x[10]) continue;
+    list.push({ id: x[10], name: publicName_(x[1]), stars: x[4], text: String(x[5]), photo: st === 'Approved' && !!x[6], gift: String(x[3]) !== 'Own order', lang: x[8] === 'FR' ? 'fr' : 'en' });
+  }
+  return { ok: true, reviews: list };
+}
+function photoData_(url) {
+  const m = String(url).match(/[-\w]{25,}/);
+  if (!m) throw new Error('No photo');
+  const b = DriveApp.getFileById(m[0]).getBlob();
+  return 'data:image/jpeg;base64,' + Utilities.base64Encode(b.getBytes());
+}
+function reviewPhoto_(d) {
+  const x = reviewRow_(d.id);
+  if (!x || x.v[9] !== 'Approved' || x.v[7] !== 'Yes' || !x.v[6]) throw new Error('No photo');
+  return { ok: true, data: photoData_(x.v[6]) };
+}
+
+// Page opened from the review email: nothing changes until a button is pressed
+function reviewPage_(id, key) {
+  const x = reviewRow_(id), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const wrap = h => HtmlService.createHtmlOutput('<style>body{font:16px/1.6 Arial,sans-serif;background:#f2f0ec;color:#161616;margin:0;padding:24px 20px}main{max-width:440px;margin:auto}h1{font-size:20px;color:#710014}img{width:100%;border:8px solid #fff;box-sizing:border-box}button{display:block;width:100%;padding:15px;margin:10px 0;border:1.5px solid #710014;background:none;color:#710014;font:bold 15px Arial}button.p{background:#710014;color:#fff}button:disabled{opacity:.5}.s{color:#710014;font-size:22px}</style><main>' + h + '</main>')
+    .setTitle('EliteMemory.Co review').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  if (!x || !key || x.v[11] !== key) return wrap('<h1>This review link is not valid.</h1>');
+  let pic = '';
+  if (x.v[6]) { try { pic = '<img alt="Customer photo" src="' + photoData_(x.v[6]) + '">'; } catch (e) {} }
+  const n = Number(x.v[4]);
+  return wrap('<h1>Show this review on your website?</h1><p class="s">' + '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n) + '</p><p>' + esc(x.v[5] || '(no words, only stars)') + '</p>' + pic +
+    '<p><b>Name on the website:</b> ' + esc(publicName_(x.v[1])) + '<br><b>Right now:</b> <span id="st">' + esc(x.v[9]) + '</span></p>' +
+    (pic ? '<button class="p" data-c="Approved">Show with photo</button><button data-c="Approved no photo">Show without photo</button>' : '<button class="p" data-c="Approved">Show on website</button>') +
+    '<button data-c="Hidden">Do not show</button><p id="m" role="status"></p>' +
+    '<script>var b=document.querySelectorAll("button"),m=document.getElementById("m");b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.disabled=true});m.textContent="Saving...";' +
+    'google.script.run.withSuccessHandler(function(s){document.getElementById("st").textContent=s;m.textContent=s==="Hidden"?"Done. It will not show.":"Done! It is on your website now.";b.forEach(function(y){y.disabled=false})})' +
+    '.withFailureHandler(function(){m.textContent="That did not save. Please try again.";b.forEach(function(y){y.disabled=false})}).decideReview("' + id + '","' + x.v[11] + '",x.dataset.c)}})<\/script>');
+}
+function decideReview(id, key, choice) {
+  if (['Approved', 'Approved no photo', 'Hidden'].indexOf(choice) < 0) throw new Error('Unknown choice');
+  const x = reviewRow_(id);
+  if (!x || !key || x.v[11] !== key || x.v[7] !== 'Yes' || x.v[9] === 'Private') throw new Error('Not allowed');
+  x.sh.getRange(x.row, 10).setValue(choice);
+  return choice;
 }
 
 function reviewsFolder_() {

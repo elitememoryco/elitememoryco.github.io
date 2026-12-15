@@ -1,0 +1,13 @@
+/* Customer reviews: used by index.html and reviews.html */
+:root{--read:"DM Sans Variable","DM Sans","Helvetica Neue",Arial,sans-serif}
+.rv{background:var(--card) var(--noise);border:1px solid var(--line);outline:1px solid #ffffffe6;outline-offset:-8px;padding:24px 22px 22px;display:flex;flex-direction:column;margin:0}
+.st{display:flex;gap:3px;margin-bottom:12px}.st svg{width:19px;height:19px;fill:none;stroke:var(--burgundy);stroke-width:1.5}.st .f{fill:var(--burgundy)}
+.rv blockquote,.rv footer,.empty p{font-family:var(--read)}.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.rv blockquote{margin:0 0 18px;font-size:13.5px;line-height:1.65;flex:1;overflow-wrap:anywhere}
+.ph{background:#fff;padding:8px;margin:0 0 18px;box-shadow:0 8px 22px #140a0a1c}.ph div{aspect-ratio:1/.82;background:var(--beige) var(--noise)}.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.rv footer{all:unset;font-family:var(--read);background:none;display:block;border-top:1px solid var(--line);padding-top:13px;font-size:12.5px;color:var(--muted)}.rv footer b{display:block;color:var(--ink);font-size:13.5px;font-weight:500}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 20px;margin:0 -22px;scroll-padding:0 22px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row .rv{flex:0 0 min(82%,330px);scroll-snap-align:start}
+.ar{display:flex;justify-content:center;gap:10px;margin-bottom:22px}.ar button{width:46px;height:46px;border:1.5px solid var(--burgundy);border-radius:50%;background:none;color:var(--burgundy);font-size:20px;line-height:1}
+.flt{display:flex;justify-content:center;gap:8px;margin-bottom:26px}.flt button{border:1px solid var(--ink);background:none;min-height:44px;padding:0 18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}.flt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rvgrid{columns:3 290px;column-gap:18px}.rvgrid .rv{break-inside:avoid;margin-bottom:18px}
+.empty{max-width:520px;margin:0 auto 30px;text-align:center;background:var(--card) var(--noise);border:1px solid var(--line);outline:1px solid #ffffffe6;outline-offset:-8px;padding:44px 28px}.empty .st{justify-content:center}.empty .st svg{width:28px;height:28px}.empty h3{margin:8px 0 10px;font-size:20px}.empty p{margin:0;font-size:13.5px;color:var(--muted)}

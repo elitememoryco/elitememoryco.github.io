@@ -19,6 +19,8 @@
 {"@context":"https://schema.org","@type":"OnlineStore","name":"ELITEMEMORY.CO","alternateName":"EliteMemory.Co","url":"https://elitememoryco.github.io/","logo":"https://elitememoryco.github.io/og.png","image":"https://elitememoryco.github.io/og.png","description":"Custom photo magnets made in Montréal and shipped across Canada.","email":"hello.elitememory@gmail.com","areaServed":"CA","sameAs":["https://www.instagram.com/elitememory.co","https://www.facebook.com/elitememory.co"]}
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css">
+<link rel="stylesheet" href="/reviews.css">
 <style>
 :root{
   --burgundy:#710014; --burgundy-dk:#560010; --beige:#d8d2c9; --paper:#f2f0ec; --card:#f7f6f3;
@@ -239,6 +241,11 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 .ed-btns{display:flex;gap:10px;margin-top:18px;width:100%;max-width:360px}
 .ed-btns .btn{flex:1;padding:14px 10px}
 .ed .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+
+/* small text in DM Sans */
+.step p,.faq details p,.wz-body,.wz-body input,.wz-body select{font-family:var(--read)}
+.wz-body h2,.wz-body h4,.wz-body .btn,.wz-body label{font-family:var(--font)}
+#reviews{overflow:hidden}#reviews[hidden]{display:none}#reviews .more{text-align:center}#reviews:not([hidden])+#faq{padding-top:20px}
 </style>
 </head>
 <body>
@@ -333,6 +340,16 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
   </div>
 </section>
 
+<!-- appears once the first review is approved -->
+<section class="block" id="reviews" hidden>
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker" data-i18n="rv_kicker"></div><h2 class="wide" data-i18n="rv_title"></h2></div>
+    <div class="row" id="rvRow" tabindex="0"></div>
+    <div class="ar" id="rvAr"><button id="rvP" type="button" aria-label="Previous / Précédent">‹</button><button id="rvN" type="button" aria-label="Next / Suivant">›</button></div>
+    <div class="more"><a class="btn btn-ghost" href="/reviews" data-i18n="rv_all"></a></div>
+  </div>
+</section>
+
 <section class="block" id="faq">
   <div class="wrap">
     <div class="sec-head"><div class="kicker" data-i18n="faq_kicker"></div><h2 class="wide" data-i18n="faq_title"></h2></div>
@@ -385,6 +402,7 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 
 <input type="file" id="fileIn" accept="image/*" multiple hidden>
 
+<script src="/reviews.js"></script>
 <script>
 /* ======================= SETTINGS (edit here) ======================= */
 const CONFIG = {
@@ -430,6 +448,7 @@ en: {
     ["Can I order for an event?", "Yes! Email us or send us a message on Instagram and we'll put together a package for your event."]
   ],
   tagline: "Your memories, preserved",
+  rv_kicker: "Kind words", rv_title: "What our customers say", rv_all: "See all reviews",
   wz_title: "Your order", st1: "Package", st2: "Photos", st3: "Details", st4: "Review",
   back: "Back", next: "Continue", submit: "Place order", done: "Done",
   s1_title: "Choose your package", s1_sub: "You can change it later.",
@@ -487,6 +506,7 @@ fr: {
     ["Puis-je commander pour un événement?", "Oui! Écrivez-nous par courriel ou sur Instagram et nous préparerons un ensemble pour votre événement."]
   ],
   tagline: "Vos souvenirs, préservés",
+  rv_kicker: "Mots doux", rv_title: "Ce que disent nos clients", rv_all: "Voir tous les avis",
   wz_title: "Votre commande", st1: "Ensemble", st2: "Photos", st3: "Coordonnées", st4: "Résumé",
   back: "Retour", next: "Continuer", submit: "Passer la commande", done: "Terminé",
   s1_title: "Choisissez votre ensemble", s1_sub: "Vous pourrez le changer plus tard.",
@@ -831,6 +851,19 @@ async function submitOrder() {
 }
 
 renderStatic();
+
+/* ======================== REVIEWS ======================== */
+(async () => {
+  let list = [];
+  try { list = (await EMReviews.list()).slice(0, 8); } catch (e) { return; }
+  if (!list.length) return;
+  const row = $("#rvRow"), draw = () => row.replaceChildren(...list.map(v => EMReviews.card(v, lang)));
+  $("#reviews").hidden = false; draw();
+  $("#rvAr").hidden = list.length < 2; if (list.length < 2) $("#rvAr").style.display = "none";
+  const go = d => row.scrollBy({ left: d * (row.firstChild.offsetWidth + 16), behavior: "smooth" });
+  $("#rvP").onclick = () => go(-1); $("#rvN").onclick = () => go(1);
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", draw));
+})();
 </script>
 <script src="/visits.js" defer></script>
 </body>

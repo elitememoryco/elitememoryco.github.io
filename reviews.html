@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer reviews · ELITEMEMORY.CO</title>
+<meta name="description" content="Reviews and photos from people who got EliteMemory.Co custom photo magnets. Avis de clients sur nos aimants photo personnalisés.">
+<link rel="canonical" href="https://elitememoryco.github.io/reviews">
+<meta property="og:title" content="Customer reviews · ELITEMEMORY.CO">
+<meta property="og:image" content="https://elitememoryco.github.io/og.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css">
+<link rel="stylesheet" href="/reviews.css">
+<style>
+:root{color-scheme:light;--read:"DM Sans Variable","DM Sans","Helvetica Neue",Arial,sans-serif;--burgundy:#710014;--burgundy-dk:#560010;--beige:#d8d2c9;--paper:#f2f0ec;--card:#f7f6f3;--line:#d9d3ca;--ink:#161616;--muted:#5f5a57;
+--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.33 0 0 0 0 0.3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:14px/1.65 "Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper) var(--noise);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.wide{font-stretch:118%;letter-spacing:-.01em;font-weight:500;text-transform:uppercase;line-height:1.02;text-wrap:balance}
+.kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--burgundy);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--burgundy);border-radius:2px;padding:12px 24px;font-weight:600;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:none;color:var(--burgundy);text-align:center}
+.btn.p{background:var(--burgundy);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.promo{background:var(--burgundy);color:#fff;text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px;padding:0 14px}
+.logo{font-stretch:118%;font-weight:600;font-size:14px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;text-decoration:none}
+.lang{display:flex;border:1px solid var(--ink)}.lang button{background:none;border:0;font-size:11px;font-weight:600;min-width:34px;height:32px;letter-spacing:.1em}.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.head{text-align:center;padding:58px 0 30px}.head h1,.head h2{margin:14px 0 12px;font-size:clamp(25px,5vw,44px)}.head h2{font-size:clamp(21px,3.2vw,32px)}.head em{font-style:normal;color:var(--burgundy)}
+.head p{margin:0 auto;max-width:520px;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-bottom:66px}
+.leave{background:var(--beige) var(--noise);text-align:center;padding:60px 0}.leave h2{font-size:clamp(21px,3.2vw,32px);margin:0 0 12px}.leave p{margin:0 auto 24px;max-width:440px;font-size:13.5px}.leave small{display:block;margin:18px auto 0;font-size:13px;color:var(--muted);max-width:400px}
+body>footer{background:var(--burgundy);color:#fff;padding:48px 0 34px;text-align:center}body>footer .logo{font-size:22px}body>footer p{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.85;margin:10px 0 0}
+
+.leave p,.leave small,.wait{font-family:var(--read)}.wait{text-align:center;color:var(--muted);padding:20px 0 40px}
+</style>
+</head>
+<body>
+<div class="promo" data-t="promo"></div>
+<header><div class="wrap"><a class="logo" href="/">EliteMemory.Co</a><div class="lang"><button data-l="en">EN</button><button data-l="fr">FR</button></div></div></header>
+<main>
+  <div class="wrap">
+    <div class="head"><div class="kicker" data-t="pk"></div><h1 class="wide" data-h="pt"></h1><p data-t="ps"></p></div>
+    <p class="wait" id="wait" data-t="wait"></p>
+    <div class="flt" id="flt" hidden><button data-f="all" data-t="f1"></button><button data-f="ph" data-t="f2"></button></div>
+    <div class="rvgrid" id="grid"></div>
+    <div class="empty" id="empty" hidden><h3 class="wide" data-t="eh"></h3><p data-t="ep"></p></div>
+    <div style="height:44px"></div>
+  </div>
+  <div class="leave"><div class="wrap"><h2 class="wide" data-t="lt"></h2><p data-t="lp"></p><div class="cta" style="padding:0"><a class="btn p" href="/received" data-t="lb"></a><a class="btn" href="/" data-t="ob"></a></div><small data-t="ls"></small></div></div>
+</main>
+<footer><div class="logo">EliteMemory.Co</div><p data-t="tag"></p></footer>
+<script src="/reviews.js"></script>
+<script>
+const T={
+ "en": {
+  "promo": "Free shipping on 8 & 12 magnet packs",
+  "pk": "Customer reviews",
+  "pt": "Memories, <em>loved at home.</em>",
+  "ps": "Real words and photos from the people who got our magnets.",
+  "f1": "All",
+  "f2": "With photos",
+  "lt": "Got your magnets?",
+  "lp": "Tell us how they look in your home. It takes about 30 seconds.",
+  "lb": "Leave a review",
+  "ob": "Start your order",
+  "ls": "Everyone who leaves a review gets a 10% off code, whatever they say.",
+  "tag": "Your memories, preserved",
+  "eh": "Be the first",
+  "ep": "Our first reviews are on their way. Got your magnets? We’d love to hear from you.",
+  "wait": "Loading reviews…"
+ },
+ "fr": {
+  "promo": "Livraison gratuite sur les forfaits de 8 et 12 aimants",
+  "pk": "Avis de nos clients",
+  "pt": "Des souvenirs <em>adorés à la maison.</em>",
+  "ps": "De vrais mots et de vraies photos de gens qui ont reçu nos aimants.",
+  "f1": "Tous",
+  "f2": "Avec photos",
+  "lt": "Vous avez reçu vos aimants?",
+  "lp": "Dites-nous de quoi ils ont l’air chez vous. Ça prend environ 30 secondes.",
+  "lb": "Laisser un avis",
+  "ob": "Commander",
+  "ls": "Chaque personne qui laisse un avis reçoit un code de 10 % de rabais, peu importe ce qu’elle écrit.",
+  "tag": "Vos souvenirs, préservés",
+  "eh": "Soyez les premiers",
+  "ep": "Nos premiers avis s’en viennent. Vous avez reçu vos aimants? On aimerait vous lire.",
+  "wait": "Chargement des avis…"
+ }
+};
+const $=i=>document.getElementById(i),$$=s=>document.querySelectorAll(s);
+let l="en",f="all",R=null;
+try{l=localStorage.getItem("em_lang")||(/^fr/i.test(navigator.language||"")?"fr":"en")}catch(e){}
+if(!T[l])l="en";
+function draw(){document.documentElement.lang=l;
+ $$("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);$$("[data-h]").forEach(e=>e.innerHTML=T[l][e.dataset.h]);
+ $$("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));$$("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+ $("wait").hidden=R!==null;$("empty").hidden=!(R&&!R.length);if(!R)return;
+ const ph=R.filter(v=>v.photo);$("flt").hidden=!ph.length||ph.length===R.length;
+ $("grid").replaceChildren(...(f==="ph"?ph:R).map(v=>EMReviews.card(v,l)))}
+$$("[data-l]").forEach(b=>b.onclick=()=>{l=b.dataset.l;try{localStorage.setItem("em_lang",l)}catch(e){}draw()});
+$$("[data-f]").forEach(b=>b.onclick=()=>{f=b.dataset.f;draw()});
+draw();EMReviews.list().then(r=>R=r,()=>R=[]).then(draw);
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
