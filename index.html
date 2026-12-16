@@ -245,7 +245,7 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 /* small text in DM Sans */
 .step p,.faq details p,.wz-body,.wz-body input,.wz-body select{font-family:var(--read)}
 .wz-body h2,.wz-body h4,.wz-body .btn,.wz-body label{font-family:var(--font)}
-#reviews{overflow:hidden}#reviews[hidden]{display:none}#reviews .more{text-align:center}#reviews:not([hidden])+#faq{padding-top:20px}
+#reviews{overflow:hidden}#reviews[hidden]{display:none}#reviews .more{text-align:center}#reviews .empty{margin-bottom:0}#reviews .empty .go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}#reviews:not([hidden])+#faq{padding-top:20px}
 </style>
 </head>
 <body>
@@ -259,6 +259,7 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
     <nav class="nav">
       <a href="#how" class="hide-sm" data-i18n="nav_how"></a>
       <a href="#packages" class="hide-sm" data-i18n="nav_packages"></a>
+      <a href="/reviews" class="hide-sm" data-i18n="nav_reviews"></a>
       <a href="#faq" class="hide-sm" data-i18n="nav_faq"></a>
       <div class="lang"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
       <button class="btn btn-light js-order" data-i18n="nav_order"></button>
@@ -340,13 +341,14 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
   </div>
 </section>
 
-<!-- appears once the first review is approved -->
+<!-- shows approved reviews, or a "Be the first" card until there are some -->
 <section class="block" id="reviews" hidden>
   <div class="wrap">
     <div class="sec-head"><div class="kicker" data-i18n="rv_kicker"></div><h2 class="wide" data-i18n="rv_title"></h2></div>
     <div class="row" id="rvRow" tabindex="0"></div>
     <div class="ar" id="rvAr"><button id="rvP" type="button" aria-label="Previous / Précédent">‹</button><button id="rvN" type="button" aria-label="Next / Suivant">›</button></div>
-    <div class="more"><a class="btn btn-ghost" href="/reviews" data-i18n="rv_all"></a></div>
+    <div class="more" id="rvMore"><a class="btn btn-ghost" href="/reviews" data-i18n="rv_all"></a></div>
+    <div class="empty" id="rvEmpty" hidden><h3 class="wide" data-i18n="rv_first"></h3><p data-i18n="rv_first_p"></p><div class="go"><a class="btn" style="background:var(--burgundy);border-color:var(--burgundy);color:#fff" href="/received" data-i18n="rv_leave"></a><a class="btn btn-ghost" href="/reviews" data-i18n="rv_page"></a></div></div>
   </div>
 </section>
 
@@ -424,7 +426,7 @@ en: {
   promo: "Holiday promo · 4 magnets for $24.95 · Free shipping on 8 & 12 packs",
   nyc_cap: "New<br>year in", nyc_d: "Days", nyc_h: "Hrs", nyc_m: "Min", nyc_s: "Sec",
   validbox: "Holiday prices valid until December 31, 2026",
-  nav_how: "How it works", nav_packages: "Packages", nav_faq: "FAQ", nav_order: "Order now",
+  nav_how: "How it works", nav_packages: "Packages", nav_reviews: "Reviews", nav_faq: "FAQ", nav_order: "Order now",
   hero_kicker: "Custom photo magnets",
   hero_title: "Your favourite memories, <em>made to stay.</em>",
   hero_sub: "Upload your photos and we'll turn them into keepsake magnets, packed with care and shipped to your door.",
@@ -448,7 +450,7 @@ en: {
     ["Can I order for an event?", "Yes! Email us or send us a message on Instagram and we'll put together a package for your event."]
   ],
   tagline: "Your memories, preserved",
-  rv_kicker: "Kind words", rv_title: "What our customers say", rv_all: "See all reviews",
+  rv_kicker: "Kind words", rv_title: "What our customers say", rv_all: "See all reviews", rv_first: "Be the first", rv_first_p: "Got your magnets? We’d love to hear how they look in your home.", rv_leave: "Leave a review", rv_page: "Reviews page",
   wz_title: "Your order", st1: "Package", st2: "Photos", st3: "Details", st4: "Review",
   back: "Back", next: "Continue", submit: "Place order", done: "Done",
   s1_title: "Choose your package", s1_sub: "You can change it later.",
@@ -482,7 +484,7 @@ fr: {
   promo: "Promo des Fêtes · 4 aimants pour 24,95 $ · Livraison gratuite sur les ensembles de 8 et 12",
   nyc_cap: "Nouvel an<br>dans", nyc_d: "Jours", nyc_h: "H", nyc_m: "Min", nyc_s: "Sec",
   validbox: "Prix des Fêtes valides jusqu'au 31 décembre 2026",
-  nav_how: "Comment ça marche", nav_packages: "Ensembles", nav_faq: "FAQ", nav_order: "Commander",
+  nav_how: "Comment ça marche", nav_packages: "Ensembles", nav_reviews: "Avis", nav_faq: "FAQ", nav_order: "Commander",
   hero_kicker: "Aimants photo personnalisés",
   hero_title: "Vos plus beaux souvenirs, <em>faits pour durer.</em>",
   hero_sub: "Téléversez vos photos et nous les transformons en aimants souvenirs, emballés avec soin et livrés chez vous.",
@@ -506,7 +508,7 @@ fr: {
     ["Puis-je commander pour un événement?", "Oui! Écrivez-nous par courriel ou sur Instagram et nous préparerons un ensemble pour votre événement."]
   ],
   tagline: "Vos souvenirs, préservés",
-  rv_kicker: "Mots doux", rv_title: "Ce que disent nos clients", rv_all: "Voir tous les avis",
+  rv_kicker: "Mots doux", rv_title: "Ce que disent nos clients", rv_all: "Voir tous les avis", rv_first: "Soyez les premiers", rv_first_p: "Vous avez reçu vos aimants? Dites-nous de quoi ils ont l’air chez vous.", rv_leave: "Laisser un avis", rv_page: "Page des avis",
   wz_title: "Votre commande", st1: "Ensemble", st2: "Photos", st3: "Coordonnées", st4: "Résumé",
   back: "Retour", next: "Continuer", submit: "Passer la commande", done: "Terminé",
   s1_title: "Choisissez votre ensemble", s1_sub: "Vous pourrez le changer plus tard.",
@@ -855,8 +857,11 @@ renderStatic();
 /* ======================== REVIEWS ======================== */
 (async () => {
   let list = [];
-  try { list = (await EMReviews.list()).slice(0, 8); } catch (e) { return; }
-  if (!list.length) return;
+  try { list = (await EMReviews.list()).slice(0, 8); } catch (e) { /* no answer: same as no reviews yet */ }
+  if (!list.length) {
+    $("#rvRow").hidden = $("#rvMore").hidden = true; $("#rvRow").style.display = $("#rvAr").style.display = "none";
+    $("#rvEmpty").hidden = false; $("#reviews").hidden = false; return;
+  }
   const row = $("#rvRow"), draw = () => row.replaceChildren(...list.map(v => EMReviews.card(v, lang)));
   $("#reviews").hidden = false; draw();
   $("#rvAr").hidden = list.length < 2; if (list.length < 2) $("#rvAr").style.display = "none";
