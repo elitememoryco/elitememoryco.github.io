@@ -218,8 +218,8 @@ if(/^fr/i.test(navigator.language||""))setLang("fr");
 (function(){
  const order=new URLSearchParams(location.search).get("order");
  if(!order)return;
- const X={en:{unlock:"Get 10% off your next order",send:"Send my review",share:"By sending, you agree we may share your review on our website and social media.",csub:"10% off your next order",t2:"Your review means so much to us. Here's a little thank-you for your next order:",shop:"Order more magnets"},
-  fr:{unlock:"Obtenez 10 % sur votre prochaine commande",send:"Envoyer mon avis",share:"En envoyant, vous acceptez que nous partagions votre avis sur notre site web et nos réseaux sociaux.",csub:"10 % sur votre prochaine commande",t2:"Votre avis compte beaucoup pour nous. Voici un petit merci pour votre prochaine commande :",shop:"Commander d'autres aimants"}};
+ const X={en:{unlock:"Get 10% off your next order",csub:"10% off your next order",t2:"Your review means so much to us. Here's a little thank-you for your next order:",shop:"Order more magnets"},
+  fr:{unlock:"Obtenez 10 % sur votre prochaine commande",csub:"10 % sur votre prochaine commande",t2:"Votre avis compte beaucoup pour nous. Voici un petit merci pour votre prochaine commande :",shop:"Commander d'autres aimants"}};
  const use=o=>{Object.assign(T.en,o.en);Object.assign(T.fr,o.fr);setLang(L())};
  use(X);
  let mine=false;try{mine=localStorage.getItem("em_me")==="1"}catch(e){}
