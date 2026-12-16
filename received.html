@@ -63,14 +63,38 @@ header.top{background:rgba(242,240,236,.94);border-bottom:1px solid var(--line)}
 
 /* thank-you */
 #done{text-align:center}
-.check{width:66px;height:66px;border-radius:50%;background:var(--burgundy);margin:4px auto 22px;position:relative}
-.check::after{content:"";position:absolute;left:23px;top:18px;width:17px;height:29px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(45deg)}
 #done h2{font-size:clamp(22px,6vw,30px);margin:0 0 12px}
 #done p{color:var(--muted);margin:0 auto 22px;max-width:380px}
-.code{background:var(--beige) var(--noise);border:1px solid var(--line);padding:22px 16px;margin:0 0 6px}
-.code .lbl{color:var(--muted);margin-bottom:8px}
-.code .val{font-stretch:125%;font-weight:600;font-size:30px;letter-spacing:.06em;color:var(--burgundy)}
-.code .sub{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.gift{max-width:236px;margin:8px auto 0;padding:17px 0 18px;border:solid #cdb99f;border-width:1px 0}
+.gift .lbl{color:var(--muted);margin-bottom:6px;font-size:10px}
+.gift .val{font-stretch:118%;font-weight:600;font-size:clamp(20px,6.1vw,25px);line-height:1.25;letter-spacing:.04em;color:var(--burgundy);white-space:nowrap}
+.gift .sub{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:5px;line-height:1.6}
+.script{display:block;width:232px;max-width:90%;margin:0 auto 4px;fill:var(--ink)}.merci{display:none}
+html[lang=fr] .script{display:none}html[lang=fr] .merci{display:block;padding-top:9px}
+.env{position:relative;isolation:isolate;max-width:380px;margin:22px auto 0;padding:8px 0 152px}
+.env svg,.env .inside,#vb{pointer-events:none}
+.env .inside{position:absolute;z-index:0;left:0;right:0;bottom:140px;height:149px;background:#b3a998}
+.env .flap{position:absolute;z-index:0;left:0;bottom:288px;width:100%;height:205px;transform-origin:50% 100%;fill:#c3b9a9;overflow:visible}
+/* opens in order: bow, flap lifts, card rises while the envelope settles down, buttons */
+@keyframes settle{0%{transform:translateY(calc(-100% + 540px))}100%{transform:none}}
+@keyframes lift{0%{transform:perspective(900px) rotateX(180deg);z-index:3;fill:#e9e3d8;filter:drop-shadow(0 -3px 4px #4a3b2c55)}49%{fill:#d9d1c4}50%{fill:#b8ae9e}99%{z-index:3}100%{transform:perspective(900px) rotateX(0);z-index:0;fill:#c3b9a9;filter:none}}
+@keyframes slideout{0%{transform:translateY(100%);clip-path:inset(-20px -20px 100% -20px)}100%{transform:none;clip-path:inset(-20px -20px 0 -20px)}}
+@keyframes bowin{0%{transform:translateX(-50%) scale(.94)}45%{transform:translateX(-50%) scale(1.05)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes show{0%{opacity:0}100%{opacity:1}}
+.env{animation:settle 3.2s cubic-bezier(.45,.05,.25,1) 2.2s both}
+.env .flap{animation:lift 1.3s cubic-bezier(.45,.05,.35,1) .8s both}
+.env .note{animation:slideout 3.2s cubic-bezier(.45,.05,.25,1) 2.2s both}
+.env #vb{z-index:4;animation:bowin .7s ease-out both;transform-origin:50% 19%}
+.after{animation:show .8s ease 5s both}
+@media(prefers-reduced-motion:reduce){.env,.env .flap,.env .note,.env #vb,.after{animation:none}}
+.note{position:relative;z-index:1;width:84%;margin:0 auto;padding:38px 4px 112px;background:#fbf7ee var(--noise);box-shadow:0 -2px 14px #4a3b2c2e,0 0 2px #4a3b2c33}
+.note .kicker{margin-bottom:3px}#done .note p{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.8;max-width:250px;margin-bottom:14px}
+.note .copy{margin-top:20px}
+.env .note{margin-bottom:0}
+.env .pocket{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:290px;overflow:visible}
+#vb{position:absolute;z-index:3;left:50%;bottom:-22px;width:214px;height:238px;transform:translateX(-50%)}
+
+.after{max-width:350px;margin:30px auto 46px}
 .copy{background:none;border:1px solid var(--burgundy);color:var(--burgundy);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:8px 14px;margin-top:14px}
 
 footer{background:var(--burgundy);color:#fff;padding:44px 0 30px;text-align:center}
@@ -140,19 +164,22 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
   </div>
 
   <div id="done" hidden>
-    <section class="hero" style="padding-bottom:8px">
-      <div class="check"></div>
-      <div class="kicker" style="margin-bottom:16px" data-i18n="dc">Delivery confirmed ✓</div>
-      <h2 class="wide" data-i18n="t1">Thank you!</h2>
+    <section class="env"><div class="inside" aria-hidden="true"></div><svg class="flap" viewBox="0 0 370 205" preserveAspectRatio="none" aria-hidden="true"><path d="M0 205Q4 196 14 187L160 18Q185 -8 210 18L356 187Q366 196 370 205Z"/></svg>
+      <div class="note">
+      <div class="kicker" data-i18n="dc">Delivery confirmed ✓</div>
+      <h2 class="wide"><svg class="script" viewBox="0 0 2981 728" role="img" aria-label="Thank You"><path d="M1837.5 725.3C1733.9 722.6 1678.0 682.6 1678.0 611.3C1678.0 579.1 1691.0 548.1 1715.2 522.5C1733.6 503.0 1757.4 488.7 1758.8 496.2C1759.0 497.3 1756.4 500.0 1751.3 504.1C1681.1 560.2 1671.5 645.0 1730.9 684.4C1770.3 710.6 1844.1 719.4 1910.5 705.6C1999.3 687.2 2104.1 626.9 2210.5 533.0C2247.5 500.3 2307.8 439.4 2392.6 349.0C2428.8 310.4 2471.0 267.0 2516.8 221.2C2540.1 198.0 2558.5 179.0 2557.7 179.0C2553.0 179.0 2484.2 234.5 2398.5 307.5C2324.5 370.6 2255.8 419.5 2159.0 478.2C2105.4 510.7 2067.8 530.1 2038.3 540.5C2010.6 550.2 1990.7 550.1 1983.5 540.2C1980.1 535.6 1980.7 525.0 1984.8 516.9C1993.8 499.2 2000.0 492.9 2093.5 407.1C2215.6 295.0 2281.2 227.7 2350.6 143.5C2379.3 108.6 2389.8 94.5 2403.6 72.3L2409.9 62.2L2406.2 61.6C2356.4 54.0 2258.3 51.1 2214.9 56.0C2109.3 68.0 2009.5 106.6 1941.8 161.7C1864.4 224.7 1824.0 299.5 1829.9 368.9C1833.9 414.7 1850.3 446.7 1882.5 470.9C1889.8 476.4 1891.5 478.3 1890.5 480.0C1887.3 485.2 1864.3 471.0 1849.5 454.8C1814.6 416.3 1804.5 346.6 1824.7 283.5C1865.9 154.8 1995.5 65.5 2173.5 43.1C2241.2 34.5 2341.3 36.7 2404.9 48.0C2411.2 49.2 2416.7 49.7 2417.0 49.3C2417.8 48.5 2425.1 27.0 2426.6 21.1L2427.5 17.7L2430.3 21.7C2434.8 28.2 2437.2 35.7 2437.8 45.3C2438.2 53.2 2438.5 54.1 2440.4 54.5C2485.9 64.8 2518.0 78.1 2518.0 86.6C2518.0 90.4 2516.0 90.3 2507.0 86.1C2491.5 78.9 2471.7 72.8 2448.3 68.0C2436.9 65.6 2437.0 65.6 2437.0 67.5C2437.0 70.5 2429.9 90.2 2425.4 99.5C2391.9 169.7 2238.1 330.1 2065.9 474.2C2024.0 509.3 2018.0 515.5 2018.0 523.9C2018.0 547.0 2129.2 490.2 2239.0 411.0C2294.5 371.0 2339.2 335.9 2462.0 236.0C2506.4 199.9 2563.5 156.5 2603.6 128.5C2755.7 22.2 2874.8 -8.4 2944.6 40.8C2964.4 54.8 2985.8 86.1 2976.8 87.8C2975.7 88.0 2971.7 84.9 2966.3 79.8C2939.8 54.8 2912.1 45.9 2860.5 45.8C2803.9 45.8 2746.1 62.9 2684.8 97.8C2611.2 139.7 2555.1 193.5 2440.2 332.7C2311.6 488.6 2259.5 544.5 2199.0 591.6C2082.6 682.1 1957.4 728.4 1837.5 725.3ZM102.1 581.9C35.5 574.4 2.0 539.8 2.0 479.0C2.1 438.8 19.1 391.5 48.3 350.2L52.8 343.9L47.9 339.0C21.7 312.7 13.9 256.7 29.7 207.5C57.6 120.5 144.1 53.3 267.5 22.6C359.9 -0.3 465.6 -3.7 598.0 12.1C652.6 18.6 716.7 28.9 787.3 42.6L826.2 50.1L831.3 46.2C860.5 24.2 918.0 0.8 919.8 10.2C920.2 12.1 920.4 12.0 899.5 21.2C880.0 29.8 858.5 42.3 847.5 51.4C843.9 54.5 840.8 53.4 877.5 61.9C963.5 81.8 1016.7 90.6 1045.3 89.7C1061.0 89.2 1061.1 89.2 1060.8 91.3C1060.0 96.8 1046.1 100.2 1025.0 100.1C996.9 100.1 949.0 93.2 863.3 77.0L830.2 70.7L815.4 84.1C772.5 123.0 703.4 192.5 624.0 276.5C540.9 364.5 502.2 402.2 456.5 439.6C355.3 522.5 263.2 568.0 172.1 580.1C154.2 582.4 115.6 583.5 102.1 581.9ZM145.0 568.6C244.7 556.0 364.7 479.7 523.0 328.0C537.0 314.6 569.2 283.5 594.5 259.0C686.5 169.7 738.6 122.2 788.8 81.6C798.3 73.9 806.0 67.4 806.0 67.1C806.0 66.2 746.2 56.8 706.5 51.4C503.0 23.7 377.2 23.0 266.5 49.1C148.2 77.0 66.5 136.4 41.1 213.0C26.9 256.0 32.7 308.3 54.5 333.7L57.6 337.3L68.2 324.8C102.3 284.7 149.3 245.5 192.5 221.0C312.5 152.9 450.1 135.2 491.9 182.7C500.3 192.2 504.6 203.2 506.0 219.2C507.2 233.6 505.2 243.0 501.0 243.0C498.6 243.0 498.3 241.6 497.6 228.3C496.1 198.9 482.7 181.2 455.0 172.1C387.9 150.1 257.1 202.5 138.5 298.9C51.6 369.5 8.7 437.7 15.0 495.7C19.8 540.2 48.7 563.8 105.0 569.3C114.3 570.2 134.8 569.9 145.0 568.6ZM518.8 529.5C512.2 522.9 512.6 512.1 519.8 497.7C554.1 429.3 678.2 296.5 806.5 190.9C869.8 138.8 906.8 115.8 938.5 108.8C947.2 106.9 977.6 104.6 979.4 105.7C979.9 106.0 976.3 107.7 971.4 109.5C950.9 116.8 933.0 127.9 898.5 154.4C822.7 212.7 714.5 310.7 652.7 377.2C645.2 385.3 639.0 392.5 639.0 393.1C639.0 393.9 639.6 393.8 640.8 392.8C663.6 373.3 706.4 343.0 737.8 324.1C785.1 295.6 817.3 285.0 833.2 292.8C849.3 300.8 848.6 317.8 831.2 343.4C820.4 359.3 805.2 375.6 772.0 406.5C711.8 462.7 684.5 492.1 681.0 504.4C674.3 528.5 715.2 514.2 768.0 473.9C794.3 453.8 813.5 437.4 818.2 430.9C847.0 391.9 878.0 363.1 922.0 334.5C973.7 300.9 1023.2 283.3 1047.8 289.9C1066.1 294.9 1063.5 317.9 1042.1 340.2C1035.3 347.4 1037.6 346.8 1046.0 339.1C1068.5 318.8 1093.6 301.8 1106.2 298.5C1109.0 297.7 1116.3 296.8 1122.4 296.4C1133.5 295.8 1133.5 295.8 1131.5 297.8C1130.4 298.8 1120.5 308.0 1109.5 318.0C1082.4 342.8 1005.1 420.4 985.9 442.0C945.5 487.5 934.1 506.2 942.7 513.0C953.9 521.8 1000.8 491.0 1073.2 427.3C1097.0 406.4 1095.5 407.9 1109.5 392.0C1125.1 374.3 1159.4 340.2 1173.5 328.4C1199.2 306.9 1209.2 300.8 1225.2 297.0C1233.1 295.2 1255.8 292.5 1256.7 293.3C1256.9 293.5 1252.7 297.0 1247.3 301.0C1234.0 311.0 1222.4 320.7 1203.5 338.1C1182.5 357.3 1148.9 392.2 1150.1 393.5C1150.4 393.7 1156.4 389.3 1163.5 383.7C1227.1 333.4 1293.2 295.3 1324.7 290.9C1353.3 286.8 1364.4 307.1 1348.7 334.6C1337.8 353.8 1324.7 368.0 1274.5 415.0C1251.0 437.0 1213.1 475.1 1203.8 486.1C1184.6 508.7 1188.9 521.7 1212.9 513.5C1234.9 506.1 1263.8 487.6 1301.0 457.1C1343.2 422.7 1353.5 413.4 1365.1 399.8C1426.6 326.9 1538.3 222.0 1620.5 160.0C1661.2 129.2 1689.6 113.7 1714.6 108.5C1723.2 106.7 1753.0 104.8 1754.3 105.9C1754.7 106.3 1751.7 107.6 1747.8 108.9C1738.1 112.0 1718.0 122.5 1705.0 131.2C1660.4 161.4 1567.0 239.9 1505.0 299.4C1464.8 338.1 1385.0 419.1 1385.0 421.4C1385.0 423.2 1388.7 420.7 1404.3 408.2C1447.8 373.3 1490.7 342.9 1525.3 322.1C1573.5 293.2 1616.3 281.8 1634.5 293.0C1644.9 299.5 1646.5 316.7 1637.5 325.8C1632.1 331.1 1630.8 331.1 1623.5 325.2C1605.0 310.3 1590.7 308.6 1561.5 318.1C1540.4 324.9 1511.7 342.0 1503.9 352.4C1486.5 375.7 1465.8 424.3 1452.4 473.5C1442.5 509.8 1455.2 517.3 1489.2 495.3C1509.4 482.3 1537.2 460.7 1571.5 431.5C1598.8 408.3 1597.9 409.0 1600.6 409.0C1603.7 409.0 1605.7 412.8 1604.1 415.8C1601.8 420.2 1556.5 459.4 1534.0 476.6C1478.0 519.3 1450.6 532.8 1430.2 527.9C1422.5 526.1 1415.9 519.8 1413.6 512.1C1406.7 488.8 1423.7 435.2 1453.3 387.0C1455.8 382.9 1457.7 379.4 1457.5 379.1C1455.7 377.3 1384.6 434.1 1362.5 454.9C1349.5 467.3 1327.2 494.9 1312.1 517.5C1305.2 527.8 1302.3 531.5 1300.8 531.5C1297.2 531.5 1293.0 525.0 1291.7 517.7C1289.7 506.1 1294.4 495.0 1312.7 467.7L1321.9 454.0L1304.7 467.8C1260.8 503.2 1231.3 520.8 1205.5 527.0C1170.1 535.7 1154.0 512.1 1170.6 476.0C1183.2 448.8 1211.4 418.2 1273.1 364.7C1319.8 324.3 1334.7 307.5 1327.9 302.8C1316.3 295.0 1229.7 344.0 1165.7 394.7C1128.3 424.3 1090.4 463.3 1050.3 513.7C1042.0 524.1 1034.9 532.0 1034.0 532.0C1029.2 532.0 1024.5 521.0 1025.5 512.2C1026.4 505.2 1034.4 489.7 1047.0 470.8L1056.9 455.9L1046.9 464.2C1003.6 499.9 973.2 519.9 953.6 525.5C945.0 528.0 932.0 527.3 926.0 524.0C910.3 515.3 911.4 490.3 928.6 464.4C931.9 459.5 934.9 454.8 935.4 454.0C935.9 453.2 931.7 456.6 925.9 461.6C887.6 494.8 850.6 519.1 828.6 525.4C812.8 530.0 798.0 525.7 792.8 515.1C787.9 505.3 790.9 480.9 798.8 465.5C800.0 463.1 800.0 462.7 798.9 463.6C798.1 464.2 793.0 468.3 787.5 472.7C726.2 521.6 680.7 539.7 661.4 522.8C655.0 517.1 653.5 513.0 653.5 500.5C653.5 483.8 658.4 472.8 676.7 448.5C692.6 427.3 715.2 405.1 761.5 365.0C809.2 323.8 822.0 309.5 817.0 303.5C809.7 294.7 746.3 327.9 682.0 374.1C627.9 413.0 590.1 449.8 540.5 511.9C531.7 522.9 523.8 531.9 522.9 531.9C522.0 532.0 520.1 530.9 518.8 529.5ZM2425.5 527.7C2388.2 516.5 2396.7 461.6 2444.9 401.5C2498.2 335.1 2595.2 280.4 2643.5 289.6C2672.7 295.1 2667.3 330.5 2629.6 380.5C2603.6 415.2 2550.9 465.6 2510.8 494.3C2473.3 521.1 2443.0 533.0 2425.5 527.7ZM2613.3 526.8C2580.8 523.2 2587.8 481.6 2630.0 428.5C2660.5 390.0 2739.2 322.5 2774.0 305.0C2784.5 299.7 2821.3 293.2 2819.8 296.8C2819.7 297.3 2810.1 305.7 2798.5 315.5C2701.6 397.9 2620.1 486.2 2620.0 508.8C2620.0 523.3 2653.1 509.5 2693.0 478.1C2715.6 460.4 2736.5 441.2 2781.0 397.5C2829.8 349.5 2864.1 319.5 2888.5 303.4C2898.7 296.6 2910.3 293.3 2927.0 292.4L2936.5 291.8L2923.0 304.6C2841.2 381.8 2757.4 474.2 2745.4 500.5C2738.6 515.4 2748.9 518.9 2769.1 508.6C2792.7 496.5 2819.5 476.2 2875.2 428.4C2900.0 407.0 2903.4 404.8 2906.8 408.2C2910.6 412.0 2909.7 413.0 2875.0 442.6C2800.7 506.0 2768.4 527.1 2745.4 527.1C2727.3 527.1 2719.1 520.2 2718.2 503.8C2717.6 493.4 2719.8 484.5 2726.6 470.2L2731.9 458.9L2724.7 465.2C2699.1 487.7 2672.5 506.8 2652.2 517.2C2635.2 525.9 2625.7 528.2 2613.3 526.8ZM2447.0 517.3C2481.5 505.3 2581.4 413.8 2626.6 352.8C2655.8 313.4 2657.1 293.6 2629.9 301.6C2589.4 313.7 2479.4 413.7 2436.1 477.8C2416.8 506.4 2422.2 525.9 2447.0 517.3ZM833.0 513.3C847.4 508.5 877.6 488.2 908.3 462.7C948.7 429.2 1024.7 352.3 1040.3 329.2C1053.5 309.7 1051.7 298.4 1035.8 301.0C992.2 308.1 849.2 435.0 820.4 492.1C810.5 511.9 814.9 519.2 833.0 513.3Z"/></svg><span class="merci">Merci!</span></h2>
       <p data-i18n="t2">We're so happy your magnets made it home. Here's a little thank-you for your first order:</p>
-    </section>
-    <div class="card" style="padding:22px">
-      <div class="code">
+      <div class="gift">
         <div class="lbl" data-i18n="code">Your code</div>
         <div class="val">MEMORIES10</div>
         <div class="sub" data-i18n="csub">10% off your first order</div>
-        <button class="copy" id="copy" data-i18n="copy">Copy code</button>
       </div>
+      <button class="copy" id="copy" data-i18n="copy">Copy code</button></div>
+      <svg class="pocket" viewBox="0 0 370 290" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2dbcf"/><stop offset="1" stop-color="#d3cabc"/></linearGradient><filter id="ps" x="-10%" y="-20%" width="120%" height="130%"><feDropShadow dx="0" dy="-2" stdDeviation="4" flood-color="#4a3b2c" flood-opacity=".28"/></filter></defs>
+       <path d="M0 0Q12 2 24 11L170 122Q185 133 200 122L346 11Q358 2 370 0V284Q370 290 364 290H6Q0 290 0 284Z" fill="url(#pk)" filter="url(#ps)"/><path d="M4 286L166 152Q185 138 204 152L366 286" fill="none" stroke="#b5ab9b" stroke-width="1.3"/><path d="M4 288L166 154Q185 140 204 154L366 288" fill="none" stroke="#f3ede3" stroke-width="1"/></svg>
+      <canvas id="vb" aria-hidden="true"></canvas>
+    </section>
+    <div class="after">
       <a class="btn" href="https://elitememoryco.github.io/" data-i18n="shop">Order your own magnets</a>
       <a class="btn btn-ghost" href="https://www.instagram.com/elitememory.co" data-i18n="follow">Follow @elitememory.co</a>
     </div>
@@ -174,8 +201,8 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 
 <script>
 const T={
- en:{promo:"Free shipping on 8 & 12 magnet packs",kicker:"A little love from us 🤎",h1:"Your magnets <em>arrived!</em>",sub:"Let us know they made it safely and tell us what you think.",unlock:"Unlock 10% off your first order",name:"Your name",ig:'Instagram <span class="opt-tag">(optional)</span>',rate:"How do you love them?",review:'Your review <span class="opt-tag">(optional)</span>',ph:"They look amazing on our fridge…",photo:'Show them off <span class="opt-tag">(optional)</span>',ph1:"Add a photo",ph2:"Your magnets on the fridge, in the hand…",share:"By confirming, you agree we may share your review on our website and social media.",send:"Confirm & get my code",fine:"Takes 30 seconds 🤎",dc:"Delivery confirmed ✓",t1:"Thank you!",t2:"We're so happy your magnets made it home. Here's a little thank-you for your first order:",code:"Your code",csub:"10% off your first order",copy:"Copy code",shop:"Order your own magnets",follow:"Follow @elitememory.co",tag:"Custom photo magnets"},
- fr:{promo:"Livraison gratuite sur les forfaits de 8 et 12 aimants",kicker:"Un petit mot d'amour 🤎",h1:"Vos aimants sont <em>arrivés!</em>",sub:"Confirmez-nous qu'ils sont bien arrivés et dites-nous ce que vous en pensez.",unlock:"Obtenez 10 % sur votre première commande",name:"Votre nom",ig:'Instagram <span class="opt-tag">(facultatif)</span>',rate:"Vous les aimez comment?",review:'Votre avis <span class="opt-tag">(facultatif)</span>',ph:"Ils sont magnifiques sur notre frigo…",photo:'Montrez-les-nous <span class="opt-tag">(facultatif)</span>',ph1:"Ajouter une photo",ph2:"Vos aimants sur le frigo, dans la main…",share:"En confirmant, vous acceptez que nous partagions votre avis sur notre site web et nos réseaux sociaux.",send:"Confirmer et obtenir mon code",fine:"Ça prend 30 secondes 🤎",dc:"Livraison confirmée ✓",t1:"Merci!",t2:"Nous sommes ravis que vos aimants soient bien arrivés. Voici un petit merci pour votre première commande :",code:"Votre code",csub:"10 % sur votre première commande",copy:"Copier le code",shop:"Commander vos aimants",follow:"Suivre @elitememory.co",tag:"Aimants photo personnalisés"}
+ en:{promo:"Free shipping on 8 & 12 magnet packs",kicker:"A little love from us 🤎",h1:"Your magnets <em>arrived!</em>",sub:"Let us know they made it safely and tell us what you think.",unlock:"Unlock 10% off your first order",name:"Your name",ig:'Instagram <span class="opt-tag">(optional)</span>',rate:"How do you love them?",review:'Your review <span class="opt-tag">(optional)</span>',ph:"They look amazing on our fridge…",photo:'Show them off <span class="opt-tag">(optional)</span>',ph1:"Add a photo",ph2:"Your magnets on the fridge, in the hand…",share:"By confirming, you agree we may share your review on our website and social media.",send:"Confirm & get my code",fine:"Takes 30 seconds 🤎",dc:"Delivery confirmed ✓",t2:"We're so happy your magnets made it home. Here's a little thank-you for your first order:",code:"Your code",csub:"10% off your first order",copy:"Copy code",shop:"Order your own magnets",follow:"Follow @elitememory.co",tag:"Custom photo magnets"},
+ fr:{promo:"Livraison gratuite sur les forfaits de 8 et 12 aimants",kicker:"Un petit mot d'amour 🤎",h1:"Vos aimants sont <em>arrivés!</em>",sub:"Confirmez-nous qu'ils sont bien arrivés et dites-nous ce que vous en pensez.",unlock:"Obtenez 10 % sur votre première commande",name:"Votre nom",ig:'Instagram <span class="opt-tag">(facultatif)</span>',rate:"Vous les aimez comment?",review:'Votre avis <span class="opt-tag">(facultatif)</span>',ph:"Ils sont magnifiques sur notre frigo…",photo:'Montrez-les-nous <span class="opt-tag">(facultatif)</span>',ph1:"Ajouter une photo",ph2:"Vos aimants sur le frigo, dans la main…",share:"En confirmant, vous acceptez que nous partagions votre avis sur notre site web et nos réseaux sociaux.",send:"Confirmer et obtenir mon code",fine:"Ça prend 30 secondes 🤎",dc:"Livraison confirmée ✓",t2:"Nous sommes ravis que vos aimants soient bien arrivés. Voici un petit merci pour votre première commande :",code:"Votre code",csub:"10 % sur votre première commande",copy:"Copier le code",shop:"Commander vos aimants",follow:"Suivre @elitememory.co",tag:"Aimants photo personnalisés"}
 };
 function setLang(l){document.documentElement.lang=l;
  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
@@ -200,7 +227,27 @@ $("photo").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Ima
   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   photoData=c.toDataURL("image/jpeg",.85);$("thumb").innerHTML='<img src="'+photoData+'" alt="">';URL.revokeObjectURL(img.src)};
   img.src=URL.createObjectURL(f)};
-function show(){$("form").hidden=true;$("done").hidden=false;window.scrollTo(0,0)}
+function show(){$("form").hidden=true;$("done").hidden=false;window.scrollTo(0,0);velvetBow($("vb"))}
+
+/* the velvet bow from the "win your order back" jar; its tails sway gently */
+function velvetBow(cv){
+ const g=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,path=d=>new Path2D(d);
+ const lg=(x0,y0,x1,y1,...c)=>{const q=g.createLinearGradient(x0,y0,x1,y1);c.forEach(([o,k])=>q.addColorStop(o,k));return q};
+ const tail="M5 6 Q-1 34 9 66 Q20 98 31 150 L66 116 Q60 78 49 48 Q38 20 17 7 Z";
+ const back=path("M4 -6 L60 -25 Q73 -27 75 -22 Q83 2 74 27 Q72 31 64 29 Q34 22 4 8 Z"),front=path("M4 -9 Q34 -25 59 -29 Q65 -30 66 -25 Q72 -3 65 18 Q64 22 57 21 Q30 18 4 9 Z");
+ function velvet(p,fill,folds,s){g.save();g.shadowColor="#2a040a60";g.shadowBlur=5*s;g.shadowOffsetY=1.5*s;g.fillStyle=fill;g.fill(p);g.restore();
+  g.save();g.clip(p);for(const [d,c] of folds){g.fillStyle=c;g.fill(path(d))}
+  for(const [w,c] of [[7,"#a0405214"],[4,"#a0405224"],[1.8,"#b8586a48"]]){g.strokeStyle=c;g.lineWidth=w;g.stroke(p)}g.restore()}
+ function paint(now){if(!cv.clientWidth)return;const d=Math.min(devicePixelRatio||1,3),w=Math.round(cv.clientWidth*d),s=w/180;const hh=Math.round(w*200/180);if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh}
+  g.setTransform(s,0,0,s,90*s,38*s);g.clearRect(-90,-38,180,200);
+  const bent=(t,k)=>{const a=calm?0:k*(Math.sin(now*1.5)*4+Math.sin(now*2.3+k)*2);return t.replace(/(-?\d+) (-?\d+)/g,(m,x,y)=>{const f=Math.max(0,y-6)/144;return(+x+a*Math.pow(f,1.5)).toFixed(2)+" "+(+y-Math.abs(a)*.12*f).toFixed(2)})};
+  for(const f of [k=>velvet(path(bent(tail,k)),lg(8,8,56,130,[0,"#33060e"],[.3,"#5c1020"],[.65,"#4a0a17"],[1,"#560d1c"]),[[bent("M9 8 Q11 40 26 78 Q20 36 14 8 Z",k),"#25030980"],[bent("M18 9 Q36 40 50 98 Q36 34 20 8 Z",k),"#8a2c4030"]],s),
+   ()=>velvet(back,lg(30,-26,50,30,[0,"#4a0a17"],[.5,"#33060e"],[1,"#5a0f1e"]),[["M20 12 Q50 22 72 22 Q50 28 20 14 Z","#25030970"]],s),
+   ()=>velvet(front,lg(30,-30,42,22,[0,"#651424"],[.3,"#560d1b"],[.52,"#3b0710"],[.72,"#5c1020"],[1,"#4a0a16"]),[["M4 -2 Q30 -9 50 -5 Q30 3 4 1 Z","#22030880"],["M4 4 Q28 10 46 11 Q26 14 4 6 Z","#2a040a60"],["M8 -8 Q34 -20 56 -22 Q34 -14 8 -5 Z","#9a3a4c30"],["M10 3 Q34 6 60 8 Q34 10 10 4 Z","#9a3a4c2c"]],s)])
+   for(const k of [-1,1]){g.save();g.scale(k,1);f(k);g.restore()}
+  velvet(path("M-7 -11 Q0 -13 7 -11 Q9 0 7 12 Q0 10 -7 12 Q-9 0 -7 -11 Z"),lg(-8,0,8,0,[0,"#3a0711"],[.3,"#661425"],[.65,"#560d1b"],[1,"#33060e"]),[],s)}
+ const loop=t=>{paint(t/1000);if(!calm)requestAnimationFrame(loop)};requestAnimationFrame(loop);if(calm)addEventListener("resize",()=>paint(0))}
+
 $("send").onclick=async()=>{
   const name=$("name").value.trim(),err=$("err");err.hidden=true;$("fName").classList.toggle("bad",!name);
   if(!name){err.textContent=E[L()].need;err.hidden=false;$("name").focus();return}
