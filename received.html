@@ -54,9 +54,7 @@ header.top{background:rgba(242,240,236,.94);border-bottom:1px solid var(--line)}
 .drop .ic svg{width:20px;height:20px;stroke:var(--burgundy)}
 .drop b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
 .drop>span:last-of-type>span{display:block;font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
-.consent{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:14px;cursor:pointer;font-size:13px}
-.consent input{accent-color:var(--burgundy);width:18px;height:18px;margin:2px 0 0;flex:none}
-.consent small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+.share{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);text-align:center}
 .btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--burgundy);border-radius:2px;padding:15px 24px;font-weight:600;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:var(--burgundy);color:#fff;margin-top:22px}
 .btn:hover{background:var(--burgundy-dk)}
 .btn-ghost{background:transparent;color:var(--burgundy);margin-top:10px}
@@ -133,11 +131,7 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
         </label>
       </div>
 
-      <label class="consent">
-        <input type="checkbox" id="consent">
-        <span><span data-i18n="c1">You can share my photos and review on EliteMemory.Co's website and social media, with my first name and last initial.</span>
-        <small data-i18n="c2">Totally optional. Your discount code is yours either way.</small></span>
-      </label>
+      <p class="share" data-i18n="share">By sending this, you agree that we can share your review and photo on our website and social media, with your first name and last initial.</p>
 
       <button class="btn" id="send" data-i18n="send">Confirm &amp; get my code</button>
       <div class="err" id="err" hidden></div>
@@ -179,8 +173,8 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 
 <script>
 const T={
- en:{promo:"Free shipping on 8 & 12 magnet packs",kicker:"A little love from us 🤎",h1:"Your magnets <em>arrived!</em>",sub:"Let us know they made it safely and tell us what you think.",unlock:"Unlock 10% off your first order",name:"Your name",ig:'Instagram <span class="opt-tag">(optional)</span>',rate:"How do you love them?",review:'Your review <span class="opt-tag">(optional)</span>',ph:"They look amazing on our fridge…",photo:'Show them off <span class="opt-tag">(optional)</span>',ph1:"Add a photo",ph2:"Your magnets on the fridge, in the hand…",c1:"You can share my photos and review on EliteMemory.Co's website and social media, with my first name and last initial.",c2:"Totally optional. Your discount code is yours either way.",send:"Confirm & get my code",fine:"Takes 30 seconds 🤎",t1:"Thank you!",t2:"We're so happy your magnets made it home. Here's a little thank-you for your first order:",code:"Your code",csub:"10% off your first order",copy:"Copy code",shop:"Order your own magnets",follow:"Follow @elitememory.co",tag:"Custom photo magnets"},
- fr:{promo:"Livraison gratuite sur les forfaits de 8 et 12 aimants",kicker:"Un petit mot d'amour 🤎",h1:"Vos aimants sont <em>arrivés!</em>",sub:"Confirmez-nous qu'ils sont bien arrivés et dites-nous ce que vous en pensez.",unlock:"Obtenez 10 % sur votre première commande",name:"Votre nom",ig:'Instagram <span class="opt-tag">(facultatif)</span>',rate:"Vous les aimez comment?",review:'Votre avis <span class="opt-tag">(facultatif)</span>',ph:"Ils sont magnifiques sur notre frigo…",photo:'Montrez-les-nous <span class="opt-tag">(facultatif)</span>',ph1:"Ajouter une photo",ph2:"Vos aimants sur le frigo, dans la main…",c1:"Vous pouvez partager mes photos et mon avis sur le site web et les réseaux sociaux d'EliteMemory.Co, avec mon prénom et l'initiale de mon nom.",c2:"Entièrement facultatif. Votre code rabais est à vous dans tous les cas.",send:"Confirmer et obtenir mon code",fine:"Ça prend 30 secondes 🤎",t1:"Merci!",t2:"Nous sommes ravis que vos aimants soient bien arrivés. Voici un petit merci pour votre première commande :",code:"Votre code",csub:"10 % sur votre première commande",copy:"Copier le code",shop:"Commander vos aimants",follow:"Suivre @elitememory.co",tag:"Aimants photo personnalisés"}
+ en:{promo:"Free shipping on 8 & 12 magnet packs",kicker:"A little love from us 🤎",h1:"Your magnets <em>arrived!</em>",sub:"Let us know they made it safely and tell us what you think.",unlock:"Unlock 10% off your first order",name:"Your name",ig:'Instagram <span class="opt-tag">(optional)</span>',rate:"How do you love them?",review:'Your review <span class="opt-tag">(optional)</span>',ph:"They look amazing on our fridge…",photo:'Show them off <span class="opt-tag">(optional)</span>',ph1:"Add a photo",ph2:"Your magnets on the fridge, in the hand…",share:"By sending this, you agree that we can share your review and photo on our website and social media, with your first name and last initial.",send:"Confirm & get my code",fine:"Takes 30 seconds 🤎",t1:"Thank you!",t2:"We're so happy your magnets made it home. Here's a little thank-you for your first order:",code:"Your code",csub:"10% off your first order",copy:"Copy code",shop:"Order your own magnets",follow:"Follow @elitememory.co",tag:"Custom photo magnets"},
+ fr:{promo:"Livraison gratuite sur les forfaits de 8 et 12 aimants",kicker:"Un petit mot d'amour 🤎",h1:"Vos aimants sont <em>arrivés!</em>",sub:"Confirmez-nous qu'ils sont bien arrivés et dites-nous ce que vous en pensez.",unlock:"Obtenez 10 % sur votre première commande",name:"Votre nom",ig:'Instagram <span class="opt-tag">(facultatif)</span>',rate:"Vous les aimez comment?",review:'Votre avis <span class="opt-tag">(facultatif)</span>',ph:"Ils sont magnifiques sur notre frigo…",photo:'Montrez-les-nous <span class="opt-tag">(facultatif)</span>',ph1:"Ajouter une photo",ph2:"Vos aimants sur le frigo, dans la main…",share:"En envoyant ceci, vous acceptez que nous partagions votre avis et votre photo sur notre site web et nos réseaux sociaux, avec votre prénom et l'initiale de votre nom.",send:"Confirmer et obtenir mon code",fine:"Ça prend 30 secondes 🤎",t1:"Merci!",t2:"Nous sommes ravis que vos aimants soient bien arrivés. Voici un petit merci pour votre première commande :",code:"Votre code",csub:"10 % sur votre première commande",copy:"Copier le code",shop:"Commander vos aimants",follow:"Suivre @elitememory.co",tag:"Aimants photo personnalisés"}
 };
 function setLang(l){document.documentElement.lang=l;
  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
@@ -211,7 +205,7 @@ $("send").onclick=async()=>{
   if(!name){err.textContent=E[L()].need;err.hidden=false;$("name").focus();return}
   const btn=$("send"),label=btn.textContent;btn.disabled=true;btn.textContent=E[L()].sending;
   const data={action:"review",name,ig:$("ig").value.trim(),from:new URLSearchParams(location.search).get("order")?"Own order":"",stars:[...S.children].filter(c=>c.classList.contains("on")).length,
-    review:$("review").value.trim(),photo:photoData,consent:$("consent").checked?"yes":"no",web:$("consent").checked?"yes":"no",lang:L()};
+    review:$("review").value.trim(),photo:photoData,consent:"yes",web:"yes",lang:L()};
   for(let i=0;i<3;i++){try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(data)});const j=await r.json();if(!j.ok)throw new Error(j.error);if(window.emVisit)emVisit("/received/sent");show();return}
     catch(e){if(i===2){err.textContent=E[L()].fail;err.hidden=false;btn.disabled=false;btn.textContent=label}else await new Promise(r=>setTimeout(r,1200*(i+1)))}}
 };
