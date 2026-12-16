@@ -220,7 +220,7 @@ $("send").onclick=async()=>{
   const btn=$("send"),label=btn.textContent;btn.disabled=true;btn.textContent=E[L()].sending;
   const data={action:"review",name,ig:$("ig").value.trim(),from:$("from").value,stars:[...S.children].filter(c=>c.classList.contains("on")).length,
     review:$("review").value.trim(),photo:photoData,consent:$("consent").checked?"yes":"no",web:$("consent").checked?"yes":"no",lang:L()};
-  for(let i=0;i<3;i++){try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(data)});const j=await r.json();if(!j.ok)throw new Error(j.error);show();return}
+  for(let i=0;i<3;i++){try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(data)});const j=await r.json();if(!j.ok)throw new Error(j.error);if(window.emVisit)emVisit("/received/sent");show();return}
     catch(e){if(i===2){err.textContent=E[L()].fail;err.hidden=false;btn.disabled=false;btn.textContent=label}else await new Promise(r=>setTimeout(r,1200*(i+1)))}}
 };
 $("copy").onclick=e=>{try{navigator.clipboard.writeText("MEMORIES10")}catch(_){}e.target.textContent=E[L()].copied};

@@ -4,7 +4,9 @@
  * phone or computer, and a random visitor number kept on their own device.
  * Open any page once with ?me=1 on your own phone/computer so your visits aren't counted
  * (?me=0 turns counting back on for that device).
+ * emVisit("/received/sent") marks a step, so the Visits tab shows who finished the review form and who left.
  */
+window.emVisit = function () {};
 (function () {
   var URL_ = "https://script.google.com/macros/s/AKfycbyuCLBevc5W6Sylb74DdRyS99O0gO_aZPWgaiMj0r6Gr2GUShtwVVL2CaPf56TqconOYg/exec";
   try {
@@ -30,17 +32,17 @@
     var vid = localStorage.getItem("em_vid"), isNew = false;
     if (!vid) { vid = Math.random().toString(36).slice(2, 10); localStorage.setItem("em_vid", vid); isNew = true; }
 
-    var body = JSON.stringify({
-      action: "visit",
-      page: location.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/",
-      source: src,
-      vid: vid,
-      isNew: isNew,
-      mobile: /Mobi|Android|iPhone|iPad/i.test(ua)
-    });
-    var blob = new Blob([body], { type: "text/plain" });
-    if (!(navigator.sendBeacon && navigator.sendBeacon(URL_, blob))) {
-      fetch(URL_, { method: "POST", body: body, keepalive: true, mode: "no-cors" });
-    }
+    var log = function (page, source, first) {
+      var body = JSON.stringify({
+        action: "visit", page: page, source: source, vid: vid, isNew: first,
+        mobile: /Mobi|Android|iPhone|iPad/i.test(ua)
+      });
+      var blob = new Blob([body], { type: "text/plain" });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(URL_, blob))) {
+        fetch(URL_, { method: "POST", body: body, keepalive: true, mode: "no-cors" });
+      }
+    };
+    log(location.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/", src, isNew);
+    window.emVisit = function (page) { try { log(page, "", false); } catch (e) {} };
   } catch (e) { /* never break the page */ }
 })();
