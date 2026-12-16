@@ -11,6 +11,8 @@
  *   - adds a row to the "Reviews" tab of the same Sheet (photo saved in Drive > EliteMemory.Co Orders > Reviews)
  *   - emails you the review, with a button to show it on the website or keep it private
  *     (the website only shows reviews you approved, from people who agreed)
+ * And when a customer taps "My magnets arrived" in the review email (/received?order=...):
+ *   - writes the date in the "Arrived" column of their order and emails you (first tap only)
  * And for each page view (visits.js on the website):
  *   - adds an anonymous row to the "Visits" tab (page, where they came from, phone/computer)
  *
@@ -80,6 +82,7 @@ function doPost(e) {
     if (d.action === 'reviews') return out(listReviews_());
     if (d.action === 'reviewPhoto') return out(reviewPhoto_(d));
     if (d.action === 'visit') return out(logVisit(d));
+    if (d.action === 'arrived') return out(confirmArrival(d));
     throw new Error('Unknown action');
   } catch (err) {
     return out({ ok: false, error: String(err && err.message || err), code: err && err.code });
@@ -324,6 +327,38 @@ function saveReview(d) {
         (web ? '<p style="margin:22px 0"><a href="' + SCRIPT_URL + '?review=' + id + '&key=' + key + '" style="background:#710014;color:#ffffff;text-decoration:none;padding:14px 24px;font-size:12px;letter-spacing:2px;font-weight:bold;display:inline-block">CHOOSE: SHOW ON WEBSITE OR NOT</a></p>' : '') + '</div>'
     });
   } catch (e) { /* the review is saved even if the email fails */ }
+  return { ok: true };
+}
+
+// One tap from the review email: no form needed. Column V of the order row.
+const ARRIVED_COL = 22;
+function confirmArrival(d) {
+  const id = clean_(d.order);
+  if (!/^(EM|JF)-[A-Z0-9-]{3,40}$/i.test(id)) throw new Error('Order not found');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  let name, realId;
+  try {
+    const sh = sheet_(), row = findRow_(sh, id);
+    if (!row) throw new Error('Order not found');
+    if (sh.getMaxColumns() < ARRIVED_COL) sh.insertColumnsAfter(sh.getMaxColumns(), ARRIVED_COL - sh.getMaxColumns());
+    if (sh.getRange(row, ARRIVED_COL).getValue()) return { ok: true };   // already confirmed, no second email
+    if (!sh.getRange(1, ARRIVED_COL).getValue()) sh.getRange(1, ARRIVED_COL).setValue('Arrived').setFontWeight('bold').setBackground('#710014').setFontColor('#ffffff');
+    sh.getRange(row, ARRIVED_COL).setValue(new Date());
+    realId = String(sh.getRange(row, 2).getValue());
+    name = String(sh.getRange(row, 4).getValue());
+  } finally { lock.releaseLock(); }
+  try {
+    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    MailApp.sendEmail({
+      to: OWNER_EMAIL,
+      subject: '📬 Delivery confirmed: ' + name,
+      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#161616">' +
+        '<p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#710014;font-weight:bold">Delivery confirmed ✓</p>' +
+        '<p><b>' + esc(name) + '</b> tapped "My magnets arrived" in your email.<br>Order ' + esc(realId) + '</p>' +
+        '<p>If they also leave a review, you will get a separate email.</p></div>'
+    });
+  } catch (e) { /* the date is saved even if the email fails */ }
   return { ok: true };
 }
 
