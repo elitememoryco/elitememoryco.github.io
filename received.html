@@ -113,14 +113,6 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
         <div class="f" id="fName"><label for="name" data-i18n="name">Your name</label><input id="name" autocomplete="name" placeholder="Sarah Tremblay"></div>
         <div class="f"><label data-i18n="ig">Instagram <span class="opt-tag">(optional)</span></label><input id="ig" autocapitalize="off" placeholder="@yourhandle"></div>
       </div>
-      <div class="f">
-        <label data-i18n="from">Your magnets were…</label>
-        <select id="from">
-          <option value="Gift from @klicksbykalaijah" data-i18n="o1">A gift from @klicksbykalaijah 📸</option>
-          <option value="Own order" data-i18n="o2">My own order from EliteMemory.Co</option>
-          <option value="Gift from someone else" data-i18n="o3">A gift from someone else</option>
-        </select>
-      </div>
 
       <hr class="divider">
 
@@ -187,8 +179,8 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 
 <script>
 const T={
- en:{promo:"Free shipping on 8 & 12 magnet packs",kicker:"A little love from us 🤎",h1:"Your magnets <em>arrived!</em>",sub:"Let us know they made it safely and tell us what you think.",unlock:"Unlock 10% off your first order",name:"Your name",ig:'Instagram <span class="opt-tag">(optional)</span>',from:"Your magnets were…",o1:"A gift from @klicksbykalaijah 📸",o2:"My own order from EliteMemory.Co",o3:"A gift from someone else",rate:"How do you love them?",review:'Your review <span class="opt-tag">(optional)</span>',ph:"They look amazing on our fridge…",photo:'Show them off <span class="opt-tag">(optional)</span>',ph1:"Add a photo",ph2:"Your magnets on the fridge, in the hand…",c1:"You can share my photos and review on EliteMemory.Co's website and social media, with my first name and last initial.",c2:"Totally optional. Your discount code is yours either way.",send:"Confirm & get my code",fine:"Takes 30 seconds 🤎",t1:"Thank you!",t2:"We're so happy your magnets made it home. Here's a little thank-you for your first order:",code:"Your code",csub:"10% off your first order",copy:"Copy code",shop:"Order your own magnets",follow:"Follow @elitememory.co",tag:"Custom photo magnets"},
- fr:{promo:"Livraison gratuite sur les forfaits de 8 et 12 aimants",kicker:"Un petit mot d'amour 🤎",h1:"Vos aimants sont <em>arrivés!</em>",sub:"Confirmez-nous qu'ils sont bien arrivés et dites-nous ce que vous en pensez.",unlock:"Obtenez 10 % sur votre première commande",name:"Votre nom",ig:'Instagram <span class="opt-tag">(facultatif)</span>',from:"Vos aimants étaient…",o1:"Un cadeau de @klicksbykalaijah 📸",o2:"Ma propre commande EliteMemory.Co",o3:"Un cadeau de quelqu'un d'autre",rate:"Vous les aimez comment?",review:'Votre avis <span class="opt-tag">(facultatif)</span>',ph:"Ils sont magnifiques sur notre frigo…",photo:'Montrez-les-nous <span class="opt-tag">(facultatif)</span>',ph1:"Ajouter une photo",ph2:"Vos aimants sur le frigo, dans la main…",c1:"Vous pouvez partager mes photos et mon avis sur le site web et les réseaux sociaux d'EliteMemory.Co, avec mon prénom et l'initiale de mon nom.",c2:"Entièrement facultatif. Votre code rabais est à vous dans tous les cas.",send:"Confirmer et obtenir mon code",fine:"Ça prend 30 secondes 🤎",t1:"Merci!",t2:"Nous sommes ravis que vos aimants soient bien arrivés. Voici un petit merci pour votre première commande :",code:"Votre code",csub:"10 % sur votre première commande",copy:"Copier le code",shop:"Commander vos aimants",follow:"Suivre @elitememory.co",tag:"Aimants photo personnalisés"}
+ en:{promo:"Free shipping on 8 & 12 magnet packs",kicker:"A little love from us 🤎",h1:"Your magnets <em>arrived!</em>",sub:"Let us know they made it safely and tell us what you think.",unlock:"Unlock 10% off your first order",name:"Your name",ig:'Instagram <span class="opt-tag">(optional)</span>',rate:"How do you love them?",review:'Your review <span class="opt-tag">(optional)</span>',ph:"They look amazing on our fridge…",photo:'Show them off <span class="opt-tag">(optional)</span>',ph1:"Add a photo",ph2:"Your magnets on the fridge, in the hand…",c1:"You can share my photos and review on EliteMemory.Co's website and social media, with my first name and last initial.",c2:"Totally optional. Your discount code is yours either way.",send:"Confirm & get my code",fine:"Takes 30 seconds 🤎",t1:"Thank you!",t2:"We're so happy your magnets made it home. Here's a little thank-you for your first order:",code:"Your code",csub:"10% off your first order",copy:"Copy code",shop:"Order your own magnets",follow:"Follow @elitememory.co",tag:"Custom photo magnets"},
+ fr:{promo:"Livraison gratuite sur les forfaits de 8 et 12 aimants",kicker:"Un petit mot d'amour 🤎",h1:"Vos aimants sont <em>arrivés!</em>",sub:"Confirmez-nous qu'ils sont bien arrivés et dites-nous ce que vous en pensez.",unlock:"Obtenez 10 % sur votre première commande",name:"Votre nom",ig:'Instagram <span class="opt-tag">(facultatif)</span>',rate:"Vous les aimez comment?",review:'Votre avis <span class="opt-tag">(facultatif)</span>',ph:"Ils sont magnifiques sur notre frigo…",photo:'Montrez-les-nous <span class="opt-tag">(facultatif)</span>',ph1:"Ajouter une photo",ph2:"Vos aimants sur le frigo, dans la main…",c1:"Vous pouvez partager mes photos et mon avis sur le site web et les réseaux sociaux d'EliteMemory.Co, avec mon prénom et l'initiale de mon nom.",c2:"Entièrement facultatif. Votre code rabais est à vous dans tous les cas.",send:"Confirmer et obtenir mon code",fine:"Ça prend 30 secondes 🤎",t1:"Merci!",t2:"Nous sommes ravis que vos aimants soient bien arrivés. Voici un petit merci pour votre première commande :",code:"Votre code",csub:"10 % sur votre première commande",copy:"Copier le code",shop:"Commander vos aimants",follow:"Suivre @elitememory.co",tag:"Aimants photo personnalisés"}
 };
 function setLang(l){document.documentElement.lang=l;
  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
@@ -218,7 +210,7 @@ $("send").onclick=async()=>{
   const name=$("name").value.trim(),err=$("err");err.hidden=true;$("fName").classList.toggle("bad",!name);
   if(!name){err.textContent=E[L()].need;err.hidden=false;$("name").focus();return}
   const btn=$("send"),label=btn.textContent;btn.disabled=true;btn.textContent=E[L()].sending;
-  const data={action:"review",name,ig:$("ig").value.trim(),from:$("from").value,stars:[...S.children].filter(c=>c.classList.contains("on")).length,
+  const data={action:"review",name,ig:$("ig").value.trim(),from:new URLSearchParams(location.search).get("order")?"Own order":"",stars:[...S.children].filter(c=>c.classList.contains("on")).length,
     review:$("review").value.trim(),photo:photoData,consent:$("consent").checked?"yes":"no",web:$("consent").checked?"yes":"no",lang:L()};
   for(let i=0;i<3;i++){try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(data)});const j=await r.json();if(!j.ok)throw new Error(j.error);if(window.emVisit)emVisit("/received/sent");show();return}
     catch(e){if(i===2){err.textContent=E[L()].fail;err.hidden=false;btn.disabled=false;btn.textContent=label}else await new Promise(r=>setTimeout(r,1200*(i+1)))}}
@@ -235,9 +227,9 @@ if(/^fr/i.test(navigator.language||""))setLang("fr");
  const X={en:{unlock:"Get 10% off your next order",send:"Send my review",csub:"10% off your next order",t2:"Your review means so much to us. Here's a little thank-you for your next order:",shop:"Order more magnets"},
   fr:{unlock:"Obtenez 10 % sur votre prochaine commande",send:"Envoyer mon avis",csub:"10 % sur votre prochaine commande",t2:"Votre avis compte beaucoup pour nous. Voici un petit merci pour votre prochaine commande :",shop:"Commander d'autres aimants"}};
  const use=o=>{Object.assign(T.en,o.en);Object.assign(T.fr,o.fr);setLang(L())};
- $("from").value="Own order";use(X);
+ use(X);
  let mine=false;try{mine=localStorage.getItem("em_me")==="1"}catch(e){}
- if(mine||navigator.webdriver)return;   // your own devices and robots don't confirm deliveries
+ if((mine&&!/^EM-TEST/i.test(order))||navigator.webdriver)return;   // your own devices and robots don't confirm real deliveries
  (async()=>{for(let i=0;i<3;i++){try{
    const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({action:"arrived",order})}),j=await r.json();
    if(j.ok){use({en:{kicker:"Delivery confirmed ✓",sub:"Thank you for letting us know! If you have 30 seconds, we'd love a quick review."},
