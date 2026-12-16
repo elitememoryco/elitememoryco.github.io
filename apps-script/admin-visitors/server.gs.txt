@@ -1,0 +1,35 @@
+
+/* ---------- Visitors (reads the "Visits" tab the website fills in) ---------- */
+function getVisitors(days) {
+  days = Math.max(1, Math.min(365, Number(days) || 7));
+  const sh = sheet_().getParent().getSheetByName('Visits');
+  const rows = sh && sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues() : [];
+  return visitorStats_(rows, days, new Date());
+}
+// Row: Date, Page, Came from (blank = clicked from another page of the site), Visitor, Device, First visit
+function visitorStats_(rows, days, now) {
+  const tz = 'America/Toronto', day = d => Utilities.formatDate(d, tz, 'yyyy-MM-dd');
+  const from = day(new Date(now.getTime() - (days - 1) * 864e5));
+  const all = {}, sources = {}, pages = {}, scans = {}, sent = {}, site = {};
+  let phone = 0, computer = 0;
+  rows.forEach(r => {
+    const when = r[0] instanceof Date ? r[0] : new Date(r[0]), page = String(r[1]), vid = String(r[3]);
+    if (isNaN(when) || !vid || page === '/setup-test' || day(when) < from) return;
+    if (page === '/received/sent') { sent[vid] = 1; return; }
+    if (!all[vid]) { all[vid] = 1; if (r[4] === 'Phone') phone++; else computer++; }
+    if (r[2]) (sources[r[2]] = sources[r[2]] || {})[vid] = 1;
+    (pages[page] = pages[page] || {})[vid] = 1;
+    if (page === '/received') {
+      if (r[2]) { if (!scans[vid]) scans[vid] = { ts: when.getTime(), device: String(r[4]) }; }
+      else site[vid] = 1;
+    }
+  });
+  const ids = Object.keys(scans), top = o => Object.keys(o).map(k => [k, Object.keys(o[k]).length]).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const names = { '/': 'Home / order page', '/received': 'Review form (QR card)', '/reviews': 'Reviews page' };
+  return {
+    scanned: ids.length, finished: ids.filter(v => sent[v]).length, fromSite: Object.keys(site).filter(v => !scans[v]).length,
+    recent: ids.sort((a, b) => scans[b].ts - scans[a].ts).slice(0, 25).map(v => ({ when: Utilities.formatDate(new Date(scans[v].ts), tz, 'MMM d, h:mm a'), device: scans[v].device, done: !!sent[v] })),
+    visitors: Object.keys(all).length, phone: phone, computer: computer,
+    sources: top(sources), pages: top(pages).map(p => [names[p[0]] || p[0], p[1]])
+  };
+}

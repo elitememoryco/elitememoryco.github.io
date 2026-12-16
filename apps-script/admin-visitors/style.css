@@ -1,0 +1,5 @@
+.vh{font-size:10px;font-weight:600;color:#710014;margin:20px 0 8px}
+.vbox{background:#fff;border:1px solid #e3ddd4;padding:4px 14px}
+.vr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #efeae3;font-size:13px}.vr:last-child{border:0}
+.vr b{color:#710014;font-size:14px}
+.vnote{font-size:12px;line-height:1.55;color:#5f5a57;margin:10px 2px 0}
