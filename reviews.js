@@ -20,7 +20,7 @@ window.EMReviews = (function () {
       seen ? seen.observe(box) : box.load();
     }
     const q = el("blockquote", "", v.text || ""); if (v.lang) q.lang = v.lang; a.append(q);
-    const f = el("footer"); f.append(el("b", "", v.name), el("span", "", v.gift ? t.gift : t.own)); a.append(f);
+    const f = el("footer"); f.append(el("b", "", v.name)); if (!v.gift) f.append(el("span", "", t.own)); a.append(f);
     return a;
   }
   return { list: () => ask({ action: "reviews" }).then(j => j.reviews || []), card };
