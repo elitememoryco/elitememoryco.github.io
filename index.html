@@ -434,10 +434,14 @@ const PACKAGES = [
   { id: "a6",  line: "acrylic", count: 6, price: 3995, shipping: 500, perk: false, tag: "tag_gift",    feature: true  },
   { id: "a12", line: "acrylic", count: 12, price: 7495, shipping: 500, perk: false, tag: "tag_value",   feature: false },
 ];
+// Set to true once the updated apps-script/Code.gs is pasted and deployed.
+// While false: acrylic packs show their prices but are ordered by Instagram message, and shipping doesn't change on January 1.
+const SCRIPT_UPDATED = false;
+const DM_URL = "https://ig.me/m/elitememory.co";
 // From January 1, 2027 (Montréal time): flat shipping on every order, holiday wording off
 const NEW_SHIPPING = { from: Date.parse("2027-01-01T00:00:00-05:00"), price: 695 };
 const holiday = Date.now() < NEW_SHIPPING.from;
-if (!holiday) PACKAGES.forEach(p => { p.shipping = NEW_SHIPPING.price; if (p.tag === "tag_promo") p.tag = "tag_start"; });
+if (!holiday && SCRIPT_UPDATED) PACKAGES.forEach(p => { p.shipping = NEW_SHIPPING.price; if (p.tag === "tag_promo") p.tag = "tag_start"; });
 const CODES = { THANKYOU10: 0.10, MEMORIES10: 0.10 };   // discount codes (applies to magnets, not shipping)
 
 /* ============================ TEXT ============================ */
@@ -459,7 +463,7 @@ en: {
   pk_kicker: "Packages", pk_title: "Pick your set", pk_sub: "Every magnet is handmade. Prices in Canadian dollars.",
   magnets: "{n} magnets", magnets_a: "{n} acrylic magnets", magnet_a: "1 acrylic magnet", per: "{x} per magnet",
   ship_flat: "+ {x} flat shipping", free_ship: "Free shipping", perk: "Complimentary clear acrylic magnet",
-  pressed: "{n} custom photo magnets", one_photo: "Your photo in clear acrylic", n_photos: "{n} photos in clear acrylic", built_in: "4 built-in magnets each", built_in1: "4 built-in magnets",
+  pressed: "{n} custom photo magnets", one_photo: "Your photo in clear acrylic", n_photos: "{n} photos in clear acrylic", built_in: "4 built-in magnets each", built_in1: "4 built-in magnets", dm: "Message us to order",
   line_c: "Classic", line_c_d: "2 × 3 in · glossy", line_a: "Clear acrylic", line_a_d: "2.5 × 3.5 in · 4 built-in magnets", ac_note: "Photo print only. Template designs like the one shown are coming soon.",
   tag_new: "New", tag_gift: "Gift favourite", choose: "Choose",
   tag_promo: "Holiday promo", tag_popular: "Most popular", tag_value: "Best value",
@@ -520,7 +524,7 @@ fr: {
   pk_kicker: "Ensembles", pk_title: "Choisissez votre ensemble", pk_sub: "Chaque aimant est fait à la main. Prix en dollars canadiens.",
   magnets: "{n} aimants", magnets_a: "{n} aimants acryliques", magnet_a: "1 aimant acrylique", per: "{x} par aimant",
   ship_flat: "+ {x} de livraison", free_ship: "Livraison gratuite", perk: "Aimant acrylique transparent offert",
-  pressed: "{n} aimants photo personnalisés", one_photo: "Votre photo dans l'acrylique transparent", n_photos: "{n} photos dans l'acrylique transparent", built_in: "4 aimants intégrés chacun", built_in1: "4 aimants intégrés",
+  pressed: "{n} aimants photo personnalisés", one_photo: "Votre photo dans l'acrylique transparent", n_photos: "{n} photos dans l'acrylique transparent", built_in: "4 aimants intégrés chacun", built_in1: "4 aimants intégrés", dm: "Écrivez-nous",
   line_c: "Classique", line_c_d: "2 × 3 po · lustré", line_a: "Acrylique transparent", line_a_d: "2,5 × 3,5 po · 4 aimants intégrés", ac_note: "Impression photo seulement. Les modèles décoratifs comme celui illustré arrivent bientôt.",
   tag_new: "Nouveau", tag_gift: "Idée cadeau", choose: "Choisir",
   tag_promo: "Promo des Fêtes", tag_popular: "Le plus populaire", tag_value: "Meilleur prix",
@@ -591,7 +595,7 @@ function totals() {
 function renderStatic() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
-  if (!holiday) { $(".promo").textContent = t("promo_flat"); $(".validbox").hidden = true; }
+  if (!holiday && SCRIPT_UPDATED) { $(".promo").textContent = t("promo_flat"); $(".validbox").hidden = true; }
   document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   const packCard = p => `
@@ -604,7 +608,9 @@ function renderStatic() {
         <li>${p.shipping ? t("ship_flat", { x: money(p.shipping) }) : t("free_ship")}</li>
         ${p.perk ? `<li>${t("perk")}</li>` : ""}
       </ul>
-      <button class="btn ${p.feature ? "btn-primary" : "btn-ghost"}" data-pick="${p.id}">${t("choose")}</button>
+      ${p.line && !SCRIPT_UPDATED
+        ? `<a class="btn ${p.feature ? "btn-primary" : "btn-ghost"}" href="${DM_URL}" target="_blank" rel="noopener">${t("dm")}</a>`
+        : `<button class="btn ${p.feature ? "btn-primary" : "btn-ghost"}" data-pick="${p.id}">${t("choose")}</button>`}
     </div>`;
   $("#packs").innerHTML = PACKAGES.filter(p => !p.line).map(packCard).join("");
   $("#packsA").innerHTML = PACKAGES.filter(p => p.line).map(packCard).join("");
@@ -636,7 +642,7 @@ function renderStep() {
   const msg = S.msg ? `<div class="alert${S.msg.ok ? " ok" : ""}">${S.msg.text}</div>` : "";
 
   if (S.step === 1) {
-    body.innerHTML = `<h2>${t("s1_title")}</h2><p class="sub">${t("s1_sub")}</p>` + PACKAGES.map((x, i) => `${i === 0 || x.line !== PACKAGES[i - 1].line ? `<div class="opt-h">${t(x.line ? "line_a" : "line_c")}</div>` : ""}
+    body.innerHTML = `<h2>${t("s1_title")}</h2><p class="sub">${t("s1_sub")}</p>` + PACKAGES.filter(x => SCRIPT_UPDATED || !x.line).map((x, i, a) => `${SCRIPT_UPDATED && (i === 0 || x.line !== a[i - 1].line) ? `<div class="opt-h">${t(x.line ? "line_a" : "line_c")}</div>` : ""}
       <div class="opt${x.id === S.pkg ? " on" : ""}" data-opt="${x.id}">
         <span class="dot"></span>
         <span class="t"><b>${pkName(x)}</b><small>${x.shipping ? t("ship_flat", { x: money(x.shipping) }) : t("free_ship")}${x.perk ? " · " + t("perk") : ""}</small></span>
