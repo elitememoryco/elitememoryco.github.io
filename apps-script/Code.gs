@@ -35,7 +35,17 @@ const PACKAGES = {
   p4:  { count: 4,  price: 2495, shipping: 500, perk: false },
   p8:  { count: 8,  price: 4495, shipping: 0,   perk: true  },
   p12: { count: 12, price: 6495, shipping: 0,   perk: true  },
+  // clear acrylic magnets
+  a1:  { count: 1,  price: 895,  shipping: 500, perk: false, acrylic: true },
+  a6:  { count: 6,  price: 3995, shipping: 500, perk: false, acrylic: true },
+  a12: { count: 12, price: 7495, shipping: 500, perk: false, acrylic: true },
 };
+// From January 1, 2027 (Montréal time): flat shipping on every order. Keep the same as index.html.
+const NEW_SHIPPING = { from: Date.parse('2027-01-01T00:00:00-05:00'), price: 695 };
+const shipping_ = p => Date.now() < NEW_SHIPPING.from ? p.shipping : NEW_SHIPPING.price;
+const packName_ = (p, fr) => fr
+  ? p.count + (p.acrylic ? ' aimant' + (p.count > 1 ? 's' : '') + ' acrylique' + (p.count > 1 ? 's' : '') : ' aimants photo personnalisés')
+  : p.count + (p.acrylic ? ' acrylic' : '') + ' magnet' + (p.count > 1 ? 's' : '');
 const CODES = { THANKYOU10: 0.10, MEMORIES10: 0.10 };   // one use per customer (MEMORIES10 = card in gift/collab packages)
 
 const HEADERS = ['Date', 'Order', 'Status', 'Name', 'Email', 'Phone', 'Address', 'City', 'Province', 'Postal code',
@@ -115,7 +125,8 @@ function createOrder(d) {
     rate = CODES[code];
   }
   const discount = Math.round(p.price * rate);
-  const total = p.price - discount + p.shipping;
+  const ship = shipping_(p);
+  const total = p.price - discount + ship;
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -128,11 +139,11 @@ function createOrder(d) {
     const sh = sheet_();
     sh.appendRow([new Date(), orderId, 'Uploading photos', clean_(i.name), email, clean_(i.phone),
       clean_(i.address) + (i.apt ? ', ' + clean_(i.apt) : ''), clean_(i.city), clean_(i.prov), clean_(i.postal).toUpperCase(),
-      p.count + ' magnets', 0, p.price / 100, code, discount / 100, p.shipping / 100, total / 100, folder.getUrl(), d.lang === 'fr' ? 'FR' : 'EN', i.consent === 'yes' ? 'Yes' : 'No']);
+      packName_(p), 0, p.price / 100, code, discount / 100, ship / 100, total / 100, folder.getUrl(), d.lang === 'fr' ? 'FR' : 'EN', i.consent === 'yes' ? 'Yes' : 'No']);
     if (!sh.getRange(1, 20).getValue()) sh.getRange(1, 20).setValue('Share on social').setFontWeight('bold').setBackground('#710014').setFontColor('#ffffff');
     props.setProperty('ORDER_' + orderId, JSON.stringify({
       token: token, folderId: folder.getId(), row: sh.getLastRow(), count: p.count, uploaded: 0,
-      lang: d.lang === 'fr' ? 'fr' : 'en', pkg: d.pkg, code: code, discount: discount, total: total,
+      lang: d.lang === 'fr' ? 'fr' : 'en', pkg: d.pkg, code: code, discount: discount, shipping: ship, total: total,
       info: { name: clean_(i.name), email: email, phone: clean_(i.phone), address: clean_(i.address), apt: clean_(i.apt),
               city: clean_(i.city), prov: clean_(i.prov), postal: clean_(i.postal).toUpperCase(), consent: i.consent === 'yes' ? 'yes' : 'no' }
     }));
@@ -175,6 +186,7 @@ function finishOrder(d) {
 
 function notifyOwner_(id, o, folderUrl) {
   const p = PACKAGES[o.pkg], i = o.info;
+  const ship = o.shipping === undefined ? p.shipping : o.shipping;
   const IMG = 'https://elitememoryco.github.io/email/';
   const F = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;";
   const up = s => String(s).toUpperCase();
@@ -199,9 +211,9 @@ function notifyOwner_(id, o, folderUrl) {
       section('SHIP TO') + '<div style="font-size:12.5px;letter-spacing:2px;line-height:1.8;color:#161616;padding:6px 0">' +
         up(i.name) + '<br>' + up(i.address + (i.apt ? ', ' + i.apt : '')) + '<br>' + up(i.city + ', ' + i.prov + ' ' + i.postal) + '</div>' +
       section('ORDER') + '<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed">' +
-        row('PACKAGE', p.count + ' MAGNETS' + (p.perk ? '<br><span style="color:#710014">+ CLEAR ACRYLIC MAGNET</span>' : '')) +
+        row('PACKAGE', packName_(p).toUpperCase() + (p.perk ? '<br><span style="color:#710014">+ CLEAR ACRYLIC MAGNET</span>' : '')) +
         row('MAGNETS', money_(p.price)) + row('DISCOUNT', o.discount ? '−' + money_(o.discount) + ' (' + o.code + ')' : '—') +
-        row('SHIPPING', p.shipping ? money_(p.shipping) : 'FREE') + row('<b style="color:#161616">TOTAL</b>', '<b>' + money_(o.total) + '</b>') + '</table>' +
+        row('SHIPPING', ship ? money_(ship) : 'FREE') + row('<b style="color:#161616">TOTAL</b>', '<b>' + money_(o.total) + '</b>') + '</table>' +
     '</td></tr>' +
     '<tr><td style="padding:0;font-size:0;line-height:0"><img src="' + IMG + 'step-owner.png" width="600" alt="TOTAL TO RECEIVE" style="display:block;width:100%;height:auto;border:0"></td></tr>' +
     '<tr><td background="' + IMG + 'beige.jpg" style="' + beige + ';padding:0 28px 22px;text-align:center">' +
@@ -227,7 +239,7 @@ function confirmCustomer_(id, o) {
     title: 'NOUS AVONS<br>BIEN REÇU VOTRE<br>COMMANDE!',
     hi: 'BONJOUR ' + first + '!',
     thanks: 'MERCI POUR VOTRE COMMANDE! NOUS AVONS HÂTE DE DONNER VIE À VOS SOUVENIRS 🤍',
-    order: 'COMMANDE', pkg: p.count + ' AIMANTS PHOTO PERSONNALISÉS' + (p.perk ? '<br>+ UN AIMANT ACRYLIQUE TRANSPARENT OFFERT' : ''),
+    order: 'COMMANDE', pkg: packName_(p, true).toUpperCase() + (p.perk ? '<br>+ UN AIMANT ACRYLIQUE TRANSPARENT OFFERT' : ''),
     ship: 'LIVRAISON À',
     start: 'DÈS QUE VOTRE PAIEMENT SERA REÇU, NOUS COMMENCERONS À FABRIQUER VOS AIMANTS ET VOUS ÉCRIRONS LORS DE L\'EXPÉDITION.',
     payT: 'UNE DERNIÈRE<br>ÉTAPE', payD: 'VOTRE TOTAL DE <b>' + amount + '</b> PEUT ÊTRE ENVOYÉ PAR VIREMENT À', msg: 'VEUILLEZ INDIQUER VOTRE NUMÉRO DE COMMANDE :',
@@ -237,7 +249,7 @@ function confirmCustomer_(id, o) {
     title: 'WE\'VE RECEIVED<br>YOUR ORDER!',
     hi: 'HI ' + first + '!',
     thanks: 'THANK YOU FOR YOUR ORDER! WE CAN\'T WAIT TO BRING YOUR MEMORIES TO LIFE 🤍',
-    order: 'ORDER', pkg: p.count + ' CUSTOM PHOTO MAGNETS' + (p.perk ? '<br>+ A COMPLIMENTARY CLEAR ACRYLIC MAGNET' : ''),
+    order: 'ORDER', pkg: (p.acrylic ? packName_(p).toUpperCase() : p.count + ' CUSTOM PHOTO MAGNETS') + (p.perk ? '<br>+ A COMPLIMENTARY CLEAR ACRYLIC MAGNET' : ''),
     ship: 'SHIPPING TO',
     start: 'ONCE YOUR PAYMENT IS RECEIVED, WE\'LL START MAKING YOUR MAGNETS AND EMAIL YOU WHEN THEY SHIP.',
     payT: 'ONE LAST<br>STEP', payD: 'YOUR TOTAL OF <b>' + amount + '</b> CAN BE SENT BY E-TRANSFER TO', msg: 'PLEASE INCLUDE YOUR ORDER NUMBER:',

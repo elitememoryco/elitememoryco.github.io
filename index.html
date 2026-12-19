@@ -125,7 +125,7 @@ section.block{padding:84px 0}
 .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--burgundy);color:#fff;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;white-space:nowrap}
 .tag.alt{background:var(--ink)}
 .pack h3{margin:0;text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
-.price{font-stretch:118%;font-size:26px;font-weight:500;text-align:center;margin:10px 0 2px;line-height:1.1;color:var(--burgundy)}
+.price{font-stretch:118%;font-size:26px;font-weight:500;text-align:center;margin:10px 0 14px;line-height:1.1;color:var(--burgundy)}
 .per{text-align:center;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
 .pack ul{list-style:none;padding:0;margin:0 0 16px;flex:1}
 .pack li{padding:7px 0 7px 22px;border-top:1px solid var(--line);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;position:relative}
@@ -133,6 +133,14 @@ section.block{padding:84px 0}
 .pack .btn{width:100%;padding:10px 16px;font-size:10.5px}
 .validbox{max-width:520px;font-size:10px !important;margin:46px auto 0;background:#fff;border:1px solid #fff;outline:1px solid #fff;outline-offset:6px;box-shadow:0 0 0 7px var(--beige),0 0 0 8px #fff;text-align:center;padding:14px 18px;color:var(--burgundy);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase}
 @media(max-width:860px){.packs{grid-template-columns:1fr;max-width:320px;margin:0 auto;gap:24px}}
+
+.line-h{text-align:center;margin:0 auto 30px}
+.line-h h3{margin:0 0 6px;font-size:17px}
+.line-h span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.line-h.ac{margin-top:74px}
+.line-h.ac img{width:210px;margin:0 auto 20px;background:#fff;padding:7px;box-shadow:0 12px 28px rgba(20,10,10,.14)}
+.ac-note{text-align:center;color:var(--muted);font-size:11.5px;margin:22px auto 0;max-width:340px}
+.opt-h{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy);margin:18px 0 10px;font-family:var(--font)}
 
 .faq{max-width:760px;margin:0 auto;border-top:1px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--line);padding:0 4px}
@@ -184,7 +192,7 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 .counter .meter i{display:block;height:100%;background:var(--burgundy);width:0;transition:width .25s}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:480px){.grid{grid-template-columns:repeat(3,1fr)}}
-.tile{position:relative;aspect-ratio:2/3;background:var(--card);border:1px dashed #c7bfb4;overflow:hidden}
+.tile{position:relative;aspect-ratio:var(--ar,2/3);background:var(--card);border:1px dashed #c7bfb4;overflow:hidden}
 .tile canvas{width:100%;height:100%;display:block;cursor:pointer}
 .tile.filled{border:0;box-shadow:0 3px 10px rgba(0,0,0,.14);background:#fff;padding:4px}
 .tile .rm{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1}
@@ -336,8 +344,12 @@ footer small{opacity:.6;font-size:11px;letter-spacing:.14em}
 <section class="block pk-sec" id="packages">
   <div class="wrap">
     <div class="sec-head"><div class="kicker" data-i18n="pk_kicker"></div><h2 class="wide" data-i18n="pk_title"></h2><p data-i18n="pk_sub"></p></div>
+    <div class="line-h"><h3 class="wide" data-i18n="line_c"></h3><span data-i18n="line_c_d"></span></div>
     <div class="packs" id="packs"></div>
     <div class="validbox" data-i18n="validbox"></div>
+    <div class="line-h ac" id="acrylic"><img src="images/magnet-acrylic.jpg" alt="Clear acrylic photo magnet held in a hand" loading="lazy"><h3 class="wide" data-i18n="line_a"></h3><span data-i18n="line_a_d"></span></div>
+    <div class="packs" id="packsA"></div>
+    <p class="ac-note" data-i18n="ac_note"></p>
   </div>
 </section>
 
@@ -417,13 +429,22 @@ const PACKAGES = [
   { id: "p4",  count: 4,  price: 2495, shipping: 500, perk: false, tag: "tag_promo",   feature: false },
   { id: "p8",  count: 8,  price: 4495, shipping: 0,   perk: true,  tag: "tag_popular", feature: true  },
   { id: "p12", count: 12, price: 6495, shipping: 0,   perk: true,  tag: "tag_value",   feature: false },
+  // clear acrylic magnets (line: "acrylic" = 2.5 x 3.5 in photo shape)
+  { id: "a1",  line: "acrylic", count: 1, price: 895, shipping: 500, perk: false, tag: "tag_new",     feature: false },
+  { id: "a6",  line: "acrylic", count: 6, price: 3995, shipping: 500, perk: false, tag: "tag_gift",    feature: true  },
+  { id: "a12", line: "acrylic", count: 12, price: 7495, shipping: 500, perk: false, tag: "tag_value",   feature: false },
 ];
+// From January 1, 2027 (Montréal time): flat shipping on every order, holiday wording off
+const NEW_SHIPPING = { from: Date.parse("2027-01-01T00:00:00-05:00"), price: 695 };
+const holiday = Date.now() < NEW_SHIPPING.from;
+if (!holiday) PACKAGES.forEach(p => { p.shipping = NEW_SHIPPING.price; if (p.tag === "tag_promo") p.tag = "tag_start"; });
 const CODES = { THANKYOU10: 0.10, MEMORIES10: 0.10 };   // discount codes (applies to magnets, not shipping)
 
 /* ============================ TEXT ============================ */
 const T = {
 en: {
   promo: "Holiday promo · 4 magnets for $24.95 · Free shipping on 8 & 12 packs",
+  promo_flat: "Custom photo magnets · $6.95 flat shipping on every order", tag_start: "Starter set",
   nyc_cap: "New<br>year in", nyc_d: "Days", nyc_h: "Hrs", nyc_m: "Min", nyc_s: "Sec",
   validbox: "Holiday prices valid until December 31, 2026",
   nav_how: "How it works", nav_packages: "Packages", nav_reviews: "Reviews", nav_faq: "FAQ", nav_order: "Order now",
@@ -432,17 +453,19 @@ en: {
   hero_sub: "Upload your photos and we'll turn them into keepsake magnets, packed with care and shipped to your door.",
   hero_cta: "Start your order", hero_cta2: "See packages",
   how_kicker: "Simple as 1, 2, 3", how_title: "How it works",
-  how1_t: "Choose your package", how1_d: "4, 8 or 12 magnets. The more you order, the more you save.",
+  how1_t: "Choose your package", how1_d: "Classic or clear acrylic. The more you order, the more you save.",
   how2_t: "Upload your photos", how2_d: "Add your photos right here. You can crop each one exactly how you like it.",
   how3_t: "Pay by e-Transfer", how3_d: "Send your payment by Interac e-Transfer to hello.elitememory@gmail.com with your order number. Then we make, pack and ship your magnets.",
   pk_kicker: "Packages", pk_title: "Pick your set", pk_sub: "Every magnet is handmade. Prices in Canadian dollars.",
-  magnets: "{n} magnets", per: "{x} per magnet",
+  magnets: "{n} magnets", magnets_a: "{n} acrylic magnets", magnet_a: "1 acrylic magnet", per: "{x} per magnet",
   ship_flat: "+ {x} flat shipping", free_ship: "Free shipping", perk: "Complimentary clear acrylic magnet",
-  pressed: "{n} custom photo magnets", choose: "Choose",
+  pressed: "{n} custom photo magnets", one_photo: "Your photo in clear acrylic", n_photos: "{n} photos in clear acrylic", built_in: "4 built-in magnets each", built_in1: "4 built-in magnets",
+  line_c: "Classic", line_c_d: "2 × 3 in · glossy", line_a: "Clear acrylic", line_a_d: "2.5 × 3.5 in · 4 built-in magnets", ac_note: "Photo print only. Template designs like the one shown are coming soon.",
+  tag_new: "New", tag_gift: "Gift favourite", choose: "Choose",
   tag_promo: "Holiday promo", tag_popular: "Most popular", tag_value: "Best value",
   faq_kicker: "Good to know", faq_title: "Questions",
   faq: [
-    ["What size are the magnets?", "Each magnet is 2 × 3 inches, a classic photo shape that looks great on any fridge."],
+    ["What size are the magnets?", "Classic magnets are 2 × 3 inches. Clear acrylic magnets are 2.5 × 3.5 inches."],
     ["How do I pay?", "We accept Interac e-Transfer only. After you place your order, send the total to hello.elitememory@gmail.com and write your order number in the message. We start making your magnets as soon as your payment is received."],
     ["How long does shipping take?", "Orders ship with Canada Post and usually arrive within 2–4 business days after they're shipped. It can take a little longer during the holidays."],
     ["Which photos work best?", "Clear, well-lit photos look best. Original photos from your phone look sharper than screenshots or photos saved from social media."],
@@ -454,7 +477,7 @@ en: {
   wz_title: "Your order", st1: "Package", st2: "Photos", st3: "Details", st4: "Review",
   back: "Back", next: "Continue", submit: "Place order", done: "Done",
   s1_title: "Choose your package", s1_sub: "You can change it later.",
-  s2_title: "Add your photos", s2_sub: "Add {n} photos. Tap a photo to adjust how it's cropped.",
+  s2_title: "Add your photos", s2_sub1: "Add your photo. Tap it to adjust the crop.", s2_sub: "Add {n} photos. Tap a photo to adjust how it's cropped.",
   s2_count: "{a} of {n} photos", s2_add: "Add photos", crop: "Crop",
   need_one: "Add 1 more photo to continue.", need_many: "Add {k} more photos to continue.",
   too_many: "Your package holds {n} photos, so we only added the first ones.",
@@ -482,6 +505,7 @@ en: {
 },
 fr: {
   promo: "Promo des Fêtes · 4 aimants pour 24,95 $ · Livraison gratuite sur les ensembles de 8 et 12",
+  promo_flat: "Aimants photo personnalisés · Livraison à 6,95 $ pour toute commande", tag_start: "Pour commencer",
   nyc_cap: "Nouvel an<br>dans", nyc_d: "Jours", nyc_h: "H", nyc_m: "Min", nyc_s: "Sec",
   validbox: "Prix des Fêtes valides jusqu'au 31 décembre 2026",
   nav_how: "Comment ça marche", nav_packages: "Ensembles", nav_reviews: "Avis", nav_faq: "FAQ", nav_order: "Commander",
@@ -490,17 +514,19 @@ fr: {
   hero_sub: "Téléversez vos photos et nous les transformons en aimants souvenirs, emballés avec soin et livrés chez vous.",
   hero_cta: "Commencer ma commande", hero_cta2: "Voir les ensembles",
   how_kicker: "Simple comme 1, 2, 3", how_title: "Comment ça marche",
-  how1_t: "Choisissez votre ensemble", how1_d: "4, 8 ou 12 aimants. Plus vous en commandez, plus vous économisez.",
+  how1_t: "Choisissez votre ensemble", how1_d: "Classique ou acrylique transparent. Plus vous en commandez, plus vous économisez.",
   how2_t: "Téléversez vos photos", how2_d: "Ajoutez vos photos directement ici. Vous pouvez recadrer chacune exactement comme vous l'aimez.",
   how3_t: "Payez par virement Interac", how3_d: "Envoyez votre paiement par virement Interac à hello.elitememory@gmail.com avec votre numéro de commande. Ensuite, nous fabriquons, emballons et expédions vos aimants.",
   pk_kicker: "Ensembles", pk_title: "Choisissez votre ensemble", pk_sub: "Chaque aimant est fait à la main. Prix en dollars canadiens.",
-  magnets: "{n} aimants", per: "{x} par aimant",
+  magnets: "{n} aimants", magnets_a: "{n} aimants acryliques", magnet_a: "1 aimant acrylique", per: "{x} par aimant",
   ship_flat: "+ {x} de livraison", free_ship: "Livraison gratuite", perk: "Aimant acrylique transparent offert",
-  pressed: "{n} aimants photo personnalisés", choose: "Choisir",
+  pressed: "{n} aimants photo personnalisés", one_photo: "Votre photo dans l'acrylique transparent", n_photos: "{n} photos dans l'acrylique transparent", built_in: "4 aimants intégrés chacun", built_in1: "4 aimants intégrés",
+  line_c: "Classique", line_c_d: "2 × 3 po · lustré", line_a: "Acrylique transparent", line_a_d: "2,5 × 3,5 po · 4 aimants intégrés", ac_note: "Impression photo seulement. Les modèles décoratifs comme celui illustré arrivent bientôt.",
+  tag_new: "Nouveau", tag_gift: "Idée cadeau", choose: "Choisir",
   tag_promo: "Promo des Fêtes", tag_popular: "Le plus populaire", tag_value: "Meilleur prix",
   faq_kicker: "Bon à savoir", faq_title: "Questions",
   faq: [
-    ["Quelle est la taille des aimants?", "Chaque aimant mesure 2 × 3 pouces, un format photo classique qui s'agence à tous les frigos."],
+    ["Quelle est la taille des aimants?", "Les aimants classiques mesurent 2 × 3 pouces. Les aimants en acrylique transparent mesurent 2,5 × 3,5 pouces."],
     ["Comment puis-je payer?", "Nous acceptons uniquement le virement Interac. Après votre commande, envoyez le total à hello.elitememory@gmail.com et inscrivez votre numéro de commande dans le message. Nous commençons dès que le paiement est reçu."],
     ["Combien de temps prend la livraison?", "Les commandes sont expédiées par Postes Canada et arrivent habituellement de 2 à 4 jours ouvrables après l'envoi. Les délais peuvent être un peu plus longs pendant les Fêtes."],
     ["Quelles photos donnent les meilleurs résultats?", "Les photos claires et bien éclairées sont idéales. Les photos originales de votre téléphone sont plus nettes que les captures d'écran ou les photos enregistrées des réseaux sociaux."],
@@ -512,7 +538,7 @@ fr: {
   wz_title: "Votre commande", st1: "Ensemble", st2: "Photos", st3: "Coordonnées", st4: "Résumé",
   back: "Retour", next: "Continuer", submit: "Passer la commande", done: "Terminé",
   s1_title: "Choisissez votre ensemble", s1_sub: "Vous pourrez le changer plus tard.",
-  s2_title: "Ajoutez vos photos", s2_sub: "Ajoutez {n} photos. Touchez une photo pour ajuster le cadrage.",
+  s2_title: "Ajoutez vos photos", s2_sub1: "Ajoutez votre photo. Touchez-la pour ajuster le cadrage.", s2_sub: "Ajoutez {n} photos. Touchez une photo pour ajuster le cadrage.",
   s2_count: "{a} sur {n} photos", s2_add: "Ajouter des photos", crop: "Recadrer",
   need_one: "Ajoutez encore 1 photo pour continuer.", need_many: "Ajoutez encore {k} photos pour continuer.",
   too_many: "Votre ensemble contient {n} photos, nous avons donc ajouté seulement les premières.",
@@ -550,6 +576,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const t = (k, v = {}) => String(T[lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
 const money = c => new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD" }).format(c / 100);
 const pkg = () => PACKAGES.find(p => p.id === S.pkg);
+const pkName = p => p.line ? t(p.count > 1 ? "magnets_a" : "magnet_a", { n: p.count }) : t("magnets", { n: p.count });
+const ratio = () => pkg().line ? 5 / 7 : 2 / 3;   // width / height of the printed photo
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function totals() {
@@ -563,21 +591,23 @@ function totals() {
 function renderStatic() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  if (!holiday) { $(".promo").textContent = t("promo_flat"); $(".validbox").hidden = true; }
   document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-  $("#packs").innerHTML = PACKAGES.map(p => `
+  const packCard = p => `
     <div class="pack${p.feature ? " feature" : ""}">
-      <span class="tag${p.id === "p12" ? " alt" : ""}">${t(p.tag)}</span>
-      <h3>${t("magnets", { n: p.count })}</h3>
+      <span class="tag${p.tag === "tag_value" ? " alt" : ""}">${t(p.tag)}</span>
+      <h3>${pkName(p)}</h3>
       <div class="price">${money(p.price)}</div>
-      <div class="per">${t("per", { x: money(Math.round(p.price / p.count)) })}</div>
       <ul>
-        <li>${t("pressed", { n: p.count })}</li>
+        ${p.line ? `<li>${t(p.count > 1 ? "n_photos" : "one_photo", { n: p.count })}</li><li>${t(p.count > 1 ? "built_in" : "built_in1")}</li>` : `<li>${t("pressed", { n: p.count })}</li>`}
         <li>${p.shipping ? t("ship_flat", { x: money(p.shipping) }) : t("free_ship")}</li>
         ${p.perk ? `<li>${t("perk")}</li>` : ""}
       </ul>
       <button class="btn ${p.feature ? "btn-primary" : "btn-ghost"}" data-pick="${p.id}">${t("choose")}</button>
-    </div>`).join("");
+    </div>`;
+  $("#packs").innerHTML = PACKAGES.filter(p => !p.line).map(packCard).join("");
+  $("#packsA").innerHTML = PACKAGES.filter(p => p.line).map(packCard).join("");
   $("#faqList").innerHTML = T[lang].faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
   if (!$("#wizard").hidden) renderStep();
 }
@@ -606,10 +636,10 @@ function renderStep() {
   const msg = S.msg ? `<div class="alert${S.msg.ok ? " ok" : ""}">${S.msg.text}</div>` : "";
 
   if (S.step === 1) {
-    body.innerHTML = `<h2>${t("s1_title")}</h2><p class="sub">${t("s1_sub")}</p>` + PACKAGES.map(x => `
+    body.innerHTML = `<h2>${t("s1_title")}</h2><p class="sub">${t("s1_sub")}</p>` + PACKAGES.map((x, i) => `${i === 0 || x.line !== PACKAGES[i - 1].line ? `<div class="opt-h">${t(x.line ? "line_a" : "line_c")}</div>` : ""}
       <div class="opt${x.id === S.pkg ? " on" : ""}" data-opt="${x.id}">
         <span class="dot"></span>
-        <span class="t"><b>${t("magnets", { n: x.count })}</b><small>${x.shipping ? t("ship_flat", { x: money(x.shipping) }) : t("free_ship")}${x.perk ? " · " + t("perk") : ""}</small></span>
+        <span class="t"><b>${pkName(x)}</b><small>${x.shipping ? t("ship_flat", { x: money(x.shipping) }) : t("free_ship")}${x.perk ? " · " + t("perk") : ""}</small></span>
         <span class="p">${money(x.price)}</span>
       </div>`).join("");
     body.querySelectorAll("[data-opt]").forEach(o => o.onclick = () => { S.pkg = o.dataset.opt; trimPhotos(); renderStep(); });
@@ -618,12 +648,12 @@ function renderStep() {
 
   if (S.step === 2) {
     const n = p.count, a = S.photos.length, left = n - a;
-    let tiles = S.photos.map((ph, i) => `<div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="160" height="240"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img ? `<button class="crop" data-crop="${i}">${t("crop")}</button>` : ""}</div>`).join("");
+    let tiles = S.photos.map((ph, i) => `<div class="tile filled${ph.img ? "" : " loading"}" data-i="${i}"><canvas width="160" height="${Math.round(160 / ratio())}"></canvas><button class="rm" data-rm="${i}" aria-label="Remove">×</button>${ph.img ? `<button class="crop" data-crop="${i}">${t("crop")}</button>` : ""}</div>`).join("");
     if (left > 0) tiles += `<div class="tile add" id="addTile"><span class="plus">+</span>${t("s2_add")}</div>`;
     for (let k = 1; k < left; k++) tiles += `<div class="tile"></div>`;
-    body.innerHTML = `<h2>${t("s2_title")}</h2><p class="sub">${t("s2_sub", { n })}</p>
+    body.innerHTML = `<h2>${t("s2_title")}</h2><p class="sub">${t(n > 1 ? "s2_sub" : "s2_sub1", { n })}</p>
       <div class="counter"><span>${t("s2_count", { a, n })}</span><span class="meter"><i style="width:${a / n * 100}%"></i></span></div>
-      <div class="grid">${tiles}</div>${msg}<p class="hint">${t("s2_tip")}</p>`;
+      <div class="grid" style="--ar:${ratio()}">${tiles}</div>${msg}<p class="hint">${t("s2_tip")}</p>`;
     body.querySelectorAll(".tile.filled").forEach(el => { const ph = S.photos[+el.dataset.i]; if (ph.img) drawCrop(ph, el.querySelector("canvas")); });
     const add = $("#addTile"); if (add) add.onclick = () => $("#fileIn").click();
     body.querySelectorAll("[data-rm]").forEach(b => b.onclick = e => { e.stopPropagation(); const ph = S.photos.splice(+b.dataset.rm, 1)[0]; if (ph && ph.url) URL.revokeObjectURL(ph.url); S.msg = null; renderStep(); });
@@ -660,7 +690,7 @@ function renderStep() {
   if (S.step === 4) {
     const tt = totals(), v = S.info;
     body.innerHTML = `<h2>${t("s4_title")}</h2><p class="sub">${t("s4_sub")}</p>
-      <div class="sum"><h4>${t("r_order")}</h4><b>${t("magnets", { n: p.count })}</b><div class="thumbs" id="thumbs" style="margin-top:10px"></div>${p.perk ? `<div class="perk">+ ${t("perk")}</div>` : ""}</div>
+      <div class="sum"><h4>${t("r_order")}</h4><b>${pkName(p)}</b><div class="thumbs" id="thumbs" style="margin-top:10px"></div>${p.perk ? `<div class="perk">+ ${t("perk")}</div>` : ""}</div>
       <div class="sum"><h4>${t("r_ship")}</h4>${esc(v.name)}<br>${esc(v.address)}${v.apt ? ", " + esc(v.apt) : ""}<br>${esc(v.city)}, ${esc(v.prov)} ${esc(fmtPostal(v.postal))}<br><span style="color:var(--muted)">${esc(v.email)}${v.phone ? " · " + esc(v.phone) : ""}</span><br><span style="color:var(--muted)">${t("r_consent")}: ${t(v.consent === "yes" ? "yes" : "no")}</span></div>
       <div class="sum lines">
         <div><span>${t("r_magnets")}</span><span>${money(tt.sub)}</span></div>
@@ -669,7 +699,7 @@ function renderStep() {
         <div class="tot"><span>${t("r_total")}</span><span>${money(tt.total)}</span></div>
       </div>
       <div class="pay">${t("r_pay", { t: money(tt.total) })}</div>${msg}`;
-    S.photos.forEach(ph => { const c = document.createElement("canvas"); c.width = 88; c.height = 132; drawCrop(ph, c); $("#thumbs").appendChild(c); });
+    S.photos.forEach(ph => { const c = document.createElement("canvas"); c.width = 88; c.height = Math.round(88 / ratio()); c.style.height = Math.round(44 / ratio()) + "px"; drawCrop(ph, c); $("#thumbs").appendChild(c); });
     $("#wzNext").disabled = false;
   }
 
@@ -759,7 +789,7 @@ const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onlo
 
 // crop geometry (frame is 2:3 portrait or 3:2 landscape)
 function cropRect(ph) {
-  const W = ph.img.naturalWidth, H = ph.img.naturalHeight, A = ph.orient === "p" ? 2 / 3 : 3 / 2;
+  const W = ph.img.naturalWidth, H = ph.img.naturalHeight, A = ph.orient === "p" ? ratio() : 1 / ratio();
   let w, h; if (W / H > A) { h = H; w = h * A; } else { w = W; h = w / A; }
   w /= ph.zoom; h /= ph.zoom;
   let x = ph.cx * W - w / 2, y = ph.cy * H - h / 2;
@@ -771,11 +801,11 @@ function drawCrop(ph, c) {
   const r = cropRect(ph), ctx = c.getContext("2d");
   if (ph.orient === "l") { // show landscape inside the portrait tile, centered on white
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
-    const h = c.width * 2 / 3; ctx.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, (c.height - h) / 2, c.width, h);
+    const h = c.width * ratio(); ctx.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, (c.height - h) / 2, c.width, h);
   } else ctx.drawImage(ph.img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
 }
 function exportPhoto(ph) {
-  const L = CONFIG.OUTPUT_LONG_SIDE, S2 = Math.round(L * 2 / 3);
+  const L = CONFIG.OUTPUT_LONG_SIDE, S2 = Math.round(L * ratio());
   const c = document.createElement("canvas");
   c.width = ph.orient === "p" ? S2 : L; c.height = ph.orient === "p" ? L : S2;
   const r = cropRect(ph), ctx = c.getContext("2d");
@@ -792,7 +822,7 @@ function openEditor(i) {
 }
 function sizeStage() {
   const ph = ED.ph, maxW = Math.min(window.innerWidth - 60, 380), maxH = Math.min(window.innerHeight - 290, 520);
-  let w, h; if (ph.orient === "p") { h = Math.min(maxH, maxW * 1.5); w = h / 1.5; } else { w = maxW; h = w / 1.5; }
+  let w, h; if (ph.orient === "p") { h = Math.min(maxH, maxW / ratio()); w = h * ratio(); } else { w = maxW; h = w * ratio(); }
   const c = $("#edCanvas"), d = window.devicePixelRatio || 1;
   c.style.width = w + "px"; c.style.height = h + "px"; c.width = Math.round(w * d); c.height = Math.round(h * d);
   $("#edRotate").textContent = ph.orient === "p" ? t("to_land") : t("to_port");
